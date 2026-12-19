@@ -141,7 +141,7 @@ Each sensor type is tested individually on the SBox. This table shows which sens
 
 | Type ID | Sensor | Status | Remarks |
 |--------:|--------|--------|---------|
-| 20 | SHTx | ⬜ Open | – |
+| 20 | SHTx | ✅ Tested (SHT30) | Standard wire colors, SDA is white |
 | 25 | BME280 | ✅ Tested | Green = SCL (pin 1), yellow = SDA (pin 4), see [BME280](#bme280) |
 | 30 | BME680 | ⬜ Open | – |
 | 40 | BH1750 | ⬜ Open | – |
