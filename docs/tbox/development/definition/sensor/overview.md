@@ -148,3 +148,5 @@ The hardware configuration defines where each sensor value is located inside the
 | 86-90 | I²C Port 6 | SBOX |
 | 91-95 | I²C Port 7 | SBOX |
 | 96-100 | I²C Port 8 | SBOX |
+
+For the connector, pinout and wiring of the I²C ports, see [I²C Sensors](./i2c.md).

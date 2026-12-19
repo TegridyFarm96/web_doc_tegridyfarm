@@ -1,0 +1,165 @@
+---
+title: I²C Sensors
+sidebar_position: 2
+description: Connector, pinout, cable and sensor-specific notes for I²C sensors.
+---
+
+## Overview
+
+All I²C sensors use the same connector and the same pinout, regardless of sensor type. They connect to one of the eight I²C ports of the **SBox**.
+
+The first part of this page applies to every I²C sensor. Addresses and special cases are listed under [Sensor-Specific Information](#sensor-specific-information).
+
+---
+
+## Connector
+
+| Parameter | Value |
+|-----------|-------|
+| Type | M12 circular connector, field-installable |
+| Pins | 4 |
+| Coding | A |
+| Example part | [M12 connector, 4-pin, A-coded (Amazon)](https://www.amazon.de/-/en/M12-Connector-Installable-Waterproof-Industrial/dp/B0C8DQV4NQ?th=1) |
+
+:::note
+
+The linked product is available in several variants. Select **4-pin, A-coded**.
+
+:::
+
+### Pinout
+
+| Pin | Signal | Wire Color | Description |
+|----:|--------|------------|-------------|
+| 1 | SCL | Yellow | I²C clock |
+| 2 | VCC | Red | Sensor supply, **3.3 V** |
+| 3 | GND | Black | Ground |
+| 4 | SDA | White or green | I²C data |
+
+![M12 A-coded 4-pin pinout, male and female mating face](/img/tbox/i2c/m12-a-coded-pinout.svg)
+
+When wiring the connector, follow the pin numbers printed on the insert. Seen from the wiring side, the pin arrangement is mirrored.
+
+---
+
+## Cable
+
+![Sensor cable cross-section and stripped end](/img/tbox/i2c/i2c-cable.svg)
+
+:::warning
+
+The wire colors are **not standardized**. They are only what manufacturers of I²C sensors typically use. Always check the sensor's datasheet and connect by **signal**, not by color.
+
+Pre-assembled M12 sensor cables often use a different scheme: pin 1 brown, pin 2 white, pin 3 blue, pin 4 black. With such a cable, **black is SDA, not GND**, and **white is VCC, not SDA**.
+
+:::
+
+- Keep the cable short. I²C is designed for short distances, and long cables cause communication errors.
+- Do not route the cable alongside mains wiring, switching power supplies or motor cables.
+
+### Wiring the Connector
+
+1. Disconnect the TBox from the mains supply.
+2. Slide the connector's nut, seal and housing onto the cable.
+3. Strip the outer jacket and the four wires.
+4. Connect each wire to its pin according to the [pinout](#pinout).
+5. Check with a multimeter that each wire reaches the correct pin and that VCC and GND are not shorted.
+6. Close the housing and tighten the cable gland.
+
+---
+
+## Sensor PCB Schematic
+
+![Typical I²C sensor board schematic](/img/tbox/i2c/i2c-sensor-schematic.svg)
+
+| Part | Typical Value | Purpose |
+|------|---------------|---------|
+| R1, R2 | 4.7 kΩ | Pull-up resistors for SCL and SDA |
+| C1 | 100 nF | Decoupling capacitor, placed close to the sensor |
+
+This is a general example, not the schematic of a specific TegridyFarm board. Pull-ups are needed only once per bus segment, so check whether the sensor module already includes them.
+
+---
+
+## Sensor-Specific Information
+
+The type ID refers to the [Sensor Types](./overview.md#sensor-types) table. Addresses are 7-bit factory defaults.
+
+| Type ID | Sensor | Measures | I²C Address |
+|--------:|--------|----------|-------------|
+| 20 | SHTx | Temperature, humidity | SHT3x / SHT4x: `0x44`, SHT2x: `0x40` |
+| 25 | BME280 | Temperature, humidity, pressure | `0x76` or `0x77` |
+| 30 | BME680 | Temperature, humidity, pressure, air quality | `0x76` or `0x77` |
+| 40 | BH1750 | Illuminance | `0x23` or `0x5C` |
+| 45 | MLX90614 | Object and ambient temperature | `0x5A` |
+| 50 | VEML6075 | UVA, UVB, UV index | `0x10` |
+| 55 | SCD40 / SCD41 | CO₂ | `0x62` |
+| 60 | SGP30 / SGP40 | Air quality (VOC) | SGP30: `0x58`, SGP40: `0x59` |
+| 65 | EZO ORP | Redox potential (ORP) | `0x62` |
+| 70 | T6703 / T6713 / T6723 / T6793 | CO₂ | `0x15` |
+| 75 | HM3301 | Particulate matter | `0x40` |
+| 80 | DFRobot SEN0322 | Oxygen | `0x73`, selectable on the module |
+
+:::warning
+
+The SBox ports supply **3.3 V**. Before connecting a sensor, check in its datasheet that it works with a 3.3 V supply and 3.3 V logic level. This can differ between a bare sensor and a module with its own voltage regulator.
+
+:::
+
+### BME280
+
+The tested BME280 sensor has different wire colors: **green is SCL and yellow is SDA**. The pinout of the connector stays the same.
+
+| Pin | Signal | Wire Color (BME280) |
+|----:|--------|---------------------|
+| 1 | SCL | **Green** |
+| 2 | VCC | Red |
+| 3 | GND | Black |
+| 4 | SDA | **Yellow** |
+
+### EZO ORP
+
+The EZO circuit is delivered in **UART mode** and must be switched to I²C mode before use.
+
+### T67xx
+
+The T67xx supports I²C Standard Mode only (100 kbit/s). The T6793 requires a 4.5–5.5 V supply, so it **cannot be powered directly** from the 3.3 V port. Check the datasheet of the other variants before connecting them.
+
+### MLX90614
+
+The MLX90614 uses SMBus, which is limited to 100 kbit/s. It is available in 3 V and 5 V versions. Use the **3 V version**.
+
+### MH-Z19B
+
+The MH-Z19B (type ID 35) is **not an I²C sensor**. It communicates over UART or PWM, so this pinout does not apply.
+
+---
+
+## Test Status
+
+Each sensor type is tested individually on the SBox. This table shows which sensors are done and any differences from the standard wire colors.
+
+| Type ID | Sensor | Status | Remarks |
+|--------:|--------|--------|---------|
+| 20 | SHTx | ⬜ Open | – |
+| 25 | BME280 | ✅ Tested | Green = SCL (pin 1), yellow = SDA (pin 4), see [BME280](#bme280) |
+| 30 | BME680 | ⬜ Open | – |
+| 40 | BH1750 | ⬜ Open | – |
+| 45 | MLX90614 | ⬜ Open | – |
+| 50 | VEML6075 | ⬜ Open | – |
+| 55 | SCD40 / SCD41 | ⬜ Open | – |
+| 60 | SGP30 / SGP40 | ⬜ Open | – |
+| 65 | EZO ORP | ⬜ Open | – |
+| 70 | T6703 / T6713 / T6723 / T6793 | ⬜ Open | – |
+| 75 | HM3301 | ⬜ Open | – |
+| 80 | DFRobot SEN0322 | ⬜ Open | – |
+
+---
+
+## Troubleshooting
+
+| Problem | Possible Cause |
+|---------|----------------|
+| Sensor not detected | SDA and SCL swapped, no supply voltage, wrong address, or sensor not in I²C mode |
+| Sensor gets hot | VCC and GND swapped. Disconnect the sensor immediately |
+| Values drop out | Cable too long, interference, loose contact, or missing pull-ups |
