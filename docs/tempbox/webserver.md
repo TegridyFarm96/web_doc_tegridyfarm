@@ -27,7 +27,7 @@ http://192.168.4.1
 
 Configure your Wi-Fi network on the [Wi-Fi](#wi-fi) page. Once connected, the TempBox is also reachable through your local network. The assigned IP address is shown on the [System](#system) page.
 
-:::info Access point behavior
+:::info[Access point behavior]
 
 - If the TempBox is **not connected** to a Wi-Fi network, the access point is always active.
 - If it **is connected**, the access point stays active by default and can be switched off via MQTT / Home Assistant (see [MQTT](./mqtt.md#access-point-switch)).
@@ -63,7 +63,7 @@ For each port:
 
 Press **Rescan** after connecting new sensors, then **Save settings**.
 
-:::warning Check the port order
+:::warning[Check the port order]
 
 Sensors are always detected on the correct bus (A–D), but **not** on the correct port (1–4) within a bus. Check and correct the assignment, especially if a bus has two or more sensors. See [Hardware → Sensor Assignment](./hardware.md#sensor-assignment) for two step-by-step methods.
 

@@ -31,7 +31,7 @@ The TempBox is a **standalone device**. It is not part of the TBOX product famil
 - Wi-Fi with MQTT and Home Assistant auto-discovery
 - Integrated web server for configuration
 - OTA firmware updates
-- Compact PLA enclosure with magnetic mounting
+- Compact PLA enclosure
 
 ## Documentation
 

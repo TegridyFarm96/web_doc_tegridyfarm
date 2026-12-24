@@ -1,119 +1,84 @@
 ---
 title: Web Server
-sidebar_position: 4
+sidebar_position: 3
+description: Connect the FloorGuard to Wi-Fi and adjust its settings in the browser.
 ---
 
-## Overview
+# Web Server
 
-The FloorGuard includes an integrated web server for configuration, sensor assignment and diagnostics.
-
-The interface is accessible from any modern web browser and requires no additional software.
+You set up the FloorGuard in your browser, on a phone, tablet or computer.
 
 ## First Start
 
-On startup, the FloorGuard creates its own Wi-Fi access point for commissioning.
+1. Power on the FloorGuard. It opens its own Wi-Fi network.
+2. Connect your phone or computer to this network:
 
-| Parameter | Value |
-|-----------|-------|
-| SSID | `FloorGuard_<XXXXXX>` *(last 6 digits of the MAC address)* |
-| Password | TBA |
-| Default IP | `192.168.4.1` |
+   - **Network:** `FloorGuard_XXXXXX` *(the last 6 characters are different on every device)*
+   - **Password:** `floorguard123`
 
-After connecting, open the following address in your browser:
+3. Open `http://192.168.4.1` in your browser. If your phone reports that the network has no internet, stay connected.
+4. Tap **WiFi**, select your home network, enter its password and tap **Save WiFi**. The connection to the FloorGuard may drop for a moment.
+5. Open the **WiFi** page again. When it shows **WiFi connected: Yes**, write down the **WiFi IP**.
+6. Connect your phone or computer to your home network again and open the address you wrote down, for example `http://192.168.1.50`.
 
-```
-http://192.168.4.1
-```
+:::tip
 
-Configure your Wi-Fi network on the [Wi-Fi](#wi-fi) page. Once connected, the FloorGuard is also reachable through your local network. The assigned IP address is shown on the [System](#system) page.
-
-:::info Access point behavior
-
-- If the FloorGuard is **not connected** to a Wi-Fi network, the access point is always active.
-- If it **is connected**, the access point stays active by default and can be switched off via MQTT / Home Assistant (see [MQTT](./mqtt.md#access-point-switch)).
+Set your router to always give the FloorGuard the same IP address, so you can bookmark it.
 
 :::
 
----
+## Overview
 
-## Overview Page
+The start page shows:
 
-The start page shows the **room climate** at the top:
+- **Room climate:** temperature, humidity, air pressure and dew point
+- **Circuits:** supply, return, dew point and dew point margin for each circuit, plus the warning if it is enabled
+- **Ports:** status and temperature of each connected sensor
 
-| Field | Description |
-|:---|:---|
-| Status | **Online** or **Offline** |
-| Temperature | Room temperature |
-| Humidity | Relative humidity |
-| Pressure | Air pressure |
-| Dew Point | Calculated dew point of the room air |
-
-Below that, all 16 ports grouped by bus (A–D). For each port:
-
-| Field | Description |
-|:---|:---|
-| Status | **Online**, **Offline** (assigned but not responding) or **Not assigned** |
-| Address | 64-bit ROM address of the assigned DS18B20 |
-| Raw | Measured temperature |
-| Offset | Calibration offset |
-| Temperature | Corrected temperature (raw + offset) |
-| Dew Point Margin | Temperature − dew point; low or negative values mean condensation risk |
-
----
+The page does not update by itself. Tap **Refresh** for new values.
 
 ## Settings
 
-The settings page is used to **assign sensors to ports** and set **calibration offsets**.
+Here you can correct each temperature sensor with an **offset** from -5.0 to +5.0 °C. The offset is added to the measured value.
 
-For each port:
+For example, if a sensor shows 21.5 °C and a reliable thermometer at the same spot shows 21.0 °C, enter `-0.5`. Tap **Save settings** when you are done.
 
-- **Sensor:** Select one of the DS18B20 sensors detected on that bus, or *Not assigned*.
-- **Offset:** Calibration offset from **-5.0 °C to +5.0 °C** in 0.1 °C steps.
+If you replace a sensor, check the offset of its port. It is stored for the port, not for the sensor.
 
-Press **Rescan** after connecting new sensors, then **Save settings**.
+## Warning
 
-:::warning Check the port order
+The condensation warning is **disabled** when the device is new. Enable it if you use your floor for cooling.
 
-Sensors are always detected on the correct bus (A–D), but **not** on the correct port (1–4) within a bus. Check and correct the assignment, especially if a bus has two or more sensors. See [Hardware → Sensor Assignment](./hardware.md#sensor-assignment) for two step-by-step methods.
+| Setting | Meaning | Default |
+|:---|:---|:---:|
+| Enable warning | Switches the warning on or off for all circuits | Disabled |
+| Margin (K) | Warns when the coldest pipe of a circuit is this close to the dew point, or closer. 0 to 10 K. | 2.0 K |
 
-:::
-
----
-
-## Wi-Fi
-
-- Scan for available networks
-- Enter SSID and password
-- Reconnect Wi-Fi
-- Reboot
-
----
+The overview page then shows **OK** or **Condensation risk** for each circuit. [Dew Point](./dew-point.md#choose-your-warning-limit) explains how to choose the margin.
 
 ## MQTT
 
-| Parameter | Description |
+MQTT sends the values to Home Assistant or another smart home system.
+
+| Setting | What to enter |
 |:---|:---|
-| Broker | Hostname or IP address of the MQTT broker |
-| Port | Default `1883` |
-| Username / Password | Broker credentials |
-| Publish Interval | 5 s, 10 s *(default)*, 30 s or 60 s |
-| Enable MQTT | Enable or disable MQTT |
+| MQTT Server | IP address or name of your MQTT broker. With the Home Assistant Mosquitto add-on, this is the IP address of Home Assistant. |
+| MQTT Port | Normally `1883` |
+| Username / Password | The login for your MQTT broker |
+| Publish Interval | How often values are sent: 5, 10 *(default)*, 30 or 60 seconds |
+| Enable MQTT | Enabled, or Disabled if you only use the web pages |
 
-See [MQTT](./mqtt.md) for topics and payloads.
-
----
+Some fields may already be filled in. Replace them with your own details. After saving, reload the page: the status should be **Connected**.
 
 ## System
 
-Shows device information:
+Shows the network details and lets you:
 
-- Access point SSID and IP
-- Wi-Fi connection state and IP address
-- Uptime
-- Free memory
+- **Reboot** the device. Your settings are kept.
+- Do a **Factory reset**. This deletes Wi-Fi, MQTT, warning and offset settings. Tap **Reboot** afterwards to complete it, then start again with [First Start](#first-start).
 
-Actions:
+## Good to Know
 
-- Rescan sensors
-- Reboot
-- **Factory reset:** deletes all saved settings (Wi-Fi, MQTT, sensor assignment and offsets)
+- **Wi-Fi not available:** The FloorGuard's own network stays on and the device keeps trying to reconnect to your Wi-Fi. It pauses these attempts while a phone or computer is connected to its own network.
+- **Switching off its own network:** Once the FloorGuard is connected to your Wi-Fi, you can switch off its own network with the **Access Point** switch in Home Assistant. It comes back on after a restart or when your Wi-Fi is lost.
+- **Security:** The web pages have no login. Anyone in the same network can open them and see the saved passwords. Use the FloorGuard only in a network you trust and never make it reachable from the internet.

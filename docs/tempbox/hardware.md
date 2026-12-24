@@ -34,7 +34,7 @@ All four ports of a bus share the same OneWire data line. Splitting the sensors 
 
 **The port within a bus is not.** All four ports of a bus share the same data line, so the TempBox cannot detect **which jack** (1–4) a sensor is plugged into. Each DS18B20 is identified only by its unique 64-bit ROM address. New sensors are assigned to the first free port of their bus in the order in which the bus finds them, which has nothing to do with the physical jack.
 
-:::warning Check the port order
+:::warning[Check the port order]
 
 This applies whenever a bus has **two, three or four sensors**: their order is not guaranteed, and a sensor plugged into A1 may show up as A2 and vice versa. You have to check the assignment and correct it in the [web server](./webserver.md#settings) if needed. The assignment is stored permanently.
 

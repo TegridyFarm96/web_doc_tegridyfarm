@@ -19,7 +19,6 @@ description: Technical specifications of the TegridyFarm TempBox.
 | **Sensor Buses** | 4 × OneWire (A–D), max. 4 sensors per bus |
 | **Sensor Ports** | 16 × RJ11 (6P4C) |
 | **Firmware Updates** | OTA and USB-C |
-| **Mounting** | Magnetic |
 
 ---
 
@@ -114,7 +113,6 @@ Detailed connector pinouts can be found in the **Hardware → Connectors** secti
 | Dimensions (W × D × H) | 99.5 × 63.5 × 19.5 mm |
 | Weight | approx. 84 g *(without temperature sensors)* |
 | Housing Material | PLA |
-| Mounting | Magnetic |
 
 ---
 
@@ -129,7 +127,7 @@ Detailed connector pinouts can be found in the **Hardware → Connectors** secti
 
 :::note
 
-The enclosure is made of **PLA**. Do not mount the TempBox directly on hot surfaces such as the manifold or flow pipes. Only the temperature sensors should be in contact with the heating system.
+The enclosure is made of **PLA**. Do not place the TempBox directly on hot surfaces such as the manifold or flow pipes. Only the temperature sensors should be in contact with the heating system.
 
 :::
 
