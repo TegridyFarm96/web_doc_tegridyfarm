@@ -17,7 +17,7 @@ description: Technical specifications of the TegridyFarm TempBox.
 | **Connectivity** | Wi-Fi, MQTT, Home Assistant auto-discovery |
 | **Temperature Sensors** | Up to 16 × DS18B20 |
 | **Sensor Buses** | 4 × OneWire (A–D), max. 4 sensors per bus |
-| **Sensor Ports** | 16 × RJ11 (6P4C) |
+| **Sensor Ports** | 16 × RJ9 (4P4C) |
 | **Firmware Updates** | OTA and USB-C |
 
 ---
@@ -77,7 +77,7 @@ The values below are **calculated** from the component datasheets for a fully eq
 | OneWire B | B1–B4 | 4 |
 | OneWire C | C1–C4 | 4 |
 | OneWire D | D1–D4 | 4 |
-| **Total** | **16 × RJ11 (6P4C)** | **16** |
+| **Total** | **16 × RJ9 (4P4C)** | **16** |
 
 Detailed connector pinouts can be found in the **Hardware → Connectors** section.
 

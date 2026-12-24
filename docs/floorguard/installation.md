@@ -34,7 +34,7 @@ The room climate sensor has its own **climate port**.
 
 :::warning[Similar plugs, different ports]
 
-All ports use the same RJ11 plug. Connect the BME280 only to the climate port and the temperature sensors only to V1–V8 and R1–R8. Never connect telephones, modems or network cables.
+All ports use the same RJ9 plug. Connect the BME280 only to the climate port and the temperature sensors only to V1–V8 and R1–R8. Never connect telephone handsets or headsets, which use the same plug. The wiring is shown under [Sensor Connectors](./technical-data.md#sensor-connectors).
 
 :::
 

@@ -9,7 +9,7 @@ sidebar_position: 3
 
 The TempBox is built around an **ESP32-S3** and provides:
 
-- **16 × RJ11 (6P4C)** sensor ports (A1–D4), 8 on each side of the enclosure
+- **16 × RJ9 (4P4C)** sensor ports (A1–D4), 8 on each side of the enclosure
 - **4 independent OneWire buses** (A–D) for DS18B20 temperature sensors
 - **USB-C** for power supply and programming
 
@@ -65,20 +65,24 @@ Do this **before** mounting the sensors on the heating system, while all of them
 
 # Connectors
 
-## Sensor Ports (RJ11 6P4C)
+## Sensor Ports (RJ9 4P4C)
 
 *Connection for the DS18B20 temperature sensors.*
 
-> **Picture here**
+![RJ9 plug pinout for the DS18B20: GND on pin 1, pin 2 not used, data on pin 3 and VCC on pin 4](/img/tempbox/rj9-pinout.svg)
 
-| Pin | Signal | Description |
-|----:|--------|-------------|
-| 1 | -- | Not populated |
-| 2 | TBA | |
-| 3 | TBA | |
-| 4 | TBA | |
-| 5 | TBA | |
-| 6 | -- | Not populated |
+| Pin | Signal | Wire color |
+|:---:|:---|:---|
+| 1 | GND | Black |
+| 2 | Not used | – |
+| 3 | DATA (bus signal) | Yellow |
+| 4 | VCC (3.3 V) | Red |
+
+:::warning[If you wire a plug yourself]
+
+Wire colors can differ between manufacturers. Check the datasheet of your sensor and connect by **signal**, not by color. Swapping VCC and GND can destroy the sensor.
+
+:::
 
 :::tip
 

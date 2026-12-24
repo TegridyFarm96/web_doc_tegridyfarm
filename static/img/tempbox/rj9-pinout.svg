@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="470" viewBox="0 0 480 470" font-family="Arial, Helvetica, sans-serif" role="img">
+<title>RJ9 (4P4C) plug pinout for the DS18B20 sensors</title>
+<rect width="480" height="470" rx="10" fill="#fff"/>
+<text x="170" y="36" font-size="19" text-anchor="middle" fill="#222" font-weight="bold">DS18B20</text>
+<text x="170" y="57" font-size="13" text-anchor="middle" fill="#222" >ports A1–D4</text>
+<rect x="40" y="104" width="260" height="236" rx="8" fill="#eef1f4" stroke="#555" stroke-width="2"/>
+<rect x="128" y="112" width="84" height="220" rx="6" fill="none" stroke="#9aa3ab" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="260" y="92" font-size="16" text-anchor="middle" fill="#222" font-weight="bold">GND</text>
+<path d="M260 170V385" stroke="#222" stroke-width="16"/><path d="M260 170V385" stroke="#222222" stroke-width="12"/>
+<rect x="247" y="112" width="26" height="72" rx="3" fill="#e0b04a" stroke="#7a5a14" stroke-width="1.5"/>
+<text x="260" y="155" font-size="20" text-anchor="middle" fill="#222" font-weight="bold">1</text>
+<text x="260" y="406" font-size="13" text-anchor="middle" fill="#222" >black</text>
+<text x="200" y="92" font-size="16" text-anchor="middle" fill="#222" font-weight="bold">–</text>
+<rect x="187" y="112" width="26" height="72" rx="3" fill="#d5dade" stroke="#8a9299" stroke-width="1.5"/>
+<text x="200" y="155" font-size="20" text-anchor="middle" fill="#222" font-weight="bold">2</text>
+<text x="200" y="406" font-size="13" text-anchor="middle" fill="#222" >not used</text>
+<text x="140" y="92" font-size="16" text-anchor="middle" fill="#222" font-weight="bold">DATA</text>
+<path d="M140 170V385" stroke="#222" stroke-width="16"/><path d="M140 170V385" stroke="#f2c500" stroke-width="12"/>
+<rect x="127" y="112" width="26" height="72" rx="3" fill="#e0b04a" stroke="#7a5a14" stroke-width="1.5"/>
+<text x="140" y="155" font-size="20" text-anchor="middle" fill="#222" font-weight="bold">3</text>
+<text x="140" y="406" font-size="13" text-anchor="middle" fill="#222" >yellow</text>
+<text x="80" y="92" font-size="16" text-anchor="middle" fill="#222" font-weight="bold">VCC</text>
+<path d="M80 170V385" stroke="#222" stroke-width="16"/><path d="M80 170V385" stroke="#d62828" stroke-width="12"/>
+<rect x="67" y="112" width="26" height="72" rx="3" fill="#e0b04a" stroke="#7a5a14" stroke-width="1.5"/>
+<text x="80" y="155" font-size="20" text-anchor="middle" fill="#222" font-weight="bold">4</text>
+<text x="80" y="406" font-size="13" text-anchor="middle" fill="#222" >red</text>
+<text x="405" y="280" font-size="13" text-anchor="middle" fill="#222" >dashed:</text>
+<text x="405" y="297" font-size="13" text-anchor="middle" fill="#222" >clip at the back</text>
+<path d="M350 285H217" stroke="#777" stroke-width="1.2"/>
+<text x="240" y="436" font-size="13" text-anchor="middle" fill="#222" >Plug seen from the contact side, cable at the bottom.</text>
+<text x="240" y="454" font-size="13" text-anchor="middle" fill="#222" >Schematic, not to scale.</text>
+</svg>

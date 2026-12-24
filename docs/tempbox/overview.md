@@ -26,7 +26,7 @@ The TempBox is a **standalone device**. It is not part of the TBOX product famil
 
 - Up to 16 DS18B20 temperature sensors
 - 4 independent OneWire buses (A–D) with up to 4 sensors each
-- 16 labelled RJ11 sensor ports (A1–D4)
+- 16 labelled RJ9 sensor ports (A1–D4)
 - Per-sensor calibration offset
 - Wi-Fi with MQTT and Home Assistant auto-discovery
 - Integrated web server for configuration
