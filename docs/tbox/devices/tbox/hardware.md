@@ -43,6 +43,12 @@ The mains section is electrically isolated from the low-voltage electronics usin
 | Maximum Power | **200 W** |
 | Fuse | **1 A** |
 
+:::note
+
+Socket 7 is still in development. Its behavior has not been confirmed on the device.
+
+:::
+
 :::warning
 
 The phase-controlled output is designed **exclusively for resistive loads**.
@@ -124,6 +130,12 @@ Avoid routing the cable alongside mains wiring, switching power supplies, motor 
 | 11 | Capacitive Sensor 1 | Digital Input |
 | 12 | Capacitive Sensor 1 | Digital Input |
 
+:::note
+
+The firmware only supports valves 1–5. **Valve 6** on pin 3 cannot be used.
+
+:::
+
 ---
 
 ## HMI Connector
@@ -162,6 +174,12 @@ Do **not** connect the USB programming interfaces while the TBOX is powered from
 The TBOX provides **four independent RJ12 connectors** for controlling external **0–10 V dimmable devices**.
 
 Each connector has the same pin assignment and is electrically identical.
+
+:::note
+
+The firmware currently only drives **dimmer 1**, with the value from the display. Dimmers 2–4 are planned.
+
+:::
 
 The output assignment can be modified internally by changing the **2.54 mm jumper configuration** on the PCB. By default, the connectors are configured as shown below.
 

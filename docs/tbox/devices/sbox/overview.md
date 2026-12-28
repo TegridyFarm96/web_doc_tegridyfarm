@@ -1,7 +1,55 @@
 ---
 title: SBox
 sidebar_position: 1
-description: detailed information about the SBox
+description: Which sensors you can connect to the SBox and which ones deliver values.
 ---
 
-jojojoojojojojoo
+import Status from '@site/docs/tbox/_status.mdx';
+
+# SBox
+
+The SBox (sensor box) connects your sensors to the TBox. It has **8 I²C channels**, each for **one sensor**.
+
+<Status />
+
+## Supported Sensors
+
+The firmware reads these sensors:
+
+| Sensor | Connection | Values |
+|:---|:---|:---|
+| SHT3x | I²C, `0x44` | Temperature, humidity, dew point |
+| BME280 | I²C, `0x76` or `0x77` | Temperature, humidity, pressure, dew point |
+| BH1750 | I²C, `0x23` | Light in lx |
+| SGP40 | I²C, `0x59` | Raw gas value, **not** an air quality index |
+| DS18B20 | 1-Wire | Temperature. Up to 5 are planned, but numbers 4 and 5 show the value of number 3 |
+
+### In Development
+
+| Sensor | Intended values | Current state |
+|:---|:---|:---|
+| SCD4x (`0x62`) | CO₂, temperature, humidity | The measurement is not started after a normal start. *Expected:* no values |
+| BME680 (`0x76` or `0x77`) | Like BME280, plus gas | The measurement is never triggered. *Expected:* no values |
+| pH and 2 analog inputs | – | Not read |
+
+### Found, but No Values
+
+The sensor search recognizes these sensors, but the TBox shows no values for them: SGP30 (`0x58`), SCD30 (`0x61`), MLX (`0x5A`, `0x33`), VEML6075 (`0x10`), T6703 (`0x15`), HM3301 (`0x40`) and SEN0322 (`0x70`).
+
+### Not Available
+
+EC and soil moisture sensors are not supported. The water meter is only a placeholder.
+
+## Connect a Sensor
+
+1. Disconnect the TBox from the mains supply.
+2. Connect one sensor per channel. Wiring and pinout are described under [I²C Sensors](../../development/definition/sensor/i2c.md).
+3. Switch the TBox on and [search for the sensors](../../installation/overview.md#3-search-for-sensors). This is needed after every restart.
+
+:::warning[Many sensors at once]
+
+According to the developer, the sensor bus can fail when many I²C sensors are connected. It then only works again after the TBox has been disconnected from power. The cause is being investigated.
+
+:::
+
+The **Sensor Box** page always shows 1-Wire and analog sensors as offline. Use the command `sensor_value` in the [console](../tbox/webserver.md#console) to see all values.

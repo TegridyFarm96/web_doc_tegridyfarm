@@ -12,6 +12,12 @@ The TBox sensor system is based on four different numbering systems. Each serves
 - **Home Assistant Device Class** – Defines how a value is interpreted inside Home Assistant.
 - **Hardware Configuration** – Defines the fixed hardware position used by the communication protocol.
 
+:::note
+
+The tables on this page only define numbers. A listed sensor or value is **not necessarily supported** by the firmware. See [Supported Sensors](../../../devices/sbox/overview.md#supported-sensors).
+
+:::
+
 ---
 
 ## Sensor Functions

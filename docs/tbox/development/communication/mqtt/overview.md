@@ -3,6 +3,16 @@ title: MQTT
 sidebar_position: 1
 ---
 
+import Status from '@site/docs/tbox/_status.mdx';
+
+<Status />
+
+:::note[Not covered by the code check]
+
+The MQTT client details, the full contents of the Discovery messages and the connection behavior on this page are older and were not part of this check.
+
+:::
+
 ## Overview
 
 MQTT provides the network communication interface between the TBox and external automation systems.
@@ -126,9 +136,15 @@ The following command payloads are supported:
 |---------|----------|
 | `ON` | Switches the actuator on |
 | `OFF` | Switches the actuator off |
-| `0...100` | Enables the actuator and sets its output value |
+| `0...100` | Whole number as setpoint. Brightness has no effect on the dimmers |
 
-Numeric values are used for actuators with an adjustable setpoint, including the phase-controlled socket and 0–10 V dimmers.
+Commands only have an effect if **External Control (MQTT)** is enabled.
+
+:::danger[An empty message switches the output ON]
+
+Never publish an empty payload or any other text to a command topic.
+
+:::
 
 ## Sensor Values
 

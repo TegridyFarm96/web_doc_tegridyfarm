@@ -3,9 +3,19 @@ title: Configuration
 sidebar_position: 2
 ---
 
+import Status from '@site/docs/tbox/_status.mdx';
+
 ## Overview
 
-The MQTT connection must be configured before the TBox can communicate with an MQTT broker or Home Assistant.
+The MQTT connection must be configured before the TBox can communicate with an MQTT broker or Home Assistant. For a short step-by-step guide, see [Home Assistant](../../../home-assistant.md).
+
+<Status />
+
+:::note[Not covered by the code check]
+
+The details on saving, the connection process, reconnection and the connection status on this page are older and were not part of this check.
+
+:::
 
 The configuration is stored persistently inside the TBox and is restored automatically after a restart.
 
@@ -13,12 +23,14 @@ The configuration is stored persistently inside the TBox and is restored automat
 
 | Setting | Description | Example |
 |---------|-------------|---------|
-| Broker Address | IP address or hostname of the MQTT broker | `192.168.178.20` |
+| Broker Address | IP address or hostname of the MQTT broker | `192.168.1.20` |
 | Broker Port | TCP port used by the MQTT broker | `1883` |
 | Username | MQTT authentication username | `<broker-username>` |
 | Password | MQTT authentication password | `<broker-password>` |
-| Device Name | Individual name of the TBox | `TBox Greenhouse` |
-| External Control | Allows MQTT commands to control the outputs | Enabled |
+| MQTT-Thing | Name of the TBox. Does not change the MQTT topics | `TBox Greenhouse` |
+| External Control (MQTT) | Allows MQTT commands to control the outputs | Enabled |
+
+The MQTT page reloads every minute. Unsaved entries are lost.
 
 ## Broker Address
 
@@ -27,7 +39,7 @@ Enter the IP address or hostname of the MQTT broker.
 Example using an IP address:
 
 ```text
-192.168.178.20
+192.168.1.20
 ```
 
 Example using a hostname:
@@ -70,11 +82,9 @@ The configured MQTT account must have permission to publish and subscribe below 
 homeassistant/#
 ```
 
-## Device Name
+## MQTT-Thing
 
-The configured device name identifies the TBox inside the user interface.
-
-The internally generated MQTT device identifier is based on the device MAC address:
+The **MQTT-Thing** field does not change the MQTT topics. The internally generated MQTT device identifier is based on the device MAC address:
 
 ```text
 tbox<MAC address>
@@ -94,12 +104,12 @@ External control determines whether commands received through MQTT may control t
 
 | Value | Function |
 |-------|----------|
-| Disabled | MQTT commands are ignored for output control |
-| Enabled | Valid MQTT commands can control the outputs |
+| Disabled | Standard: the outputs are operated on the display. MQTT commands have no effect |
+| Enabled | The outputs are operated through MQTT |
 
 :::warning
 
-Enable external control only when the MQTT broker and connected automation system are configured correctly.
+Enable external control only when the MQTT broker and connected automation system are configured correctly. An **empty message** on a command topic switches the output **on**, see [Command Payloads](./actuators.md#command-payloads).
 
 :::
 
@@ -113,7 +123,7 @@ The following values are stored persistently:
 - Broker port
 - Username
 - Password
-- Device name
+- MQTT-Thing
 - External-control setting
 
 The settings remain available after restarting or disconnecting the TBox from its power supply.
@@ -141,11 +151,11 @@ A typical configuration using the Home Assistant Mosquitto broker could look lik
 
 | Setting | Example |
 |---------|---------|
-| Broker Address | `192.168.178.20` |
+| Broker Address | `192.168.1.20` |
 | Broker Port | `1883` |
 | Username | `tbox` |
 | Password | MQTT user password |
-| Device Name | `TBox Greenhouse` |
+| MQTT-Thing | `TBox Greenhouse` |
 | External Control | Enabled |
 
 The MQTT username and password must correspond to a valid account configured for the Home Assistant MQTT broker.
@@ -175,7 +185,7 @@ Check:
 
 ### TBox is connected but no entities appear
 
-Check:
+Wait first: outputs appear after about 1 minute, sensors follow at most one per minute. Then check:
 
 - The Home Assistant MQTT integration is active.
 - MQTT Discovery is enabled in Home Assistant.

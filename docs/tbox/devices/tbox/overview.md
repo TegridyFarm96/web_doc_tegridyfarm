@@ -1,7 +1,50 @@
 ---
 title: TBox
 sidebar_position: 1
-description: detailed information about the TBox
+description: What the TBox measures, what it switches and how you operate it.
 ---
 
-jojojoojojojojoo
+import Status from '@site/docs/tbox/_status.mdx';
+import Safety from '@site/docs/tbox/_safety.mdx';
+
+# TBox
+
+The TBox is the central unit. It reads the connected sensors, measures power and energy, and switches sockets, pumps and valves.
+
+<Status />
+
+<Safety />
+
+## What It Can Do
+
+- Measure its housing temperature, power, voltage, current and energy
+- Read sensors on the [SBox](../sbox/overview.md), [PBox](../pbox/overview.md) and [VBox](../vbox/overview.md)
+- Switch outputs from the display or through MQTT
+- Show values and settings in the [browser](./webserver.md)
+- Exchange data with [Home Assistant](../../home-assistant.md)
+
+Timers, automatic control, recipes, clouds and alarms are **not active**.
+
+## Outputs
+
+| Output | Function |
+|:---|:---|
+| 6 switched sockets | On / off |
+| 5 pumps (PBox) | On / off, no dosing |
+| 5 valves (VBox) | On / off |
+| Dimmer 1 | Driven with the value from the display. Brightness through MQTT has no effect |
+| Dimmers 2–4 | Planned, not driven yet |
+| Socket 7 (adjustable) | In development, not confirmed on the device |
+
+Observe the electrical limits under [Hardware](./hardware.md#power-outputs).
+
+## Operating Modes
+
+- **Standard:** You operate the outputs on the display.
+- **External Control (MQTT):** You operate the outputs through MQTT, for example from Home Assistant. Tick **External Control (MQTT)** on the [MQTT page](./webserver.md#mqtt).
+
+Without the tick, commands from Home Assistant have no effect.
+
+## Status LED
+
+"WLED" on the TBox only means a blinking green status LED. It has nothing to do with the WLED software for LED strips.

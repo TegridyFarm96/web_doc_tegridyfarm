@@ -3,179 +3,60 @@ title: MQTT API
 sidebar_position: 5
 ---
 
+import Status from '@site/docs/tbox/_status.mdx';
+
 ## Overview
 
-This page provides a complete reference of all MQTT topics used by the TBox.
+This page lists the MQTT topics of the TBox. `<MAC>` is the MAC address of the TBox.
 
-Topics follow the Home Assistant MQTT Discovery specification.
+<Status />
 
-## Topic Format
+## Outputs
 
 ```text
-homeassistant/<component>/<device>/<identifier>/<type>
+homeassistant/<component>/tbox<MAC>/<name>/<set|state|config>
 ```
 
-| Field | Description |
-|-------|-------------|
-| `component` | MQTT entity type (`sensor`, `switch`, `light`, `fan`) |
-| `device` | Unique TBox identifier |
-| `identifier` | Individual actuator or sensor |
-| `type` | `config`, `state` or `set` |
+| Output | Component | Names |
+|--------|-----------|-------|
+| Sockets 1–6 | `switch` | `socket01` – `socket06` |
+| Socket 7 | `fan` | `socket07` |
+| Pumps 1–5 | `switch` | `pump01` – `pump05` |
+| Dimmers 1–4 | `light` | `dimmer01` – `dimmer04` |
+| Valves 1–5 | `switch` | `valve01` – `valve05` |
 
----
+| Type | Direction | Content |
+|------|-----------|---------|
+| `set` | To the TBox | Command |
+| `state` | From the TBox | Current state, retained, about every 1.25 seconds |
+| `config` | From the TBox | Home Assistant Discovery, after about 1 minute |
 
-## Switches
+## Commands
 
-### Socket 1
+| Payload | Description |
+|---------|-------------|
+| `ON` | Switch on |
+| `OFF` | Switch off |
+| `0` – `100` | Whole number as setpoint. Brightness has no effect on the dimmers |
 
-| Topic Type | Topic |
-|------------|-------|
-| Config | `homeassistant/switch/<device>/socket01/config` |
-| State | `homeassistant/switch/<device>/socket01/state` |
-| Command | `homeassistant/switch/<device>/socket01/set` |
+Commands only have an effect if **External Control (MQTT)** is enabled.
 
-### Socket 2
+:::danger[An empty message switches the output ON]
 
-| Topic Type | Topic |
-|------------|-------|
-| Config | `homeassistant/switch/<device>/socket02/config` |
-| State | `homeassistant/switch/<device>/socket02/state` |
-| Command | `homeassistant/switch/<device>/socket02/set` |
+Never publish an empty payload or any other text to a `set` topic. Clearing a retained message on a `set` topic also publishes an empty payload.
 
-...
-
-### Pump 1
-
-| Topic Type | Topic |
-|------------|-------|
-| Config | `homeassistant/switch/<device>/pump01/config` |
-| State | `homeassistant/switch/<device>/pump01/state` |
-| Command | `homeassistant/switch/<device>/pump01/set` |
-
-...
-
-### Valve 1
-
-| Topic Type | Topic |
-|------------|-------|
-| Config | `homeassistant/switch/<device>/valve01/config` |
-| State | `homeassistant/switch/<device>/valve01/state` |
-| Command | `homeassistant/switch/<device>/valve01/set` |
-
-...
-
----
-
-## Phase Controlled Socket
-
-### Socket 7
-
-| Topic Type | Topic |
-|------------|-------|
-| Config | `homeassistant/fan/<device>/socket07/config` |
-| State | `homeassistant/fan/<device>/socket07/state` |
-| Command | `homeassistant/fan/<device>/socket07/set` |
-
----
-
-## Dimmers
-
-### Dimmer 1
-
-| Topic Type | Topic |
-|------------|-------|
-| Config | `homeassistant/light/<device>/dimmer01/config` |
-| State | `homeassistant/light/<device>/dimmer01/state` |
-| Command | `homeassistant/light/<device>/dimmer01/set` |
-
-...
-
----
+:::
 
 ## Sensors
 
-Temperature example
-
-| Topic Type | Topic |
-|------------|-------|
-| Config | `homeassistant/sensor/<device>/temperature/config` |
-| State | `homeassistant/sensor/<device>/temperature/state` |
-
-Humidity example
-
-| Topic Type | Topic |
-|------------|-------|
-| Config | `homeassistant/sensor/<device>/humidity/config` |
-| State | `homeassistant/sensor/<device>/humidity/state` |
-
-Power example
-
-| Topic Type | Topic |
-|------------|-------|
-| Config | `homeassistant/sensor/<device>/power/config` |
-| State | `homeassistant/sensor/<device>/power/state` |
-
-Energy example
-
-| Topic Type | Topic |
-|------------|-------|
-| Config | `homeassistant/sensor/<device>/energy/config` |
-| State | `homeassistant/sensor/<device>/energy/state` |
-
-...
-
----
-
-## Payload Reference
-
-### Switches
-
-| Payload | Description |
-|----------|-------------|
-| `ON` | Enable output |
-| `OFF` | Disable output |
-
-### Dimmers
-
-| Payload | Description |
-|----------|-------------|
-| `0...100` | Output value (%) |
-
-### Phase Controlled Socket
-
-| Payload | Description |
-|----------|-------------|
-| `0...100` | Output value (%) |
-
-### Sensors
-
-Sensor state topics publish the measured value as a numeric payload.
-
-Examples:
-
 ```text
-23.6
+homeassistant/sensor/tbox<MAC>/sensor_<number>_<class>/<state|config>
 ```
 
-```text
-48.2
-```
+State payload:
 
 ```text
-1013.4
+{"<class>": 23.5}
 ```
 
-```text
-156.8
-```
-
----
-
-## MQTT Components
-
-| Home Assistant Component | Used For |
-|--------------------------|----------|
-| `switch` | Sockets, Pumps, Valves |
-| `fan` | Phase Controlled Socket |
-| `light` | 0–10 V Dimmers |
-| `sensor` | All Process Values |
+State messages are retained and published about every 33 seconds. Units and timing are described under [Sensors](./sensors.md).

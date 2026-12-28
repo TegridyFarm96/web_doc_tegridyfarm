@@ -16,7 +16,7 @@ Explore the hardware, technical specifications and firmware information for ever
       alt="TBOX"
     />
     <p>
-      Central control unit for automation, monitoring and communication.
+      Central control unit for switching, monitoring and communication.
     </p>
   </a>
 

@@ -1,171 +1,124 @@
 ---
 title: Web Server
 sidebar_position: 2
+description: All pages and settings of the TBox in the browser.
 ---
 
-## Overview
+import Status from '@site/docs/tbox/_status.mdx';
 
-The TBOX includes an integrated web server for configuration, diagnostics and firmware updates.
+# Web Server
 
-The interface is accessible from any modern web browser and requires no additional software.
+You set up the TBox in your browser, on a phone, tablet or computer. For the first connection, follow the [installation guide](../../installation/overview.md#2-connect-to-wi-fi).
 
-## First Start
+<Status />
 
-On the first startup, the TBOX automatically creates its own Wi-Fi Access Point for commissioning.
+:::warning
 
-| Parameter | Value |
-|-----------|-------|
-| SSID | `TF_<MAC-Address>` |
-| Password | `theskyisthelimit` |
-| Default IP | `192.168.4.1` |
+Use the TBox only in your own, trusted network and never make it reachable from the internet.
 
-After connecting, open the following address in your browser:
+:::
 
-```
-http://192.168.4.1
-```
+![Main menu](/img/tbox/webserver/Webserver_Main.png)
 
-Once the Wi-Fi credentials have been configured, the TBOX becomes accessible through your local network.
+*The pictures on this page are examples. Your values can differ.*
 
----
+## WiFi
 
-## Main Menu
+Enter the name and password of your home network. Open networks do not work.
 
-The main menu provides quick access to all available configuration and diagnostic pages.
+The country you select is not saved. After a restart, Germany is used again.
 
-![Main Menu](/img/tbox/webserver/Webserver_Main.png)
+## MQTT
 
----
+| Setting | What to enter |
+|:---|:---|
+| External Control (MQTT) | Tick this to operate the outputs through MQTT instead of the display |
+| Broker IP-Addr | Address of your MQTT broker |
+| Port | Port of your MQTT broker, default `1883` |
+| User / Password | Login for your MQTT broker |
+| MQTT-Thing | Does not change the MQTT topics |
 
-## Wi-Fi Configuration
-
-Configure the wireless network connection.
-
-Features:
-
-- Select Wi-Fi network
-- Enter password
-- Select country
-- Connect to network
-
-![Wi-Fi Configuration](/img/tbox/webserver/Webserver_Wifi.png)
-
----
-
-## MQTT Configuration
-
-Configure the MQTT broker used for Home Assistant communication.
-
-Parameters:
-
-- Broker IP
-- Port
-- Username
-- Password
-- Device Name
-- External MQTT Control
-
-![MQTT Configuration](/img/tbox/webserver/Webserver_Mqtt.png)
-
----
+This page reloads every minute. Unsaved entries are lost, so have your details ready. More under [Home Assistant](../../home-assistant.md).
 
 ## I/O Status
 
-Displays the current status of outputs and selected sensor values.
+Shows the state of the outputs and the sensor values.
 
-Useful during commissioning and troubleshooting.
+- From the third sensor value on, the **units are wrong**.
+- **Valve 06** does not exist.
 
 ![I/O Status](/img/tbox/webserver/Webserver_iostatus.png)
 
----
-
 ## Sensor Box
 
-Configuration page for the SBOX.
+| Setting | Meaning | Default |
+|:---|:---|:---:|
+| Disable Communication | When ticked, the sensors on the SBox are not read. The **old values stay on display** | Off |
+| pH High / Low / Offset | No effect | 3.0 / 2.5 / 0.2 |
 
-Functions:
-
-- Enable/Disable communication
-- pH calibration
-- OneWire status
-- I²C status
-- Analog input status
+1-Wire and analog sensors are always shown as offline here. This page also reloads every minute, and unsaved entries are lost.
 
 ![Sensor Box](/img/tbox/webserver/Webserver_Sbox1.png)
 
----
+## PBox
 
-## PBOX
+| Setting | Options | Default |
+|:---|:---|:---:|
+| Pump flow rate | ml/min for each pump | 90 |
+| Level sensor, maximum voltage | 3.3 / 5 / 10 V | 5 V |
+| Level sensor, measuring range | 1 / 2 / 3 / 5 / 10 m | 2 m |
+| Tank height | From 1 cm | 25 cm |
+| Tank volume | From 1 L | 20 L |
 
-Configure pump calibration and tank parameters.
+:::note
 
-Functions:
+Saving currently sets all pump flow rates to 0. After a restart they are back to 90 ml/min. The pumps are only switched on and off, the TBox does not dose.
 
-- Pump flow rates
-- Analog level sensor
-- Tank dimensions
+:::
 
-![PBOX Settings](/img/tbox/webserver/Webserver_Pbox1.png)
+![PBox settings](/img/tbox/webserver/Webserver_Pbox1.png)
 
----
+## VBox
 
-## VBOX
+| Setting | Options | Default |
+|:---|:---|:---:|
+| Capacitive sensor 1 | NC / NO | NC |
+| Capacitive sensor 2 | NC / NO | NO |
+| Level sensor, maximum voltage | 3.3 / 5 / 10 V | 5 V |
+| Level sensor, measuring range | 1 / 2 / 3 / 5 / 10 m | 2 m |
+| Tank height | From 1 cm | 25 cm |
+| Tank volume | From 1 L | 20 L |
 
-Configure capacitive sensors and tank parameters.
+![VBox settings](/img/tbox/webserver/Webserver_Vbox1.png)
 
-Functions:
+## Information
 
-- NC / NO selection
-- Analog level sensor
-- Tank dimensions
+Shows details of your TBox, such as hardware and firmware version, network and time. Do not share screenshots of this page: they contain details of your network.
 
-![VBOX Settings](/img/tbox/webserver/Webserver_Vbox1.png)
+## Firmware
 
----
+Upload a `.bin` file here to update the TBox. It then restarts. The URL field has no function.
 
-## Device Information
+:::danger[Switch off pumps and valves first]
 
-Displays diagnostic information about the TBOX.
+Outputs **stay on** during the update.
 
-Information includes:
+:::
 
-- Hardware Version
-- Firmware Version
-- Wi-Fi Status
-- IP Address
-- MAC Address
-- MQTT Configuration
-- Current Time
-
-![Device Information](/img/tbox/webserver/Webserver_Info.png)
-
----
-
-## Firmware Update
-
-The firmware can be updated directly from the web interface.
-
-Supported methods:
-
-- Upload firmware file
-- Firmware URL
-
-The device restarts automatically after a successful update.
-
-![Firmware Update](/img/tbox/webserver/Webserver_Firmware.png)
-
----
+![Firmware update](/img/tbox/webserver/Webserver_Firmware.png)
 
 ## Console
 
-The live console displays debug messages generated by the firmware.
+The console is not in the menu. Open it with `http://<address-of-your-TBox>/console`.
 
-Useful for:
-
-- Startup diagnostics
-- Connection status
-- Sensor detection
-- Error messages
-- Firmware updates
+| Command | What it is for |
+|:---|:---|
+| `help` | List of commands |
+| `ping` | Test whether the console responds |
+| `scan_bus` | Search for sensors, takes about 10 seconds. Needed after every restart |
+| `sensor_address` | Sensor addresses |
+| `sensor_value` | All values |
+| `dia_energy` | Error rate of the energy measurement chip |
+| `dia_system` | Memory, up to 1 minute old |
 
 ![Console](/img/tbox/webserver/Webserver_Console.png)

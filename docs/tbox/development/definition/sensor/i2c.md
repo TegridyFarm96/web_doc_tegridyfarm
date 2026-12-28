@@ -85,6 +85,14 @@ This is a general example, not the schematic of a specific TegridyFarm board. Pu
 
 The type ID refers to the [Sensor Types](./overview.md#sensor-types) table. Addresses are 7-bit factory defaults.
 
+:::warning[Not every listed sensor delivers values]
+
+This table describes the sensors themselves. According to the firmware code (commit `37be213`), only SHT3x at `0x44`, BME280, BH1750 at `0x23` and SGP40 are read at the moment. See [Supported Sensors](../../../devices/sbox/overview.md#supported-sensors).
+
+The firmware looks for the SEN0322 at `0x70`, not at its factory default address, and does not read its values yet.
+
+:::
+
 | Type ID | Sensor | Measures | I²C Address |
 |--------:|--------|----------|-------------|
 | 20 | SHTx | Temperature, humidity | SHT3x / SHT4x: `0x44`, SHT2x: `0x40` |
@@ -160,6 +168,6 @@ Each sensor type is tested individually on the SBox. This table shows which sens
 
 | Problem | Possible Cause |
 |---------|----------------|
-| Sensor not detected | SDA and SCL swapped, no supply voltage, wrong address, or sensor not in I²C mode |
+| Sensor not detected | No [sensor search](../../../installation/overview.md#3-search-for-sensors) since the last restart, SDA and SCL swapped, no supply voltage, wrong address, or sensor not in I²C mode |
 | Sensor gets hot | VCC and GND swapped. Disconnect the sensor immediately |
 | Values drop out | Cable too long, interference, loose contact, or missing pull-ups |

@@ -6,7 +6,13 @@ description: Technical specifications of the TegridyFarm TBox central control un
 
 # Quick Facts
 
-> **TBox** is the central control unit of the TegridyFarm ecosystem, designed for automation, monitoring and intelligent power distribution.
+> **TBox** is the central control unit of the TegridyFarm ecosystem, designed for switching, monitoring and power distribution.
+
+:::note
+
+This page describes the planned hardware. Not all of it is supported by the firmware yet: only dimmer 1 of the four 0–10 V outputs is driven, and the dimmable AC output is still in development. See [Known Limitations](../../known-limitations.md).
+
+:::
 
 | | |
 |:---|:---|
@@ -16,7 +22,7 @@ description: Technical specifications of the TegridyFarm TBox central control un
 | **Connectivity** | Wi-Fi |
 | **Outputs** | 7 × AC Outputs, 4 × 0–10 V Outputs |
 | **Expansion** | M12 interfaces for SBox, PBox, VBox and HBox |
-| **Firmware Updates** | OTA Supported |
+| **Firmware Updates** | Upload in the browser |
 | **Mounting** | Wall Mount |
 
 ---

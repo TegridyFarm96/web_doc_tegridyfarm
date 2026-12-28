@@ -3,6 +3,12 @@ title: STM32 Phase Control
 sidebar_position: 4
 ---
 
+:::note
+
+Socket 7 is still in development. Its behavior has not been confirmed on the device.
+
+:::
+
 ## Overview
 
 The STM32 controls the dimmable 230 V AC socket using phase-angle control.
