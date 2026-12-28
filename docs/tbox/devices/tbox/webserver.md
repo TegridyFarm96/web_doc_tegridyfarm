@@ -76,7 +76,7 @@ Tap **Apply** to save. How the maximum run time works is described under [PBox](
 :::note[Pump flow rates]
 
 - **Older firmware:** Saving sets all pump flow rates to 0. After a restart they are back to 90 ml/min.
-- **Newer firmware:** The flow rates are saved permanently. Enter them once again after the update, otherwise 90 ml/min applies.
+- **Newer firmware:** The flow rates are saved permanently. Enter them once again after the update, otherwise 90 ml/min applies. Fill in all five fields with a number above 0: the TBox does not check them, and an empty field is saved as 0.
 
 The pumps are only switched on and off, the TBox does not dose.
 

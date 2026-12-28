@@ -23,7 +23,8 @@ Timers, automatic control, recipes, clouds and alarms are not active.
 
 - **Valves have no maximum run time.** Pumps only have one with the [newer firmware](./devices/pbox/overview.md#maximum-run-time).
 - **During a firmware update**, outputs keep their state and the maximum run time of the pumps is not monitored.
-- **Relays can stay off until the next restart** if the relay chip in the TBox does not answer at startup. The newer firmware tries again every 5 seconds. If the chip is reset during operation, for example by a voltage drop, the relays stay off until the restart there too.
+- **Relays can stay off until the next restart** if the relay chip in the TBox does not answer at startup. The newer firmware tries again every 5 seconds. Once the chip answers, the relays switch to their last commanded state, so a pump can start with a delay. If the chip is reset during operation, for example by a voltage drop, the relays stay off until the restart there too.
+- *Expected:* **Relays, including those of the pumps, can switch on by themselves at power-on** if the connection to the relay chip is disturbed at that moment. From commit `70ee250`, the firmware only activates the relay outputs after the chip has confirmed that all relays are off. This is **not on the device yet** and has not been tested. Neither the version number nor the web pages show whether it is included.
 
 ## Sensors
 
