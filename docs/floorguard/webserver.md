@@ -14,7 +14,7 @@ You set up the FloorGuard in your browser, on a phone, tablet or computer.
 2. Connect your phone or computer to this network:
 
    - **Network:** `FloorGuard_XXXXXX` *(the last 6 characters are different on every device)*
-   - **Password:** `floorguard123`
+   - **Password:** not listed in this documentation
 
 3. Open `http://192.168.4.1` in your browser. If your phone reports that the network has no internet, stay connected.
 4. Tap **WiFi**, select your home network, enter its password and tap **Save WiFi**. The connection to the FloorGuard may drop for a moment.

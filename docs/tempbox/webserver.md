@@ -16,7 +16,7 @@ On startup, the TempBox creates its own Wi-Fi access point for commissioning.
 | Parameter | Value |
 |-----------|-------|
 | SSID | `TempBox_<XXXXXX>` *(last 6 digits of the MAC address)* |
-| Password | `tempbox123` |
+| Password | Not listed in this documentation |
 | Default IP | `192.168.4.1` |
 
 After connecting, open the following address in your browser:
