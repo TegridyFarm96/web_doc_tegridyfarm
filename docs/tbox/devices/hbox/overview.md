@@ -16,4 +16,6 @@ The HBox is the display of the TBox. According to the firmware, it shows values 
 
 In standard mode, you operate the outputs on the display. If **External Control (MQTT)** is ticked on the [MQTT page](../tbox/webserver.md#mqtt), you operate them through MQTT instead.
 
-Dimmer 1 uses the value from the display. Brightness sent through MQTT has no effect.
+Dimmer 1 uses the value from the display. On / off has no effect on the dimmers, and neither has brightness sent through MQTT.
+
+When you switch **socket 7** off on the display, the TBox still sends a setpoint of 10 %. See [Known Limitations](../../known-limitations.md#outputs).

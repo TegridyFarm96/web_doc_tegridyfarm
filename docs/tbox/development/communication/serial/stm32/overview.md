@@ -13,6 +13,15 @@ Socket 7 is still in development. Its behavior has not been confirmed on the dev
 
 :::
 
+:::warning[Known faults in the firmware]
+
+This page describes the intended telegram. According to the firmware code (version 2026.12.1), the ESP32 currently behaves differently:
+
+- **Incomplete telegram:** Only the first 4 of the 6 bytes are sent. Byte 4 and the checksum in byte 5 are missing.
+- **Off is not off:** When socket 7 is switched off on the display, a setpoint of 10 % is still sent. The on / off state is not evaluated.
+
+:::
+
 ## Overview
 
 The STM32 controls the dimmable 230 V AC socket using phase-angle control.

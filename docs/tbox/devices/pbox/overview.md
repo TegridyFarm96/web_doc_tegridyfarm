@@ -23,7 +23,14 @@ Pumps are only switched **on and off**. The TBox does not dose: it does not stop
 
 *Newer firmware only, not tested on the device yet. With older firmware, a pump runs until it is switched off.*
 
-The TBox switches each pump off once it has run for its maximum time without a break. This applies to operation on the display and through MQTT.
+The TBox is meant to switch each pump off once it has run for its maximum time without a break. This applies to operation on the display and through MQTT.
+
+:::warning[Not an exact or guaranteed switch-off]
+
+- **The pump can run longer than set.** The TBox cannot check the time while its program is held up, for example because the MQTT broker does not answer, while sensors are read or during a Wi-Fi search. In a simulation, a pump set to 60 seconds ran for up to 92 seconds. This has not been measured on a device.
+- **There is no pause.** After the stop, a new `ON` starts the pump again immediately, for the full time.
+
+:::
 
 - **Set the time:** on the [PBox page](../tbox/webserver.md#pbox) under **Pump Max. Runtime (s)**, separately for each pump. Allowed are 1 to 3600 seconds, the default is 60 seconds.
 - **It cannot be switched off:** invalid entries such as `0` keep the previous value.

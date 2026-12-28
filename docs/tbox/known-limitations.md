@@ -22,9 +22,12 @@ Timers, automatic control, recipes, clouds and alarms are not active.
 ## Outputs
 
 - **Valves have no maximum run time.** Pumps only have one with the [newer firmware](./devices/pbox/overview.md#maximum-run-time).
+- **The maximum run time of the pumps is not exact.** A pump can run longer if the program of the TBox is held up, and a new `ON` starts it again immediately.
+- **Socket 7 does not work reliably yet.** When it is switched off on the display, the TBox still sends a setpoint of 10 %. The message to the [phase control](./development/communication/serial/stm32/overview.md) is also incomplete. *Expected:* the socket may not switch off completely or may not react correctly.
+- **Dimmers 1–4 cannot be controlled separately.** Only the output of dimmer 1 is driven, with the value for dimmer 1 from the display. `ON` and `OFF` have no effect.
 - **During a firmware update**, outputs keep their state and the maximum run time of the pumps is not monitored.
 - **Relays can stay off until the next restart** if the relay chip in the TBox does not answer at startup. The newer firmware tries again every 5 seconds. Once the chip answers, the relays switch to their last commanded state, so a pump can start with a delay. If the chip is reset during operation, for example by a voltage drop, the relays stay off until the restart there too.
-- *Expected:* **Relays, including those of the pumps, can switch on by themselves at power-on** if the connection to the relay chip is disturbed at that moment. From commit `70ee250`, the firmware only activates the relay outputs after the chip has confirmed that all relays are off. This is **not on the device yet** and has not been tested. Neither the version number nor the web pages show whether it is included.
+- *Expected:* **Relays, including those of the pumps, can switch on by themselves at power-on** if the connection to the relay chip is disturbed at that moment. The newer firmware only activates the relay outputs after the chip has confirmed that all relays are off. This has **not been tested on the device yet**.
 
 ## Sensors
 

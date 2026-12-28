@@ -131,7 +131,7 @@ The TBox subscribes to the command topics after connecting to the broker.
 
 ## Actuator Commands
 
-Commands only switch outputs if **External Control (MQTT)** is enabled. Brightness has no effect on the dimmers.
+Commands only switch outputs if **External Control (MQTT)** is enabled. On / off and brightness have no effect on the dimmers.
 
 <MqttCommands />
 

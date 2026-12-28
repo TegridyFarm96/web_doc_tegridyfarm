@@ -66,7 +66,7 @@ The mains section is electrically isolated from the low-voltage electronics usin
 
 :::note
 
-Socket 7 is still in development. Its behavior has not been confirmed on the device.
+Socket 7 is still in development and has [known faults](../../known-limitations.md#outputs). Its behavior has not been confirmed on the device.
 
 :::
 
@@ -200,7 +200,7 @@ Each connector has the same pin assignment and is electrically identical.
 
 :::note
 
-The firmware currently only drives **dimmer 1**, with the value from the display. Dimmers 2–4 are planned.
+The firmware currently only drives **dimmer 1**, with the value from the display. On / off has no effect. Dimmers 2–4 are planned.
 
 :::
 

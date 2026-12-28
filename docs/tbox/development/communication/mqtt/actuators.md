@@ -44,7 +44,7 @@ homeassistant/switch/tboxAABBCCDDEEFF/socket01/config
 
 Commands only switch outputs if **External Control (MQTT)** is enabled.
 
-Brightness sent to a dimmer has no effect, and the behavior of socket 7 has not been confirmed on the device.
+Commands sent to a dimmer have no effect on its output. Socket 7 has [known faults](../../../known-limitations.md#outputs), and its behavior has not been confirmed on the device.
 
 <MqttCommands />
 

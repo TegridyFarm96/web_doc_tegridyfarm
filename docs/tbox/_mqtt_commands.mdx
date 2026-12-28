@@ -13,9 +13,9 @@
 
 Never send an empty message or any other text to a `set` topic. Deleting a retained message in an MQTT program also sends an empty message.
 
-- **Firmware up to commit `37be213`:** An empty message **switches the output on**, including pumps and valves. Other invalid messages can switch it on too. Sockets 1–6, pumps and valves also accept numbers, and every number from `0` to `100` switches them on.
-- **Firmware from commit `36d9290`:** Empty and invalid messages leave the output unchanged. This has **not been tested on the device yet**.
+- **Version 2026.08.1:** An empty message **switches the output on**, including pumps and valves. Other invalid messages can switch it on too. Sockets 1–6, pumps and valves also accept numbers, and every number from `0` to `100` switches them on.
+- **From version 2026.12.1:** Empty and invalid messages leave the output unchanged. This has **not been tested on the device yet**.
 
-Both show the version 2026.08.1, so the version number does not tell you which one is installed. If the PBox page has a section **Pump Max. Runtime (s)**, invalid messages are already ignored. If your own automations send numbers to sockets 1–6, pumps or valves, change them to `ON` and `OFF`.
+The **Information** page of the TBox shows which version is installed. If your own automations send numbers to sockets 1–6, pumps or valves, change them to `ON` and `OFF`.
 
 :::

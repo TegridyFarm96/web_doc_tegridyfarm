@@ -34,3 +34,15 @@ The actuator system defines all controllable outputs of the TBox. Each actuator 
 | 19 | Valve 3 | Relay Output |
 | 20 | Valve 4 | Relay Output |
 | 21 | Valve 5 | Relay Output |
+
+## Relay Refresh
+
+*Newer firmware (from version 2026.12.1), not tested on the device yet.*
+
+The relays of sockets 1–6, the pumps and the valves are switched by an MCP23017 on the I²C bus. The firmware writes their state:
+
+- immediately when an output changes,
+- every second, even without a change,
+- again after 250 ms if the MCP23017 reports an error.
+
+If a switching command is lost on the bus, it is therefore repeated after about 1 second. This only works while the main loop is running and the I²C bus is working.

@@ -32,9 +32,9 @@ Timers, automatic control, recipes, clouds and alarms are **not active**.
 | 6 switched sockets | On / off |
 | 5 pumps (PBox) | On / off, no dosing. Newer firmware: off after the [maximum run time](../pbox/overview.md#maximum-run-time) |
 | 5 valves (VBox) | On / off |
-| Dimmer 1 | Driven with the value from the display. Brightness through MQTT has no effect |
+| Dimmer 1 | Driven with the value from the display. On / off and brightness through MQTT have no effect |
 | Dimmers 2–4 | Planned, not driven yet |
-| Socket 7 (adjustable) | In development, not confirmed on the device |
+| Socket 7 (adjustable) | In development, with [known faults](../../known-limitations.md#outputs) |
 
 Observe the electrical limits under [Hardware](./hardware.md#power-outputs).
 
