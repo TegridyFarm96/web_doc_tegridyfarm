@@ -109,7 +109,7 @@ External control determines whether commands received through MQTT may control t
 
 :::warning
 
-Enable external control only when the MQTT broker and connected automation system are configured correctly. An **empty message** on a command topic switches the output **on**, see [Command Payloads](./actuators.md#command-payloads).
+Enable external control only when the MQTT broker and connected automation system are configured correctly. With older firmware, an **empty message** on a command topic switches the output **on**, see [Command Payloads](./actuators.md#command-payloads).
 
 :::
 

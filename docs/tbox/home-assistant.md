@@ -5,6 +5,7 @@ description: Connect the TBox to Home Assistant through MQTT and switch its outp
 ---
 
 import Status from '@site/docs/tbox/_status.mdx';
+import MqttCommands from '@site/docs/tbox/_mqtt_commands.mdx';
 import Safety from '@site/docs/tbox/_safety.mdx';
 
 # Home Assistant
@@ -61,12 +62,6 @@ Commands go to the `set` topic of an output, for example for pump 1:
 homeassistant/switch/tbox<MAC>/pump01/set
 ```
 
-Send only `ON`, `OFF` or a whole number from `0` to `100`. To switch something off, use `OFF`.
-
-:::danger[An empty message switches the output ON]
-
-Never send an empty message or any other text to a `set` topic. An empty message **switches the output on**, including pumps and valves. Deleting a retained message in an MQTT program also sends an empty message.
-
-:::
+<MqttCommands />
 
 All topics and names are listed in the [MQTT reference](./development/communication/mqtt/mqtt_api.md).

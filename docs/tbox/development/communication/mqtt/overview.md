@@ -4,6 +4,7 @@ sidebar_position: 1
 ---
 
 import Status from '@site/docs/tbox/_status.mdx';
+import MqttCommands from '@site/docs/tbox/_mqtt_commands.mdx';
 
 <Status />
 
@@ -130,21 +131,9 @@ The TBox subscribes to the command topics after connecting to the broker.
 
 ## Actuator Commands
 
-The following command payloads are supported:
+Commands only have an effect if **External Control (MQTT)** is enabled. Brightness has no effect on the dimmers.
 
-| Payload | Function |
-|---------|----------|
-| `ON` | Switches the actuator on |
-| `OFF` | Switches the actuator off |
-| `0...100` | Whole number as setpoint. Brightness has no effect on the dimmers |
-
-Commands only have an effect if **External Control (MQTT)** is enabled.
-
-:::danger[An empty message switches the output ON]
-
-Never publish an empty payload or any other text to a command topic.
-
-:::
+<MqttCommands />
 
 ## Sensor Values
 

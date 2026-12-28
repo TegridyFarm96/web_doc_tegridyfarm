@@ -4,6 +4,7 @@ sidebar_position: 3
 ---
 
 import Status from '@site/docs/tbox/_status.mdx';
+import MqttCommands from '@site/docs/tbox/_mqtt_commands.mdx';
 import Safety from '@site/docs/tbox/_safety.mdx';
 
 ## Overview
@@ -43,19 +44,9 @@ homeassistant/switch/tboxAABBCCDDEEFF/socket01/config
 
 Commands only have an effect if **External Control (MQTT)** is enabled.
 
-| Payload | Result |
-|---------|--------|
-| `ON` | Switches the output on |
-| `OFF` | Switches the output off |
-| `0` – `100` | Whole number as setpoint |
+Brightness sent to a dimmer has no effect, and the behavior of socket 7 has not been confirmed on the device.
 
-Use `OFF` to switch an output off. Brightness sent to a dimmer has no effect, and the behavior of socket 7 has not been confirmed on the device.
-
-:::danger[An empty message switches the output ON]
-
-Never publish an empty payload or any other text to a `set` topic. An empty payload **switches the output on**, including pumps and valves. Clearing a retained message on a `set` topic also publishes an empty payload.
-
-:::
+<MqttCommands />
 
 ## State and Discovery
 

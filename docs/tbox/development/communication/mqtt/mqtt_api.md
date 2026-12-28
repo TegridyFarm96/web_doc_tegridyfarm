@@ -4,6 +4,7 @@ sidebar_position: 5
 ---
 
 import Status from '@site/docs/tbox/_status.mdx';
+import MqttCommands from '@site/docs/tbox/_mqtt_commands.mdx';
 
 ## Overview
 
@@ -33,19 +34,9 @@ homeassistant/<component>/tbox<MAC>/<name>/<set|state|config>
 
 ## Commands
 
-| Payload | Description |
-|---------|-------------|
-| `ON` | Switch on |
-| `OFF` | Switch off |
-| `0` – `100` | Whole number as setpoint. Brightness has no effect on the dimmers |
+Commands only have an effect if **External Control (MQTT)** is enabled. Brightness has no effect on the dimmers.
 
-Commands only have an effect if **External Control (MQTT)** is enabled.
-
-:::danger[An empty message switches the output ON]
-
-Never publish an empty payload or any other text to a `set` topic. Clearing a retained message on a `set` topic also publishes an empty payload.
-
-:::
+<MqttCommands />
 
 ## Sensors
 
