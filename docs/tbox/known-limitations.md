@@ -19,11 +19,18 @@ The TBox is still in development. This page lists what does not work yet or beha
 
 Timers, automatic control, recipes, clouds and alarms are not active.
 
+## Outputs
+
+- **Valves have no maximum run time.** Pumps only have one with the [newer firmware](./devices/pbox/overview.md#maximum-run-time).
+- **During a firmware update**, outputs keep their state and the maximum run time of the pumps is not monitored.
+- **Relays can stay off until the next restart** if the relay chip in the TBox does not answer at startup. The newer firmware tries again every 5 seconds. If the chip is reset during operation, for example by a voltage drop, the relays stay off until the restart there too.
+
 ## Sensors
 
 - **The sensor bus can fail.** According to the developer, this can happen with many I²C sensors and lasts until the TBox has been disconnected from power. The cause is being investigated. *Expected:* outputs then stay in their last state.
-- **A search is needed after every restart.** Run [`scan_bus`](./installation/overview.md#3-search-for-sensors) again.
+- **A search is needed after every restart.** Run [`scan_bus`](./installation/overview.md#3-search-for-sensors) again. With the newer firmware, the first three 1-Wire sensors should be kept, but not the I²C sensors.
 - **1-Wire sensors 4 and 5** show the value of sensor 3.
+- **1-Wire sensors slow the TBox down.** *Expected:* reading them pauses the program for up to 0.75 seconds per sensor. Commands, and the automatic stop of a pump, can then be delayed.
 - **pH and the two analog inputs of the SBox** are not read.
 - **All sensors on the SBox together** may only draw [50 mA](./devices/sbox/overview.md#sensor-ports).
 - Some sensors are [found but deliver no values](./devices/sbox/overview.md#found-but-no-values).
@@ -39,7 +46,7 @@ Timers, automatic control, recipes, clouds and alarms are not active.
 - **I/O Status** shows wrong units from the third sensor value on. It also lists a **Valve 06** that does not exist.
 - **Sensor Box** always shows 1-Wire and analog sensors as offline.
 - **MQTT** and **Sensor Box** reload every minute. Unsaved entries are lost.
-- **PBox:** Saving currently sets all pump flow rates to 0. After a restart they are back to 90 ml/min.
+- **PBox:** With older firmware, saving sets all pump flow rates to 0. After a restart they are back to 90 ml/min. The newer firmware saves them.
 - *Expected:* The TBox can hang briefly while its own Wi-Fi network is open or when the MQTT broker cannot be reached.
 
 ## Home Assistant

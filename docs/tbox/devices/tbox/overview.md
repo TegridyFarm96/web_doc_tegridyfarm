@@ -30,7 +30,7 @@ Timers, automatic control, recipes, clouds and alarms are **not active**.
 | Output | Function |
 |:---|:---|
 | 6 switched sockets | On / off |
-| 5 pumps (PBox) | On / off, no dosing |
+| 5 pumps (PBox) | On / off, no dosing. Newer firmware: off after the [maximum run time](../pbox/overview.md#maximum-run-time) |
 | 5 valves (VBox) | On / off |
 | Dimmer 1 | Driven with the value from the display. Brightness through MQTT has no effect |
 | Dimmers 2–4 | Planned, not driven yet |
@@ -43,7 +43,7 @@ Observe the electrical limits under [Hardware](./hardware.md#power-outputs).
 - **Standard:** You operate the outputs on the display.
 - **External Control (MQTT):** You operate the outputs through MQTT, for example from Home Assistant. Tick **External Control (MQTT)** on the [MQTT page](./webserver.md#mqtt).
 
-Without the tick, commands from Home Assistant have no effect.
+Without the tick, commands from Home Assistant switch nothing. They are remembered and take effect as soon as you set the tick.
 
 ## Status LED
 

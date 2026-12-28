@@ -6,6 +6,8 @@
 - Write `ON` and `OFF` in capital letters.
 - Send numbers as digits only, without a decimal point, sign, space or percent sign.
 - A number sets the setpoint and always means **on**, even `0`. To switch something off, use `OFF`.
+- Send commands **without retain**. The broker delivers a retained `ON` again after every reconnection, which can start a pump again. Home Assistant does not use retain by default.
+- Commands sent while **External Control (MQTT)** is off are remembered. They take effect as soon as you switch it on.
 
 :::danger[Older firmware: an empty message switches the output ON]
 
@@ -14,6 +16,6 @@ Never send an empty message or any other text to a `set` topic. Deleting a retai
 - **Firmware up to commit `37be213`:** An empty message **switches the output on**, including pumps and valves. Other invalid messages can switch it on too. Sockets 1–6, pumps and valves also accept numbers, and every number from `0` to `100` switches them on.
 - **Firmware from commit `36d9290`:** Empty and invalid messages leave the output unchanged. This has **not been tested on the device yet**.
 
-Both show the version 2026.08.1, so the version number does not tell you which one is installed. If your own automations send numbers to sockets 1–6, pumps or valves, change them to `ON` and `OFF`.
+Both show the version 2026.08.1, so the version number does not tell you which one is installed. If the PBox page has a section **Pump Max. Runtime (s)**, invalid messages are already ignored. If your own automations send numbers to sockets 1–6, pumps or valves, change them to `ON` and `OFF`.
 
 :::

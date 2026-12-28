@@ -104,7 +104,7 @@ External control determines whether commands received through MQTT may control t
 
 | Value | Function |
 |-------|----------|
-| Disabled | Standard: the outputs are operated on the display. MQTT commands have no effect |
+| Disabled | Standard: the outputs are operated on the display. MQTT commands switch nothing, but are remembered and take effect as soon as external control is enabled |
 | Enabled | The outputs are operated through MQTT |
 
 :::warning

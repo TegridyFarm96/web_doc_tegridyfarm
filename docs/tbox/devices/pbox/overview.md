@@ -19,6 +19,22 @@ The PBox (pump box) connects up to **5 pumps** and **one analog fill level senso
 
 Pumps are only switched **on and off**. The TBox does not dose: it does not stop a pump after a certain amount, even if a flow rate is entered.
 
+### Maximum Run Time
+
+*Newer firmware only, not tested on the device yet. With older firmware, a pump runs until it is switched off.*
+
+The TBox switches each pump off once it has run for its maximum time without a break. This applies to operation on the display and through MQTT.
+
+- **Set the time:** on the [PBox page](../tbox/webserver.md#pbox) under **Pump Max. Runtime (s)**, separately for each pump. Allowed are 1 to 3600 seconds, the default is 60 seconds.
+- **It cannot be switched off:** invalid entries such as `0` keep the previous value.
+- **Start again on the display:** switch the pump off and then on again.
+- **Start again through MQTT:** send a new `ON`.
+- Another `ON` while the pump is running does **not** extend the time.
+
+When a pump is stopped this way, the [console](../tbox/webserver.md#console) shows `Pump 1 stopped, max. runtime reached` with the number of the pump.
+
+The maximum run time is not monitored during a firmware update. Switch the pumps off first.
+
 ## Fill Level
 
 The fill level is shown in **liters and percent**. For correct values, enter the maximum voltage and measuring range of your sensor and the height and volume of your tank on the [PBox page](../tbox/webserver.md#pbox).

@@ -64,15 +64,21 @@ Shows the state of the outputs and the sensor values.
 
 | Setting | Options | Default |
 |:---|:---|:---:|
-| Pump flow rate | ml/min for each pump | 90 |
+| Pump flow rate | Whole number in ml/min for each pump | 90 |
+| Pump Max. Runtime (s), newer firmware | 1–3600 seconds for each pump | 60 |
 | Level sensor, maximum voltage | 3.3 / 5 / 10 V | 5 V |
 | Level sensor, measuring range | 1 / 2 / 3 / 5 / 10 m | 2 m |
 | Tank height | From 1 cm | 25 cm |
 | Tank volume | From 1 L | 20 L |
 
-:::note
+Tap **Apply** to save. How the maximum run time works is described under [PBox](../pbox/overview.md#maximum-run-time).
 
-Saving currently sets all pump flow rates to 0. After a restart they are back to 90 ml/min. The pumps are only switched on and off, the TBox does not dose.
+:::note[Pump flow rates]
+
+- **Older firmware:** Saving sets all pump flow rates to 0. After a restart they are back to 90 ml/min.
+- **Newer firmware:** The flow rates are saved permanently. Enter them once again after the update, otherwise 90 ml/min applies.
+
+The pumps are only switched on and off, the TBox does not dose.
 
 :::
 
@@ -101,7 +107,7 @@ Upload a `.bin` file here to update the TBox. It then restarts. The URL field ha
 
 :::danger[Switch off pumps and valves first]
 
-Outputs **stay on** during the update.
+Outputs **stay on** during the update, and the maximum run time of the pumps is not monitored. After the restart, all relays are off until they receive a command.
 
 :::
 
@@ -115,7 +121,7 @@ The console is not in the menu. Open it with `http://<address-of-your-TBox>/cons
 |:---|:---|
 | `help` | List of commands |
 | `ping` | Test whether the console responds |
-| `scan_bus` | Search for sensors, takes about 10 seconds. Needed after every restart |
+| `scan_bus` | Search for sensors, takes about 10 seconds. Needed after every restart for I²C sensors, see [Search for Sensors](../../installation/overview.md#3-search-for-sensors) |
 | `sensor_address` | Sensor addresses |
 | `sensor_value` | All values |
 | `dia_energy` | Error rate of the energy measurement chip |

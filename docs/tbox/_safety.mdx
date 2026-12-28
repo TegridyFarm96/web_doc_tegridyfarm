@@ -1,6 +1,9 @@
 :::danger[Do not switch pumps or valves unattended]
 
-The TBox has **no maximum run time**, **no dry-run protection** and **no overflow protection**. It does not switch a pump or valve off by itself, even if a tank is empty or overflowing. Stay nearby while pumps or valves are on.
+The TBox has **no dry-run protection** and **no overflow protection**. It does not react if a tank is empty or overflowing. Stay nearby while pumps or valves are on.
+
+- **Valves** have no maximum run time. They stay open until they are switched off.
+- **Pumps** have no maximum run time either, except with the newer firmware. It switches each pump off after a set time (default 60 seconds). This has **not been tested on the device yet**, so do not rely on it.
 
 Use the TBox only in **your own, trusted network** and never make it reachable from the internet.
 

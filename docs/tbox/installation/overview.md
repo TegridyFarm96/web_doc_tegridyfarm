@@ -50,9 +50,12 @@ The TBox has to search for the I²C sensors on the SBox **after every restart**,
 
 No values? Check whether your sensor is [supported](../devices/sbox/overview.md#supported-sensors). Some sensors are found by the search but do not deliver values.
 
+**Newer firmware:** The first three 1-Wire sensors are stored during the search and should still be there after a restart. I²C sensors still need a new search.
+
 ## 4. Check the Settings
 
 - **Fill level sensors:** enter the sensor and tank data on the [PBox](../devices/tbox/webserver.md#pbox) or [VBox](../devices/tbox/webserver.md#vbox) page.
+- **Pumps (newer firmware):** set the [maximum run time](../devices/pbox/overview.md#maximum-run-time) of each pump on the [PBox](../devices/tbox/webserver.md#pbox) page.
 - **Capacitive sensors:** select NC or NO on the [VBox](../devices/tbox/webserver.md#vbox) page.
 
 ## 5. Choose How to Operate the Outputs
@@ -62,14 +65,15 @@ No values? Check whether your sensor is [supported](../devices/sbox/overview.md#
 | Standard | Not ticked | On the display |
 | External control | Ticked | Through MQTT, for example from Home Assistant |
 
-You find the tick box on the [MQTT page](../devices/tbox/webserver.md#mqtt). Without the tick, commands from Home Assistant have **no effect**. To use external control, continue with [Home Assistant](../home-assistant.md).
+You find the tick box on the [MQTT page](../devices/tbox/webserver.md#mqtt). Without the tick, commands from Home Assistant switch **nothing**, but they are remembered and take effect as soon as you set the tick. To use external control, continue with [Home Assistant](../home-assistant.md).
 
 ## Update the Firmware
 
-1. **Switch off all pumps and valves.** Outputs stay on during the update.
+1. **Switch off all pumps and valves.** Outputs stay on during the update, and the maximum run time of the pumps is not monitored.
 2. Open the **Firmware** page.
 3. Upload the `.bin` file. The TBox then restarts.
 4. [Search for the sensors](#3-search-for-sensors) again.
+5. When you change to the newer firmware for the first time, enter the pump flow rates again and check the maximum run times on the [PBox](../devices/tbox/webserver.md#pbox) page. Otherwise 90 ml/min and 60 seconds apply.
 
 The URL field on this page has no function.
 

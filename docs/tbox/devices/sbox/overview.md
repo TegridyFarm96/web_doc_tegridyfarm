@@ -71,7 +71,7 @@ The 1-Wire ports are 3-pin M8 connectors:
 
 1. Disconnect the TBox from the mains supply.
 2. Connect one sensor per channel. Wiring and cable are described under [I²C Sensors](../../development/definition/sensor/i2c.md).
-3. Switch the TBox on and [search for the sensors](../../installation/overview.md#3-search-for-sensors). This is needed after every restart.
+3. Switch the TBox on and [search for the sensors](../../installation/overview.md#3-search-for-sensors). This is needed after every restart. With the newer firmware, the first three 1-Wire sensors should be kept.
 
 :::warning[Many sensors at once]
 

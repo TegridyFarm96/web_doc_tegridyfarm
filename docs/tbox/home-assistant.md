@@ -20,7 +20,7 @@ The TBox connects to Home Assistant through **MQTT**. Its outputs and sensors ar
 
 1. In Home Assistant, set up an MQTT broker, for example the **Mosquitto broker** add-on, and the **MQTT** integration.
 2. Open the **MQTT** page of the TBox. Enter the address of the broker, the port (normally `1883`), the user and the password.
-3. Tick **External Control (MQTT)** if you want to switch outputs from Home Assistant. Without the tick, its commands have no effect.
+3. Tick **External Control (MQTT)** if you want to switch outputs from Home Assistant. Without the tick, its commands switch nothing, but the TBox remembers them and carries them out as soon as you set the tick.
 4. Tap **Apply**. Have your details ready: the page reloads every minute and discards unsaved entries.
 
 The **MQTT-Thing** field does not change the MQTT topics.
@@ -38,7 +38,7 @@ Outputs are updated about every 1.25 seconds, sensors about every 33 seconds.
 |:---|:---|:---|
 | Sockets 1–6 | Switch | On / off |
 | Socket 7 | Fan | In development, not confirmed on the device |
-| Pumps 1–5 | Switch | On / off, no dosing |
+| Pumps 1–5 | Switch | On / off, no dosing. Newer firmware: off after the [maximum run time](./devices/pbox/overview.md#maximum-run-time) |
 | Valves 1–5 | Switch | On / off |
 | Dimmers 1–4 | Light | Only dimmer 1 is driven, with the value from the display. Brightness from Home Assistant has no effect |
 

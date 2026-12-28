@@ -21,7 +21,7 @@ The TBox exposes its outputs as MQTT entities for Home Assistant. Every output h
 |-------------:|------------|----------------|----------|
 | 1–6 | `socket01` – `socket06` | `switch` | Sockets 1–6, on / off |
 | 7 | `socket07` | `fan` | Socket 7, in development |
-| 8–12 | `pump01` – `pump05` | `switch` | Pumps 1–5, on / off, no dosing |
+| 8–12 | `pump01` – `pump05` | `switch` | Pumps 1–5, on / off, no dosing. Newer firmware: off after the [maximum run time](../../../devices/pbox/overview.md#maximum-run-time) |
 | 13 | `dimmer01` | `light` | Dimmer 1, driven with the value from the display |
 | 14–16 | `dimmer02` – `dimmer04` | `light` | Dimmers 2–4, planned, not driven |
 | 17–21 | `valve01` – `valve05` | `switch` | Valves 1–5, on / off |
@@ -42,7 +42,7 @@ homeassistant/switch/tboxAABBCCDDEEFF/socket01/config
 
 ## Command Payloads
 
-Commands only have an effect if **External Control (MQTT)** is enabled.
+Commands only switch outputs if **External Control (MQTT)** is enabled.
 
 Brightness sent to a dimmer has no effect, and the behavior of socket 7 has not been confirmed on the device.
 
