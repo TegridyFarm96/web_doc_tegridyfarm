@@ -57,6 +57,16 @@ All sensors share one self-resetting fuse with a holding current of **50 mA**. A
 
 :::
 
+### 1-Wire Ports
+
+The 1-Wire ports are 3-pin M8 connectors:
+
+| Pin | Signal |
+|----:|:---|
+| 1 | 3.3 V |
+| 2 | GND |
+| 3 | Data |
+
 ## Connect a Sensor
 
 1. Disconnect the TBox from the mains supply.
