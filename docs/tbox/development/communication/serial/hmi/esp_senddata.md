@@ -3,6 +3,12 @@ title: Send Data
 sidebar_position: 4
 ---
 
+import Unverified from '@site/docs/tbox/_unverified.mdx';
+
+<Unverified />
+
+Byte 80 of telegram 01 has room for six relay states, but the current boards only have **five valves**.
+
 # Send Data
 
 ## Telegram 01

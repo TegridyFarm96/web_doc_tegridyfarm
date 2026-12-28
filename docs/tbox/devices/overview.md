@@ -38,7 +38,7 @@ Explore the hardware, technical specifications and firmware information for ever
       alt="PBOX"
     />
     <p>
-      Extension device for pumps and related process functions.
+      Connects up to five pumps and one fill level sensor.
     </p>
   </a>
 
@@ -49,7 +49,7 @@ Explore the hardware, technical specifications and firmware information for ever
       alt="VBOX"
     />
     <p>
-      Extension device for valves and level monitoring.
+      Connects up to five valves, one fill level sensor and two capacitive sensors.
     </p>
   </a>
 

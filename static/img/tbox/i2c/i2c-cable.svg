@@ -24,17 +24,17 @@
 <polyline points="186,221 272,292" fill="none" stroke="#777" stroke-width="1.2" stroke-linejoin="round" />
 <text x="277" y="297" font-size="13" text-anchor="start" font-weight="normal" fill="#222">Copper strands</text>
 <polyline points="690,130 725,130" fill="none" stroke="#c87941" stroke-width="6" stroke-linejoin="round" />
-<polyline points="520,156.25 570,130 690,130" fill="none" stroke="#222" stroke-width="8" stroke-linejoin="round" /><polyline points="520,156.25 570,130 690,130" fill="none" stroke="#f2c500" stroke-width="5" stroke-linejoin="round" />
-<text x="738" y="135" font-size="15" text-anchor="start" font-weight="bold" fill="#222">1  SCL</text>
-<text x="798" y="135" font-size="13" text-anchor="start" font-weight="normal" fill="#555">yellow</text>
+<polyline points="520,156.25 570,130 690,130" fill="none" stroke="#222" stroke-width="8" stroke-linejoin="round" /><polyline points="520,156.25 570,130 690,130" fill="none" stroke="#d62828" stroke-width="5" stroke-linejoin="round" />
+<text x="738" y="135" font-size="15" text-anchor="start" font-weight="bold" fill="#222">1  VCC</text>
+<text x="798" y="135" font-size="13" text-anchor="start" font-weight="normal" fill="#555">red</text>
 <polyline points="690,165 725,165" fill="none" stroke="#c87941" stroke-width="6" stroke-linejoin="round" />
-<polyline points="520,173.75 570,165 690,165" fill="none" stroke="#222" stroke-width="8" stroke-linejoin="round" /><polyline points="520,173.75 570,165 690,165" fill="none" stroke="#d62828" stroke-width="5" stroke-linejoin="round" />
-<text x="738" y="170" font-size="15" text-anchor="start" font-weight="bold" fill="#222">2  VCC</text>
-<text x="798" y="170" font-size="13" text-anchor="start" font-weight="normal" fill="#555">red</text>
+<polyline points="520,173.75 570,165 690,165" fill="none" stroke="#222222" stroke-width="7" stroke-linejoin="round" />
+<text x="738" y="170" font-size="15" text-anchor="start" font-weight="bold" fill="#222">2  GND</text>
+<text x="798" y="170" font-size="13" text-anchor="start" font-weight="normal" fill="#555">black</text>
 <polyline points="690,200 725,200" fill="none" stroke="#c87941" stroke-width="6" stroke-linejoin="round" />
-<polyline points="520,191.25 570,200 690,200" fill="none" stroke="#222222" stroke-width="7" stroke-linejoin="round" />
-<text x="738" y="205" font-size="15" text-anchor="start" font-weight="bold" fill="#222">3  GND</text>
-<text x="798" y="205" font-size="13" text-anchor="start" font-weight="normal" fill="#555">black</text>
+<polyline points="520,191.25 570,200 690,200" fill="none" stroke="#222" stroke-width="8" stroke-linejoin="round" /><polyline points="520,191.25 570,200 690,200" fill="none" stroke="#f2c500" stroke-width="5" stroke-linejoin="round" />
+<text x="738" y="205" font-size="15" text-anchor="start" font-weight="bold" fill="#222">3  SCL</text>
+<text x="798" y="205" font-size="13" text-anchor="start" font-weight="normal" fill="#555">yellow</text>
 <polyline points="690,235 725,235" fill="none" stroke="#c87941" stroke-width="6" stroke-linejoin="round" />
 <polyline points="520,208.75 570,235 690,235" fill="none" stroke="#222" stroke-width="8" stroke-linejoin="round" /><polyline points="520,208.75 570,235 690,235" fill="none" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" />
 <text x="738" y="240" font-size="15" text-anchor="start" font-weight="bold" fill="#222">4  SDA</text>

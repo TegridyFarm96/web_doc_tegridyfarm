@@ -8,6 +8,8 @@ description: Connector, pinout, cable and sensor-specific notes for I²C sensors
 
 All I²C sensors use the same connector and the same pinout, regardless of sensor type. They connect to one of the eight I²C ports of the **SBox**.
 
+The pinout and supply on this page were taken from the schematic of the **SBox V1.3** and have not been measured on a device.
+
 The first part of this page applies to every I²C sensor. Addresses and special cases are listed under [Sensor-Specific Information](#sensor-specific-information).
 
 ---
@@ -31,14 +33,24 @@ The linked product is available in several variants. Select **4-pin, A-coded**.
 
 | Pin | Signal | Wire Color | Description |
 |----:|--------|------------|-------------|
-| 1 | SCL | Yellow | I²C clock |
-| 2 | VCC | Red | Sensor supply, **3.3 V** |
-| 3 | GND | Black | Ground |
+| 1 | VCC | Red | Sensor supply, **3.3 V** |
+| 2 | GND | Black | Ground |
+| 3 | SCL | Yellow | I²C clock |
 | 4 | SDA | White or green | I²C data |
 
 ![M12 A-coded 4-pin pinout, male and female mating face](/img/tbox/i2c/m12-a-coded-pinout.svg)
 
 When wiring the connector, follow the pin numbers printed on the insert. Seen from the wiring side, the pin arrangement is mirrored.
+
+:::warning[The pinout on this page has changed]
+
+Earlier versions of this page showed a different order (pin 1 SCL, pin 2 VCC, pin 3 GND). Check cables that were made from it **before** you connect them.
+
+:::
+
+### Supply Current
+
+All sensors on the SBox share one self-resetting fuse with a holding current of **50 mA**. Add up the current of all connected sensors, including short peaks during a measurement.
 
 ---
 
@@ -50,7 +62,7 @@ When wiring the connector, follow the pin numbers printed on the insert. Seen fr
 
 The wire colors are **not standardized**. They are only what manufacturers of I²C sensors typically use. Always check the sensor's datasheet and connect by **signal**, not by color.
 
-Pre-assembled M12 sensor cables often use a different scheme: pin 1 brown, pin 2 white, pin 3 blue, pin 4 black. With such a cable, **black is SDA, not GND**, and **white is VCC, not SDA**.
+Pre-assembled M12 sensor cables often use a different scheme: pin 1 brown, pin 2 white, pin 3 blue, pin 4 black. With such a cable, **black is SDA, not GND**, **white is GND, not SDA**, and brown is VCC.
 
 :::
 
@@ -83,13 +95,13 @@ This is a general example, not the schematic of a specific TegridyFarm board. Pu
 
 ## Sensor-Specific Information
 
-The type ID refers to the [Sensor Types](./overview.md#sensor-types) table. Addresses are 7-bit factory defaults.
+The type ID refers to the [Sensor Types](./overview.md#sensor-types) table. Addresses are 7-bit factory defaults, except for the SEN0322.
 
 :::warning[Not every listed sensor delivers values]
 
 This table describes the sensors themselves. According to the firmware code (commit `37be213`), only SHT3x at `0x44`, BME280, BH1750 at `0x23` and SGP40 are read at the moment. See [Supported Sensors](../../../devices/sbox/overview.md#supported-sensors).
 
-The firmware looks for the SEN0322 at `0x70`, not at its factory default address, and does not read its values yet.
+The SEN0322 **must be set to `0x70`**, because the firmware only looks for it there. `0x72` is already used by the I²C switch of the SBox. The firmware does not read its values yet.
 
 :::
 
@@ -106,7 +118,7 @@ The firmware looks for the SEN0322 at `0x70`, not at its factory default address
 | 65 | EZO ORP | Redox potential (ORP) | `0x62` |
 | 70 | T6703 / T6713 / T6723 / T6793 | CO₂ | `0x15` |
 | 75 | HM3301 | Particulate matter | `0x40` |
-| 80 | DFRobot SEN0322 | Oxygen | `0x73`, selectable on the module |
+| 80 | DFRobot SEN0322 | Oxygen | Must be set to `0x70` on the module |
 
 :::warning
 
@@ -116,13 +128,13 @@ The SBox ports supply **3.3 V**. Before connecting a sensor, check in its datash
 
 ### BME280
 
-The tested BME280 sensor has different wire colors: **green is SCL and yellow is SDA**. The pinout of the connector stays the same.
+According to earlier notes, one BME280 sensor had different wire colors: **green for SCL and yellow for SDA**. This has not been verified, so check the datasheet of your sensor. The pinout of the connector stays the same.
 
 | Pin | Signal | Wire Color (BME280) |
 |----:|--------|---------------------|
-| 1 | SCL | **Green** |
-| 2 | VCC | Red |
-| 3 | GND | Black |
+| 1 | VCC | Red |
+| 2 | GND | Black |
+| 3 | SCL | **Green** |
 | 4 | SDA | **Yellow** |
 
 ### EZO ORP
@@ -145,12 +157,12 @@ The MH-Z19B (type ID 35) is **not an I²C sensor**. It communicates over UART or
 
 ## Test Status
 
-Each sensor type is tested individually on the SBox. This table shows which sensors are done and any differences from the standard wire colors.
+No sensor type has a documented test on the SBox yet. The SHT30 and BME280 were marked as tested earlier, but there is no record of it.
 
 | Type ID | Sensor | Status | Remarks |
 |--------:|--------|--------|---------|
-| 20 | SHTx | ✅ Tested (SHT30) | Standard wire colors, SDA is white |
-| 25 | BME280 | ✅ Tested | Green = SCL (pin 1), yellow = SDA (pin 4), see [BME280](#bme280) |
+| 20 | SHTx | ❔ Unclear | SHT30: earlier test not documented |
+| 25 | BME280 | ❔ Unclear | Earlier test not documented. For wire colors, see [BME280](#bme280) |
 | 30 | BME680 | ⬜ Open | – |
 | 40 | BH1750 | ⬜ Open | – |
 | 45 | MLX90614 | ⬜ Open | – |
@@ -168,6 +180,6 @@ Each sensor type is tested individually on the SBox. This table shows which sens
 
 | Problem | Possible Cause |
 |---------|----------------|
-| Sensor not detected | No [sensor search](../../../installation/overview.md#3-search-for-sensors) since the last restart, SDA and SCL swapped, no supply voltage, wrong address, or sensor not in I²C mode |
+| Sensor not detected | No [sensor search](../../../installation/overview.md#3-search-for-sensors) since the last restart, SDA and SCL swapped, no supply voltage, fuse tripped because the sensors need more than 50 mA, wrong address, or sensor not in I²C mode |
 | Sensor gets hot | VCC and GND swapped. Disconnect the sensor immediately |
 | Values drop out | Cable too long, interference, loose contact, or missing pull-ups |

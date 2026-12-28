@@ -63,7 +63,7 @@ All settings are explained under [Web Server](./devices/tbox/webserver.md). Plea
       alt="PBOX"
     />
     <p>
-      Extension device for pumps and related process functions.
+      Connects up to five pumps and one fill level sensor.
     </p>
   </a>
 
@@ -74,7 +74,7 @@ All settings are explained under [Web Server](./devices/tbox/webserver.md). Plea
       alt="VBOX"
     />
     <p>
-      Extension device for valves and level monitoring.
+      Connects up to five valves, one fill level sensor and two capacitive sensors.
     </p>
   </a>
 

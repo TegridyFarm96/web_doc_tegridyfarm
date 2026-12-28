@@ -34,16 +34,33 @@ The firmware reads these sensors:
 
 ### Found, but No Values
 
-The sensor search recognizes these sensors, but the TBox shows no values for them: SGP30 (`0x58`), SCD30 (`0x61`), MLX (`0x5A`, `0x33`), VEML6075 (`0x10`), T6703 (`0x15`), HM3301 (`0x40`) and SEN0322 (`0x70`).
+The sensor search recognizes these sensors, but the TBox shows no values for them: SGP30 (`0x58`), SCD30 (`0x61`), MLX (`0x5A`, `0x33`), VEML6075 (`0x10`), T6703 (`0x15`), HM3301 (`0x40`) and SEN0322 (must be set to `0x70`).
 
 ### Not Available
 
 EC and soil moisture sensors are not supported. The water meter is only a placeholder.
 
+## Sensor Ports
+
+The I²C ports of the SBox V1.3 are 4-pin M12 connectors. The pinout was taken from the schematic:
+
+| Pin | Signal |
+|----:|:---|
+| 1 | 3.3 V |
+| 2 | GND |
+| 3 | SCL |
+| 4 | SDA |
+
+:::warning[50 mA for all sensors together]
+
+All sensors share one self-resetting fuse with a holding current of **50 mA**. Add up the current of your sensors, including short peaks, before you connect them.
+
+:::
+
 ## Connect a Sensor
 
 1. Disconnect the TBox from the mains supply.
-2. Connect one sensor per channel. Wiring and pinout are described under [I²C Sensors](../../development/definition/sensor/i2c.md).
+2. Connect one sensor per channel. Wiring and cable are described under [I²C Sensors](../../development/definition/sensor/i2c.md).
 3. Switch the TBox on and [search for the sensors](../../installation/overview.md#3-search-for-sensors). This is needed after every restart.
 
 :::warning[Many sensors at once]

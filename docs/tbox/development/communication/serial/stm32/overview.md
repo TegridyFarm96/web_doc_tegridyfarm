@@ -3,6 +3,10 @@ title: STM32 Phase Control
 sidebar_position: 4
 ---
 
+import Unverified from '@site/docs/tbox/_unverified.mdx';
+
+<Unverified />
+
 :::note
 
 Socket 7 is still in development. Its behavior has not been confirmed on the device.

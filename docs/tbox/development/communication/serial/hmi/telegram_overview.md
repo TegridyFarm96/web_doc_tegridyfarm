@@ -3,6 +3,10 @@ title: Telegram Overview
 sidebar_position: 2
 ---
 
+import Unverified from '@site/docs/tbox/_unverified.mdx';
+
+<Unverified />
+
 # Telegram Overview
 
 The TBox and HMI exchange data using fixed-length telegrams.

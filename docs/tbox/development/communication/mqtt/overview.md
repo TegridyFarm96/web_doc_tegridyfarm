@@ -7,9 +7,9 @@ import Status from '@site/docs/tbox/_status.mdx';
 
 <Status />
 
-:::note[Not covered by the code check]
+:::caution[Not verified]
 
-The MQTT client details, the full contents of the Discovery messages and the connection behavior on this page are older and were not part of this check.
+The MQTT client details, the full contents of the Discovery messages and the connection behavior on this page are older. Nobody has checked them yet.
 
 :::
 

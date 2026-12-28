@@ -3,6 +3,10 @@ title: Receive Data
 sidebar_position: 3
 ---
 
+import Unverified from '@site/docs/tbox/_unverified.mdx';
+
+<Unverified />
+
 ## Telegram 01
 
 | Byte | Description | Value / Range | Array Index | Database | Table | Name |

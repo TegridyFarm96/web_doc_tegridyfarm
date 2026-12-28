@@ -8,7 +8,7 @@ import Status from '@site/docs/tbox/_status.mdx';
 
 # HBox
 
-The HBox is the display of the TBox. According to the firmware, it shows values and states and operates the outputs. This still has to be confirmed on the device.
+The HBox is the display of the TBox. According to the firmware, it shows values and states and operates the outputs. This has not been verified on the device.
 
 <Status />
 

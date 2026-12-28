@@ -25,6 +25,7 @@ Timers, automatic control, recipes, clouds and alarms are not active.
 - **A search is needed after every restart.** Run [`scan_bus`](./installation/overview.md#3-search-for-sensors) again.
 - **1-Wire sensors 4 and 5** show the value of sensor 3.
 - **pH and the two analog inputs of the SBox** are not read.
+- **All sensors on the SBox together** may only draw [50 mA](./devices/sbox/overview.md#sensor-ports).
 - Some sensors are [found but deliver no values](./devices/sbox/overview.md#found-but-no-values).
 
 ## Energy Values
@@ -54,3 +55,6 @@ These points still have to be clarified:
 - Does an SCD40 deliver CO₂ values on the device?
 - What does socket 7 do on the device?
 - Fill levels and capacitive sensors appear even without a PBox or VBox. Is this intended?
+- How is the cable between TBox and VBox wired? The two connectors [number their pins differently](./devices/vbox/overview.md#connector-to-the-tbox).
+- Which [board versions](./devices/tbox/hardware.md#board-versions) have been tested with the current firmware?
+- Have the SHT30 and BME280 been tested on the SBox? There is no record of it.

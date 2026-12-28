@@ -31,3 +31,28 @@ Capacitive sensors report **on or off**. On the [VBox page](../tbox/webserver.md
 - **NO** (normally open): default for sensor 2
 
 *Expected:* These sensors do not appear in Home Assistant.
+
+## Connector to the TBox
+
+The VBox V1.3 is connected through a 12-pin M12 connector. This pinout of connector J4 **on the VBox** was taken from the schematic and has not been measured on a device:
+
+| Pin | Signal |
+|----:|:---|
+| 1 | GND |
+| 2 | Valve 1 |
+| 3 | Valve 2 |
+| 4 | Valve 3 |
+| 5 | Valve 4 |
+| 6 | Valve 5 |
+| 7 | FeedbackLoop |
+| 8 | 5 V |
+| 9 | +24 V |
+| 10 | Fill level sensor, analog |
+| 11 | Capacitive sensor PRS2 |
+| 12 | Capacitive sensor PRS1 |
+
+:::warning[Mirrored pin numbers]
+
+The [valve connector on the TBox](../tbox/hardware.md#valve-connector) numbers the same signals in a different order. It is not clear yet whether the cable is crossed or whether only the numbering of the parts differs. Do not make your own cable from these tables: a wrong connection can put 24 V on a signal pin.
+
+:::

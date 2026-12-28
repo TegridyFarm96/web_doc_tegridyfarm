@@ -3,11 +3,32 @@ title: Hardware
 sidebar_position: 3
 ---
 
+import Unverified from '@site/docs/tbox/_unverified.mdx';
+
+<Unverified />
+
 ## Overview
 
 The TBOX hardware consists of a **Main PCB** and a **Side PCB**.
 
 The Main PCB contains the control electronics, power supply and mains switching circuitry. The Side PCB provides all external field connections for sensors, actuators and expansion devices.
+
+### Board Versions
+
+These are the latest board versions according to the KiCad files:
+
+| Board | Version |
+|-------|---------|
+| TBox (Main PCB) | V2.6 |
+| TBox_Side (Side PCB) | V2.6 |
+| SBox | V1.3 |
+| VBox | V1.3 |
+| PBox | V2.1 *(folder name only)* |
+| HBox | V2.0 *(folder name only)* |
+
+It is not documented which of these boards have been tested with the current firmware.
+
+### Supply Voltages
 
 Internally, the TBOX operates with three supply voltages:
 
@@ -111,28 +132,30 @@ Avoid routing the cable alongside mains wiring, switching power supplies, motor 
 
 ## Valve Connector
 
-*Connection for the external VBOX.*
+*Connection for the external VBOX. M12, 12-pin, connector J19 on the Side PCB.*
+
+This pinout was taken from the schematic of the **TBox_Side V2.6**. It has not been measured on a device.
 
 > **Picture here**
 
 | Pin | Signal | Description |
 |----:|--------|-------------|
-| 1 | +24 V | Power Supply |
-| 2 | Reserved | -- |
-| 3 | Valve 6 | Digital Output |
+| 1 | +24 V | Power Supply, fused |
+| 2 | 5 V | Power Supply |
+| 3 | FeedbackLoop | Function not described yet |
 | 4 | Valve 5 | Digital Output |
 | 5 | Valve 4 | Digital Output |
 | 6 | Valve 3 | Digital Output |
 | 7 | Valve 2 | Digital Output |
 | 8 | Valve 1 | Digital Output |
 | 9 | GND | Ground |
-| 10 | AO4 | Analog Input |
-| 11 | Capacitive Sensor 1 | Digital Input |
-| 12 | Capacitive Sensor 1 | Digital Input |
+| 10 | A04 | Analog Input, fill level sensor |
+| 11 | VBOX_PRS1 | Digital Input, capacitive sensor PRS1 |
+| 12 | VBOX_PRS2 | Digital Input, capacitive sensor PRS2 |
 
-:::note
+:::warning[The VBox numbers its pins differently]
 
-The firmware only supports valves 1–5. **Valve 6** on pin 3 cannot be used.
+On the VBox itself, the pins are numbered in **mirrored order**, see [VBox connector](../vbox/overview.md#connector-to-the-tbox). It is not clear yet how the cable has to be wired. Do not make your own cable from these tables: a wrong connection can put 24 V on a signal pin.
 
 :::
 

@@ -3,6 +3,10 @@ title: HLW8032
 sidebar_position: 3
 ---
 
+import Unverified from '@site/docs/tbox/_unverified.mdx';
+
+<Unverified />
+
 ## Overview
 
 The TBox uses the **HLW8032** energy measurement IC to monitor mains voltage, current, active power and accumulated energy.

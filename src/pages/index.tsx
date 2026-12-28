@@ -27,13 +27,13 @@ const devices: Device[] = [
   },
   {
     name: 'PBOX',
-    description: 'Reliable power distribution and load switching.',
+    description: 'Connects up to five pumps and one fill level sensor.',
     image: '/img/home/pbox.webp',
     link: '/docs/tbox/devices/pbox/technical-data',
   },
   {
     name: 'VBOX',
-    description: 'Accurate voltage, power and energy monitoring.',
+    description: 'Connects up to five valves, one fill level sensor and two capacitive sensors.',
     image: '/img/home/vbox.webp',
     link: '/docs/tbox/devices/vbox/technical-data',
   },

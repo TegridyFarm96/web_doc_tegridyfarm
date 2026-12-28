@@ -4,6 +4,10 @@ sidebar_position: 1
 description: Technical specifications of the TegridyFarm TBox central control unit.
 ---
 
+import Unverified from '@site/docs/tbox/_unverified.mdx';
+
+<Unverified />
+
 # Quick Facts
 
 > **TBox** is the central control unit of the TegridyFarm ecosystem, designed for switching, monitoring and power distribution.
@@ -196,6 +200,6 @@ The PCB is designed to comply with **lead-free (Pb-free)** manufacturing standar
 | Item | Value |
 |:---|:---|
 | Product | TBox |
-| Hardware Revision | 1.x |
-| Firmware | See Changelog |
+| Board Versions | TBox V2.6, TBox_Side V2.6, see [Board Versions](./hardware.md#board-versions) |
+| Firmware | 2026.08.1 (commit `37be213`) |
 | Document Status | Preliminary Specification |

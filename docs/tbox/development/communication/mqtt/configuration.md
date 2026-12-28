@@ -11,9 +11,9 @@ The MQTT connection must be configured before the TBox can communicate with an M
 
 <Status />
 
-:::note[Not covered by the code check]
+:::caution[Not verified]
 
-The details on saving, the connection process, reconnection and the connection status on this page are older and were not part of this check.
+The details on saving, the connection process, reconnection and the connection status on this page are older. Nobody has checked them yet.
 
 :::
 
