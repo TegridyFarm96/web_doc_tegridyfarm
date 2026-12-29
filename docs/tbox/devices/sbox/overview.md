@@ -31,7 +31,7 @@ The firmware reads these sensors:
 
 | Sensor | Intended values | Current state |
 |:---|:---|:---|
-| SCD4x (`0x62`) | CO₂, temperature, humidity | **SCD40: not supported**, see the note below. The measurement is not started after a normal start. *Expected:* no values |
+| SCD40, SCD41 (`0x62`) | CO₂, temperature, humidity | **Not supported**, see the note below. The measurement is not started after a normal start. *Expected:* no values |
 | BME680 (`0x76` or `0x77`) | Like BME280, plus gas | The measurement is never triggered. *Expected:* no values |
 | pH and 2 analog inputs | – | Not read |
 

@@ -17,7 +17,7 @@ The TBox is still in development. This page lists what does not work yet or beha
 
 ## Not Active Yet
 
-Timers, automatic control, recipes, clouds and alarms are not active in the TBox firmware. The [HBox](./devices/hbox/overview.md) has its own automation and alarms.
+Timers, automatic control, recipes, clouds and alarms are not active in the TBox firmware. First alarms, as messages only, exist in a [working version](./versions.md#working-versions) that is not released. The [HBox](./devices/hbox/overview.md) has its own automation and alarms.
 
 ## Outputs
 
@@ -28,6 +28,7 @@ Timers, automatic control, recipes, clouds and alarms are not active in the TBox
 - **During a firmware update**, outputs keep their state and the maximum run time of the pumps is not monitored.
 - **Relays can stay off until the next restart** if the relay chip in the TBox does not answer at startup. The newer firmware tries again every 5 seconds. Once the chip answers, the relays switch to their last commanded state, so a pump can start with a delay. If the chip is reset during operation, for example by a voltage drop, the relays stay off until the restart there too.
 - *Expected:* **Relays, including those of the pumps, can switch on by themselves at power-on** if the connection to the relay chip is disturbed at that moment. The newer firmware only activates the relay outputs after the chip has confirmed that all relays are off. This has **not been tested on the device yet**.
+- **Pumps, sockets and valves can switch on again after a restart** with the [working version 2026.12.6](./versions.md#working-versions), because they resume their last saved command. This has **not been tested on the device yet**.
 
 ## Sensors
 
@@ -37,7 +38,7 @@ Timers, automatic control, recipes, clouds and alarms are not active in the TBox
 - **1-Wire sensors slow the TBox down.** *Expected:* reading them pauses the program for up to 0.75 seconds per sensor. Commands, and the automatic stop of a pump, can then be delayed.
 - **pH and the two analog inputs of the SBox** are not read.
 - **All sensors on the SBox together** may only draw [50 mA](./devices/sbox/overview.md#sensor-ports).
-- **The CO₂ sensor SCD40 is not supported** with the SBox V1.1 to V1.3, see [SCD40](./versions.md#scd40).
+- **The CO₂ sensors SCD40 and SCD41 are not supported** with the SBox V1.3 and currently not available, see [SCD40 and SCD41](./versions.md#scd40-and-scd41).
 - Some sensors are [found but deliver no values](./devices/sbox/overview.md#found-but-no-values).
 
 ## HBox (Display)
