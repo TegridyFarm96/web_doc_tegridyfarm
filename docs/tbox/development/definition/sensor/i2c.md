@@ -117,7 +117,7 @@ The SEN0322 **must be set to `0x70`**, because the firmware only looks for it th
 
 | Type ID | Sensor | Measures | I²C Address |
 |--------:|--------|----------|-------------|
-| 20 | SHTx | Temperature, humidity | SHT3x / SHT4x: `0x44`, SHT2x: `0x40` |
+| 20 | SHT3x / SHT4x | Temperature, humidity | `0x44` |
 | 25 | BME280 | Temperature, humidity, pressure | `0x76` or `0x77` |
 | 30 | BME680 | Temperature, humidity, pressure, air quality | `0x76` or `0x77` |
 | 40 | BH1750 | Illuminance | `0x23` or `0x5C` |
@@ -160,9 +160,20 @@ The only datasheet found for the **T6723** describes the alarm module [T6723-8K5
 
 The bare sensor needs 5 V. The Grove module also accepts 3.3 V. The datasheet of the sensor gives an average current of up to 75 mA and peaks of up to 120 mA (at 5 V). This is more than the [50 mA](#supply-current) of the SBox.
 
+:::note[For a new PCB version of the SBox]
+
+The supply of the **SBox V1.3** is too weak for the HM3301. A new PCB version needs the following for this sensor:
+
+- a **5 V** supply for the bare sensor (5 V ± 3 %). The Grove module also accepts 3.3 V
+- enough current for peaks of **120 mA**, in addition to the other sensors
+
+:::
+
 ### SGP30
 
-The bare chip runs on **1.8 V** and must not be connected to the 3.3 V port. Use a module with its own voltage regulator. During a measurement, the chip draws about 49 mA, almost the full [50 mA](#supply-current) of the SBox.
+The SGP30 is used on a **development board with its own voltage regulator**. This board can be connected to the **3.3 V** port.
+
+Only the bare chip runs on **1.8 V** and must not be connected to the port directly. During a measurement, the chip draws about 49 mA, almost the full [50 mA](#supply-current) of the SBox.
 
 ### MLX90614
 
@@ -218,7 +229,7 @@ The names are the labels on the module. Numbers in brackets are the pin numbers 
 | HM3301 | Seeed Grove HM3301 | VCC, red | GND, black | SCL, yellow | SDA, white | 3.3 V or 5 V, see [HM3301](#hm3301) | [Seeed](https://wiki.seeedstudio.com/Grove-Laser_PM2.5_Sensor-HM3301/) |
 | Oxygen | DFRobot SEN0322 | VCC (4) | GND (3) | SCL (2) | SDA (1) | 3.3–5.5 V | [DFRobot](https://wiki.dfrobot.com/sen0322/) |
 
-The colors of the HM3301 belong to the Grove cable. For the SHT2x, no manufacturer module was checked, so its module pinout is **not documented** here.
+The colors of the HM3301 belong to the Grove cable.
 
 The plug-in cables of the module manufacturers have different colors too:
 
@@ -233,7 +244,6 @@ This table is for building your own sensor board. Do not connect a bare chip dir
 
 | Sensor | Pin 1 (VCC) | Pin 2 (GND) | Pin 3 (SCL) | Pin 4 (SDA) | Supply | Source |
 |--------|-------------|-------------|-------------|-------------|--------|--------|
-| SHT2x | VDD (5) | VSS (2) | SCL (6) | SDA (1) | 2.1–3.6 V | [Sensirion, SHT20](https://sensirion.com/file/datasheet_sht20) |
 | SHT3x | VDD (5) | VSS (8) | SCL (4) | SDA (1) | 2.15–5.5 V | [Sensirion](https://sensirion.com/file/datasheet_sht3x_digital) |
 | SHT4x | VDD (3) | VSS (4) | SCL (2) | SDA (1) | 1.08–3.6 V | [Sensirion](https://sensirion.com/media/documents/33FD6951/6A7C10A0/HT_DS_Datasheet_SHT4x_V7.3.pdf) |
 | BME280 | VDD (8), VDDIO (6) | GND (1, 7) | SCK (4) | SDI (3) | VDD 1.71–3.6 V | [Bosch](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf) |
@@ -262,7 +272,7 @@ According to the developer, the SBox with sensors works in general with the TBox
 
 | Type ID | Sensor | Status | Remarks |
 |--------:|--------|--------|---------|
-| 20 | SHTx | ❔ Unclear | SHT30: earlier test not documented |
+| 20 | SHT3x / SHT4x | ❔ Unclear | SHT30: earlier test not documented |
 | 25 | BME280 | ❔ Unclear | Earlier test not documented |
 | 30 | BME680 | ⬜ Open | – |
 | 40 | BH1750 | ⬜ Open | – |
@@ -272,7 +282,7 @@ According to the developer, the SBox with sensors works in general with the TBox
 | 60 | SGP30 / SGP40 | ⬜ Open | – |
 | 65 | EZO ORP | ⬜ Open | – |
 | 70 | T6703 / T6713 / T6723 / T6793 | ⬜ Open | – |
-| 75 | HM3301 | ⬜ Open | – |
+| 75 | HM3301 | ⬜ Open | Needs more current than the SBox V1.3 supplies, see [HM3301](#hm3301) |
 | 80 | DFRobot SEN0322 | ⬜ Open | – |
 
 ---
