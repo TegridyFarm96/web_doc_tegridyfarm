@@ -9,7 +9,7 @@ import Safety from '@site/docs/tbox/_safety.mdx';
 
 # Known Limitations
 
-The TBox is still in development. This page lists what does not work yet or behaves differently than you might expect.
+The TBox is still in development. This page lists what does not work yet or behaves differently than you might expect. Which board and firmware a function needs is listed under [Versions and Compatibility](./versions.md).
 
 <Status />
 
@@ -37,6 +37,7 @@ Timers, automatic control, recipes, clouds and alarms are not active.
 - **1-Wire sensors slow the TBox down.** *Expected:* reading them pauses the program for up to 0.75 seconds per sensor. Commands, and the automatic stop of a pump, can then be delayed.
 - **pH and the two analog inputs of the SBox** are not read.
 - **All sensors on the SBox together** may only draw [50 mA](./devices/sbox/overview.md#sensor-ports).
+- **The CO₂ sensor SCD40 is not supported** with the SBox V1.1 to V1.3, see [SCD40](./versions.md#scd40).
 - Some sensors are [found but deliver no values](./devices/sbox/overview.md#found-but-no-values).
 
 ## Energy Values

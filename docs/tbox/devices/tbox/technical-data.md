@@ -200,6 +200,6 @@ The PCB is designed to comply with **lead-free (Pb-free)** manufacturing standar
 | Item | Value |
 |:---|:---|
 | Product | TBox |
-| Board Versions | TBox V2.6, TBox_Side V2.6, see [Board Versions](./hardware.md#board-versions) |
+| Board Versions | TBox V2.6, TBox_Side V2.6, see [Versions and Compatibility](../../versions.md#boards) |
 | Firmware | 2026.08.1 (commit `37be213`) |
 | Document Status | Preliminary Specification |

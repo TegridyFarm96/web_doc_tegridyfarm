@@ -28,7 +28,7 @@ The TBox measures its housing temperature, power, energy and the connected senso
 2. [Check your sensors](./devices/sbox/overview.md#supported-sensors): see which ones deliver values.
 3. [Add it to Home Assistant](./home-assistant.md), if you want to switch outputs from there.
 
-All settings are explained under [Web Server](./devices/tbox/webserver.md). Please also read the [Known Limitations](./known-limitations.md).
+All settings are explained under [Web Server](./devices/tbox/webserver.md). Please also read the [Known Limitations](./known-limitations.md). Which board and firmware a function needs is listed under [Versions and Compatibility](./versions.md).
 
 ## Available Devices
 

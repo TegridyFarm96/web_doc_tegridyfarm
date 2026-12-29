@@ -99,6 +99,8 @@ A sensor type identifies the physical sensor hardware.
 | 75 | HM3301 | 1 |
 | 80 | DFRobot SEN0322 | 1 |
 
+The **SCD40** is not supported with the SBox V1.1 to V1.3, see [SCD40](./i2c.md#scd40).
+
 ---
 
 ## Home Assistant Device Classes

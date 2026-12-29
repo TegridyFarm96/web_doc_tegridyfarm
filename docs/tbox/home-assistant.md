@@ -14,6 +14,8 @@ The TBox connects to Home Assistant through **MQTT**. Its outputs and sensors ar
 
 <Status />
 
+Which board and firmware each function needs is listed under [Versions and Compatibility](./versions.md).
+
 <Safety />
 
 ## Connect the TBox

@@ -13,6 +13,8 @@ The TBox is the central unit. It reads the connected sensors, measures power and
 
 <Status />
 
+Which board and firmware each function needs is listed under [Versions and Compatibility](../../versions.md#tbox).
+
 <Safety />
 
 ## What It Can Do

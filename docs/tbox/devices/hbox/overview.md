@@ -12,6 +12,8 @@ The HBox is the display of the TBox. According to the firmware, it shows values 
 
 <Status />
 
+Which board and firmware each function needs is listed under [Versions and Compatibility](../../versions.md#hbox).
+
 ## Operating the Outputs
 
 In standard mode, you operate the outputs on the display. If **External Control (MQTT)** is ticked on the [MQTT page](../tbox/webserver.md#mqtt), you operate them through MQTT instead.

@@ -15,18 +15,7 @@ The Main PCB contains the control electronics, power supply and mains switching 
 
 ### Board Versions
 
-These are the latest board versions according to the KiCad files:
-
-| Board | Version |
-|-------|---------|
-| TBox (Main PCB) | V2.6 |
-| TBox_Side (Side PCB) | V2.6 |
-| SBox | V1.3 |
-| VBox | V1.3 |
-| PBox | V2.1 *(folder name only)* |
-| HBox | V2.0 *(folder name only)* |
-
-It is not documented which of these boards have been tested with the current firmware.
+The latest versions of all boards are listed under [Versions and Compatibility](../../versions.md#boards).
 
 ### Supply Voltages
 

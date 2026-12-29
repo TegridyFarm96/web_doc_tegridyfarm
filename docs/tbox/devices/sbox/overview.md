@@ -5,12 +5,15 @@ description: Which sensors you can connect to the SBox and which ones deliver va
 ---
 
 import Status from '@site/docs/tbox/_status.mdx';
+import Scd40 from '@site/docs/tbox/_scd40.mdx';
 
 # SBox
 
 The SBox (sensor box) connects your sensors to the TBox. It has **8 I²C channels**, each for **one sensor**.
 
 <Status />
+
+Which board and firmware each sensor needs is listed under [Versions and Compatibility](../../versions.md#sbox-and-sensors).
 
 ## Supported Sensors
 
@@ -28,9 +31,11 @@ The firmware reads these sensors:
 
 | Sensor | Intended values | Current state |
 |:---|:---|:---|
-| SCD4x (`0x62`) | CO₂, temperature, humidity | The measurement is not started after a normal start. *Expected:* no values |
+| SCD4x (`0x62`) | CO₂, temperature, humidity | **SCD40: not supported**, see the note below. The measurement is not started after a normal start. *Expected:* no values |
 | BME680 (`0x76` or `0x77`) | Like BME280, plus gas | The measurement is never triggered. *Expected:* no values |
 | pH and 2 analog inputs | – | Not read |
+
+<Scd40 />
 
 ### Found, but No Values
 

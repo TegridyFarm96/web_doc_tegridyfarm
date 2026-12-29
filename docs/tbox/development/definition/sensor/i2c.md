@@ -4,6 +4,8 @@ sidebar_position: 2
 description: Connector, pinout, cable and sensor-specific notes for I²C sensors.
 ---
 
+import Scd40 from '@site/docs/tbox/_scd40.mdx';
+
 ## Overview
 
 All I²C sensors use the same connector and the same pinout, regardless of sensor type. They connect to one of the eight I²C ports of the **SBox**.
@@ -113,7 +115,7 @@ The SEN0322 **must be set to `0x70`**, because the firmware only looks for it th
 | 40 | BH1750 | Illuminance | `0x23` or `0x5C` |
 | 45 | MLX90614 | Object and ambient temperature | `0x5A` |
 | 50 | VEML6075 | UVA, UVB, UV index | `0x10` |
-| 55 | SCD40 / SCD41 | CO₂ | `0x62` |
+| 55 | SCD40 / SCD41 | CO₂ | `0x62`. SCD40: [not supported](#scd40) |
 | 60 | SGP30 / SGP40 | Air quality (VOC) | SGP30: `0x58`, SGP40: `0x59` |
 | 65 | EZO ORP | Redox potential (ORP) | `0x62` |
 | 70 | T6703 / T6713 / T6723 / T6793 | CO₂ | `0x15` |
@@ -141,6 +143,10 @@ According to earlier notes, one BME280 sensor had different wire colors: **green
 
 The EZO circuit is delivered in **UART mode** and must be switched to I²C mode before use.
 
+### SCD40
+
+<Scd40 />
+
 ### T67xx
 
 The T67xx supports I²C Standard Mode only (100 kbit/s). The T6793 requires a 4.5–5.5 V supply, so it **cannot be powered directly** from the 3.3 V port. Check the datasheet of the other variants before connecting them.
@@ -157,6 +163,8 @@ The MH-Z19B (type ID 35) is **not an I²C sensor**. It communicates over UART or
 
 ## Test Status
 
+See also [Versions and Compatibility](../../../versions.md#sbox-and-sensors).
+
 No sensor type has a documented test on the SBox yet. The SHT30 and BME280 were marked as tested earlier, but there is no record of it.
 
 | Type ID | Sensor | Status | Remarks |
@@ -167,7 +175,7 @@ No sensor type has a documented test on the SBox yet. The SHT30 and BME280 were 
 | 40 | BH1750 | ⬜ Open | – |
 | 45 | MLX90614 | ⬜ Open | – |
 | 50 | VEML6075 | ⬜ Open | – |
-| 55 | SCD40 / SCD41 | ⬜ Open | – |
+| 55 | SCD40 / SCD41 | ⬜ Open | SCD40: [not supported](#scd40) with SBox V1.1 to V1.3 |
 | 60 | SGP30 / SGP40 | ⬜ Open | – |
 | 65 | EZO ORP | ⬜ Open | – |
 | 70 | T6703 / T6713 / T6723 / T6793 | ⬜ Open | – |

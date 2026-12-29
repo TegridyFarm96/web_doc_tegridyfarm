@@ -13,6 +13,8 @@ The VBox (valve box) connects up to **5 valves**, **one analog fill level sensor
 
 <Status />
 
+Which board and firmware each function needs is listed under [Versions and Compatibility](../../versions.md#vbox).
+
 <Safety />
 
 ## Valves

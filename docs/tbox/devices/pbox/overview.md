@@ -13,6 +13,8 @@ The PBox (pump box) connects up to **5 pumps** and **one analog fill level senso
 
 <Status />
 
+Which board and firmware each function needs is listed under [Versions and Compatibility](../../versions.md#pbox).
+
 <Safety />
 
 ## Pumps
