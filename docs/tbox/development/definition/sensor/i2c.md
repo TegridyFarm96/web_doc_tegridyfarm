@@ -33,16 +33,24 @@ The linked product is available in several variants. Select **4-pin, A-coded**.
 
 ### Pinout
 
-| Pin | Signal | Wire Color | Description |
-|----:|--------|------------|-------------|
-| 1 | VCC | Red | Sensor supply, **3.3 V** |
-| 2 | GND | Black | Ground |
-| 3 | SCL | Yellow | I²C clock |
-| 4 | SDA | White or green | I²C data |
+:::danger[There is no standard for I²C wire colors]
+
+Always check the **datasheet of your sensor or cable** before you connect it. Only the **pin number** and the **signal name** count, not the color. A wrong connection can destroy the sensor.
+
+:::
+
+| Pin | Signal | Description |
+|----:|--------|-------------|
+| 1 | VCC | Sensor supply, **3.3 V** |
+| 2 | GND | Ground |
+| 3 | SCL | I²C clock |
+| 4 | SDA | I²C data. The color differs a lot between manufacturers, see the note above |
+
+The wire colors used for the SBox are listed under [Sensor Ports](../../../devices/sbox/overview.md#sensor-ports). They are for orientation only. The connections of each sensor are listed under [Pinouts by Sensor](#pinouts-by-sensor).
 
 ![M12 A-coded 4-pin pinout, male and female mating face](/img/tbox/i2c/m12-a-coded-pinout.svg)
 
-When wiring the connector, follow the pin numbers printed on the insert. Seen from the wiring side, the pin arrangement is mirrored.
+The colors in this picture are only an example. When wiring the connector, follow the pin numbers printed on the insert. Seen from the wiring side, the pin arrangement is mirrored.
 
 :::warning[The pinout on this page has changed]
 
@@ -62,7 +70,7 @@ All sensors on the SBox share one self-resetting fuse with a holding current of 
 
 :::warning
 
-The wire colors are **not standardized**. They are only what manufacturers of I²C sensors typically use. Always check the sensor's datasheet and connect by **signal**, not by color.
+The colors in the picture are only an example. Wire colors are **not standardized**, see [Pinout](#pinout). Connect by **signal**, not by color.
 
 Pre-assembled M12 sensor cables often use a different scheme: pin 1 brown, pin 2 white, pin 3 blue, pin 4 black. With such a cable, **black is SDA, not GND**, **white is GND, not SDA**, and brown is VCC.
 
@@ -130,14 +138,7 @@ The SBox ports supply **3.3 V**. Before connecting a sensor, check in its datash
 
 ### BME280
 
-According to earlier notes, one BME280 sensor had different wire colors: **green for SCL and yellow for SDA**. This has not been verified, so check the datasheet of your sensor. The pinout of the connector stays the same.
-
-| Pin | Signal | Wire Color (BME280) |
-|----:|--------|---------------------|
-| 1 | VCC | Red |
-| 2 | GND | Black |
-| 3 | SCL | **Green** |
-| 4 | SDA | **Yellow** |
+No manufacturer document with wire colors was found for a BME280 with a cable, so no colors are given here. The chip and common modules are listed under [Pinouts by Sensor](#pinouts-by-sensor). On many modules, SCL is labeled **SCK** and SDA is labeled **SDI**.
 
 ### EZO ORP
 
@@ -149,7 +150,19 @@ The EZO circuit is delivered in **UART mode** and must be switched to I²C mode 
 
 ### T67xx
 
-The T67xx supports I²C Standard Mode only (100 kbit/s). The T6793 requires a 4.5–5.5 V supply, so it **cannot be powered directly** from the 3.3 V port. Check the datasheet of the other variants before connecting them.
+The T67xx supports I²C Standard Mode only (100 kbit/s). The T6703, T6713 and T6793 require a 4.5–5.5 V supply, so they **cannot be powered directly** from the 3.3 V port. Their peak current of up to 200 mA is also far above the [50 mA](#supply-current) of the SBox.
+
+For I²C, pin 6 of the module must be connected to GND ([application note](https://www.amphenol-sensors.com/hubfs/Documents/AAS-916-142A-Telaire-T67xx-CO2-Sensor-022719-web.pdf)).
+
+The only datasheet found for the **T6723** describes the alarm module [T6723-8K5](https://amphenol-sensors.com/hubfs/Documents/AAS-920-678B-Telaire-T6723-8K5-022719-web.pdf). It has alarm outputs, but **no I²C pins** are listed. An I²C pinout for the T6723 is therefore not documented.
+
+### HM3301
+
+The bare sensor needs 5 V. The Grove module also accepts 3.3 V. The datasheet of the sensor gives an average current of up to 75 mA and peaks of up to 120 mA (at 5 V). This is more than the [50 mA](#supply-current) of the SBox.
+
+### SGP30
+
+The bare chip runs on **1.8 V** and must not be connected to the 3.3 V port. Use a module with its own voltage regulator. During a measurement, the chip draws about 49 mA, almost the full [50 mA](#supply-current) of the SBox.
 
 ### MLX90614
 
@@ -158,6 +171,86 @@ The MLX90614 uses SMBus, which is limited to 100 kbit/s. It is available in 3 V 
 ### MH-Z19B
 
 The MH-Z19B (type ID 35) is **not an I²C sensor**. It communicates over UART or PWM, so this pinout does not apply.
+
+---
+
+## Pinouts by Sensor
+
+The columns show which connection of the sensor goes to which **M12 pin of the SBox**. The information comes from the linked documents and has not been tested on the SBox.
+
+The four-wire connection on this page is meant for **modules** and **sensors with a cable**. It is not recorded which exact products are used with the TBox, so the tables show common examples. Other products can have a different order or different labels.
+
+### Sensors with a Cable
+
+Colors are only given if the manufacturer states them.
+
+| Sensor | Pin 1 (VCC) | Pin 2 (GND) | Pin 3 (SCL) | Pin 4 (SDA) | Supply | Source |
+|--------|-------------|-------------|-------------|-------------|--------|--------|
+| SHT30, Adafruit 4099 | Brown or red | Black | Yellow | Green or blue | 3–5 V | [Adafruit](https://www.adafruit.com/product/4099) |
+| SHT30, Adafruit 5064 | Red | Black | Yellow | White | 2.15–5.5 V | [Adafruit](https://www.adafruit.com/product/5064) |
+| SHT31, DFRobot SEN0385 | Red | Black | Yellow | Green | 3.3–5 V | [DFRobot](https://wiki.dfrobot.com/sen0385/) |
+| BH1750, DFRobot SEN0562 | Red | **Blue** | Yellow | Green | **5 V**, not suitable for the 3.3 V port | [DFRobot](https://wiki.dfrobot.com/sen0562/) |
+
+For a BME280 with a cable, no manufacturer document was found. For the other sensors, versions with a cable are **not documented** here.
+
+### Modules
+
+The names are the labels on the module. Numbers in brackets are the pin numbers of the module, **not** of the M12 connector.
+
+| Sensor | Module | Pin 1 (VCC) | Pin 2 (GND) | Pin 3 (SCL) | Pin 4 (SDA) | Supply | Source |
+|--------|--------|-------------|-------------|-------------|-------------|--------|--------|
+| SHT3x | Adafruit SHT31-D | Vin | GND | SCL | SDA | 2.5–5 V | [Adafruit](https://learn.adafruit.com/adafruit-sht31-d-temperature-and-humidity-sensor-breakout/pinouts) |
+| SHT4x | Adafruit SHT40 | VIN | GND | SCL | SDA | 3–5 V | [Adafruit](https://learn.adafruit.com/adafruit-sht40-temperature-humidity-sensor/pinouts) |
+| BME280 | Adafruit BME280 | Vin | GND | SCK | SDI | 3–5 V | [Adafruit](https://learn.adafruit.com/adafruit-bme280-humidity-barometric-pressure-temperature-sensor-breakout/pinouts) |
+| BME280 | DFRobot SEN0236 | + (1) | - (2) | C (3) | D (4) | 3.3–5 V | [DFRobot](https://wiki.dfrobot.com/sen0236/) |
+| BME680 | Adafruit BME680 | Vin | GND | SCK | SDI | 3–5 V | [Adafruit](https://learn.adafruit.com/adafruit-bme680-humidity-temperature-barometic-pressure-voc-gas/pinouts) |
+| BH1750 | Adafruit BH1750 | VIN | GND | SCL | SDA | 3–5 V | [Adafruit](https://learn.adafruit.com/adafruit-bh1750-ambient-light-sensor/pinouts) |
+| MLX90614 | DFRobot SEN0206 | VCC (1) | GND (2) | SCL (3) | SDA (4) | 3.3–5 V | [DFRobot](https://wiki.dfrobot.com/SEN0206) |
+| VEML6075 | Adafruit VEML6075 | Vin | GND | SCL | SDA | 3–5 V | [Adafruit](https://learn.adafruit.com/adafruit-veml6075-uva-uvb-uv-index-sensor/pinouts) |
+| SCD40 / SCD41 | Adafruit SCD-40 / SCD-41 | VIN | GND | SCL | SDA | 3–5 V, but [not supported](#scd40-and-scd41) | [Adafruit](https://learn.adafruit.com/adafruit-scd-40-and-scd-41/pinouts) |
+| SGP30 | Adafruit SGP30 | Vin | GND | SCL | SDA | 3–5 V | [Adafruit](https://learn.adafruit.com/adafruit-sgp30-gas-tvoc-eco2-mox-sensor/pinouts) |
+| SGP40 | Adafruit SGP40 | Vin | GND | SCL | SDA | 3–5 V | [Adafruit](https://learn.adafruit.com/adafruit-sgp40/pinouts) |
+| EZO ORP | Atlas Scientific EZO-ORP | VCC | GND | RX/SCL | TX/SDA | 3.3–5.5 V | [Datasheet](https://files.atlas-scientific.com/ORP_EZO_Datasheet.pdf) |
+| T6703 | Telaire T6703 | V+ (3) | V-/GND (4) | RX/I2C_SCL (2) | TX/I2C_SDA (1) | **4.5–5.5 V**, not suitable for the 3.3 V port | [Datasheet](https://amphenol-sensors.com/hubfs/Documents/AAS-920-640E-Telaire-T6703-020619-web.pdf) |
+| T6713 | Telaire T6713 | V+ (3) | V-/GND (4) | RX/I2C_SCL (2) | TX/I2C_SDA (1) | **4.5–5.5 V**, not suitable for the 3.3 V port | [Datasheet](https://amphenol-sensors.com/hubfs/Documents/AAS-920-634G-Telaire-T6713-Series-011321-web.pdf) |
+| T6793 | Telaire T6793 | V+ (3) | V-/GND (4) | RX/I2C_SCL (2) | TX/I2C_SDA (1) | **4.5–5.5 V**, not suitable for the 3.3 V port | [Datasheet](https://www.amphenol-sensors.com/hubfs/AAS-920-685J-Telaire-T6793-Series-050322-web.pdf) |
+| T6723 | – | – | – | – | – | I²C pinout **not documented**, see [T67xx](#t67xx) | – |
+| HM3301 | Seeed Grove HM3301 | VCC, red | GND, black | SCL, yellow | SDA, white | 3.3 V or 5 V, see [HM3301](#hm3301) | [Seeed](https://wiki.seeedstudio.com/Grove-Laser_PM2.5_Sensor-HM3301/) |
+| Oxygen | DFRobot SEN0322 | VCC (4) | GND (3) | SCL (2) | SDA (1) | 3.3–5.5 V | [DFRobot](https://wiki.dfrobot.com/sen0322/) |
+
+The colors of the HM3301 belong to the Grove cable. For the SHT2x, no manufacturer module was checked, so its module pinout is **not documented** here.
+
+The plug-in cables of the module manufacturers have different colors too:
+
+| Cable | VCC | GND | SCL | SDA | Source |
+|-------|-----|-----|-----|-----|--------|
+| Adafruit STEMMA QT | Red | Black | Yellow | Blue | [Adafruit](https://learn.adafruit.com/introducing-adafruit-stemma-qt/technical-specs) |
+| DFRobot Gravity 4-pin | Red | Black | **Blue** | Green | [DFRobot](https://www.dfrobot.com/product-2261.html) |
+
+### Bare Sensors
+
+This table is for building your own sensor board. Do not connect a bare chip directly to the cable. It also needs the parts named in its datasheet, such as pull-up resistors and capacitors.
+
+| Sensor | Pin 1 (VCC) | Pin 2 (GND) | Pin 3 (SCL) | Pin 4 (SDA) | Supply | Source |
+|--------|-------------|-------------|-------------|-------------|--------|--------|
+| SHT2x | VDD (5) | VSS (2) | SCL (6) | SDA (1) | 2.1–3.6 V | [Sensirion, SHT20](https://sensirion.com/file/datasheet_sht20) |
+| SHT3x | VDD (5) | VSS (8) | SCL (4) | SDA (1) | 2.15–5.5 V | [Sensirion](https://sensirion.com/file/datasheet_sht3x_digital) |
+| SHT4x | VDD (3) | VSS (4) | SCL (2) | SDA (1) | 1.08–3.6 V | [Sensirion](https://sensirion.com/media/documents/33FD6951/6A7C10A0/HT_DS_Datasheet_SHT4x_V7.3.pdf) |
+| BME280 | VDD (8), VDDIO (6) | GND (1, 7) | SCK (4) | SDI (3) | VDD 1.71–3.6 V | [Bosch](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf) |
+| BME680 | VDD (8), VDDIO (6) | GND (1, 7) | SCK (4) | SDI (3) | VDD 1.71–3.6 V | [Bosch](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme680-ds001.pdf) |
+| BH1750 | VCC (1) | GND (3) | SCL (6) | SDA (4) | 2.4–3.6 V | [ROHM, copy at Wemos](https://wemos-docs.readthedocs.io/en/latest/_static/files/bh1750fvi-tr.pdf) |
+| MLX90614 | VDD (3) | VSS (4) | SCL/Vz (1) | SDA/PWM (2) | Bxx, Dxx: 2.6–3.6 V, Axx: 4.5–5.5 V | [Melexis](https://media.melexis.com/-/media/files/documents/datasheets/mlx90614-datasheet-melexis.pdf) |
+| VEML6075 | VDD (4) | GND (1) | SCLK (3) | SDAT (2) | 1.7–3.6 V | [Vishay, copy at the retailer Direnc](https://pdf.direnc.net/upload/veml6075-datasheet.pdf) |
+| SCD40 / SCD41 | VDD, VDDH | GND | SCL | SDA | 2.4–5.5 V, but [not supported](#scd40-and-scd41) | [Sensirion](https://sensirion.com/media/documents/48C4B7FB/64C134E7/Sensirion_SCD4x_Datasheet.pdf) |
+| SGP30 | VDD (1), VDDH (5) | VSS (2), R (4) | SCL (6) | SDA (3) | **1.62–1.98 V**, not suitable for the 3.3 V port | [Sensirion](https://sensirion.com/file/datasheet_sgp30) |
+| SGP40 | VDD (1), VDDH (5) | VSS (2), pin 4 | SCL (6) | SDA (3) | 1.7–3.6 V | [Sensirion](https://sensirion.com/file/datasheet_sgp40) |
+| HM3301 | VCC (1) | GND (2) | IIC_SCL (8) | IIC_SDA (7) | **5 V ± 3 %**, not suitable for the 3.3 V port | [Datasheet at Seeed](https://files.seeedstudio.com/wiki/Grove-Laser_PM2.5_Sensor-HM3301/res/HM-3300%263600_V2.1.pdf) |
+
+For I²C, some chips need further connections:
+
+- **BME280, BME680:** CSB (2) to VDDIO. SDO (5) to GND gives the address `0x76`, to VDDIO `0x77`.
+- **SHT3x:** ADDR (2) to VSS gives the address `0x44`.
+- **BH1750:** ADDR (2) low gives the address `0x23`. DVI (5) must be held low for a short time after power-on.
 
 ---
 
@@ -170,7 +263,7 @@ According to the developer, the SBox with sensors works in general with the TBox
 | Type ID | Sensor | Status | Remarks |
 |--------:|--------|--------|---------|
 | 20 | SHTx | ❔ Unclear | SHT30: earlier test not documented |
-| 25 | BME280 | ❔ Unclear | Earlier test not documented. For wire colors, see [BME280](#bme280) |
+| 25 | BME280 | ❔ Unclear | Earlier test not documented |
 | 30 | BME680 | ⬜ Open | – |
 | 40 | BH1750 | ⬜ Open | – |
 | 45 | MLX90614 | ⬜ Open | – |
