@@ -189,7 +189,7 @@ Each connector has the same pin assignment and is electrically identical.
 
 :::note
 
-The firmware currently only drives **dimmer 1**, with the value from the display. On / off has no effect. Dimmers 2–4 are planned.
+From version 2026.12.9, the firmware drives **all four dimmers** separately, with on / off and brightness. This has **not been tested on the device yet**. Older firmware only drives **dimmer 1**, with the value from the display and without on / off.
 
 :::
 

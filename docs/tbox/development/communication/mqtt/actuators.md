@@ -22,8 +22,8 @@ The TBox exposes its outputs as MQTT entities for Home Assistant. Every output h
 | 1–6 | `socket01` – `socket06` | `switch` | Sockets 1–6, on / off |
 | 7 | `socket07` | `fan` | Socket 7, in development |
 | 8–12 | `pump01` – `pump05` | `switch` | Pumps 1–5, on / off, no dosing. Newer firmware: off after the [maximum run time](../../../devices/pbox/overview.md#maximum-run-time) |
-| 13 | `dimmer01` | `light` | Dimmer 1, driven with the value from the display |
-| 14–16 | `dimmer02` – `dimmer04` | `light` | Dimmers 2–4, planned, not driven |
+| 13 | `dimmer01` | `light` | Dimmer 1, on / off and brightness from version 2026.12.9. Older versions: only driven with the value from the display |
+| 14–16 | `dimmer02` – `dimmer04` | `light` | Dimmers 2–4, on / off and brightness from version 2026.12.9. Older versions: not driven |
 | 17–21 | `valve01` – `valve05` | `switch` | Valves 1–5, on / off |
 
 ## Topic Structure
@@ -44,7 +44,7 @@ homeassistant/switch/tboxAABBCCDDEEFF/socket01/config
 
 Commands only switch outputs if **External Control (MQTT)** is enabled.
 
-Commands sent to a dimmer have no effect on its output. Socket 7 has [known faults](../../../known-limitations.md#outputs), and its behavior has not been confirmed on the device.
+Commands sent to a dimmer only have an effect from version 2026.12.9, which has not been tested on the device yet. Socket 7 has [known faults](../../../known-limitations.md#outputs), and its behavior has not been confirmed on the device.
 
 <MqttCommands />
 
@@ -52,7 +52,7 @@ Commands sent to a dimmer have no effect on its output. Socket 7 has [known faul
 
 - States are retained and published about every 1.25 seconds.
 - Outputs are registered through Home Assistant Discovery after about 1 minute. *Expected:* from version 2026.12.7, within a few seconds after the connection.
-- *Expected:* The percentages shown for the dimmers and the fan are not correct.
+- *Expected:* Home Assistant shows no or wrong percentages for the dimmers and the fan. The TBox sends a plain number, but its discovery message announces `value_json.brightness` and `value_json.percentage`.
 - There is no offline message. The last states stay visible.
 
 ## Example

@@ -15,10 +15,11 @@ Socket 7 is still in development. Its behavior has not been confirmed on the dev
 
 :::warning[Known faults in the firmware]
 
-This page describes the intended telegram. According to the firmware code (version 2026.12.1), the ESP32 currently behaves differently:
+This page describes the intended telegram. According to the firmware code (version 2026.12.9), the ESP32 currently behaves differently:
 
 - **Incomplete telegram:** Only the first 4 of the 6 bytes are sent. Byte 4 and the checksum in byte 5 are missing.
-- **Off is not off:** When socket 7 is switched off on the display, a setpoint of 10 % is still sent. The on / off state is not evaluated.
+- **Value from the display is not used:** On always means 100 % when socket 7 is operated on the display.
+- **Off is not off, before version 2026.12.9:** When socket 7 is switched off on the display, a setpoint of 10 % is still sent. From version 2026.12.9, off sends the setpoint 0. How the STM32 reacts to this has not been tested on the device yet.
 
 :::
 

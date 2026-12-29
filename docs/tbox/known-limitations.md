@@ -23,14 +23,16 @@ Timers, automatic control, recipes and clouds are not active in the TBox firmwar
 
 - **Valves have no maximum run time.** Pumps only have one with the [newer firmware](./devices/pbox/overview.md#maximum-run-time).
 - **The maximum run time of the pumps is not exact.** A pump can run longer if the program of the TBox is held up, and a new `ON` starts it again immediately.
-- **Socket 7 does not work reliably yet.** When it is switched off on the display, the TBox still sends a setpoint of 10 %. The message to the [phase control](./development/communication/serial/stm32/overview.md) is also incomplete. *Expected:* the socket may not switch off completely or may not react correctly.
-- **Dimmers 1–4 cannot be controlled separately.** Only the output of dimmer 1 is driven, with the value for dimmer 1 from the display, even if **External Control (MQTT)** is on. `ON` and `OFF` have no effect.
+- **Socket 7 does not work reliably yet.** The message to the [phase control](./development/communication/serial/stm32/overview.md) is incomplete. Before version 2026.12.9, the TBox also still sends a setpoint of 10 % when the socket is switched off on the display. From version 2026.12.9, it sends 0, but how the phase control reacts to this has not been tested. *Expected:* the socket may not switch off completely or may not react correctly.
+- **Socket 7 ignores the value from the display.** `ON` on the display always means 100 %. Through MQTT, `ON` after `OFF` or after a restart means 0 % until a new number is sent.
+- **Dimmers 1–4 cannot be controlled separately** with firmware before 2026.12.9. Only the output of dimmer 1 is driven, with the value for dimmer 1 from the display, even if **External Control (MQTT)** is on. `ON` and `OFF` have no effect.
+- **Dimmers from version 2026.12.9 are not tested on the device yet.** Each dimmer has its own on / off and brightness. It is still open whether the display sends both for every dimmer. If not, the dimmers stay at 0 when they are operated on the display.
 - **During a firmware update**, outputs keep their state and the maximum run time of the pumps is not monitored. From version 2026.12.7, all relays are switched off when the update starts. If it fails, they return to their previous state.
 - **Relays can stay off until the next restart** if the relay chip in the TBox does not answer at startup. The newer firmware tries again every 5 seconds. Once the chip answers, the relays switch to their last commanded state, so a pump can start with a delay. If the chip is reset during operation, for example by a voltage drop, the relays stay off until the restart there too.
 - *Expected:* **Relays, including those of the pumps, can switch on by themselves at power-on** if the connection to the relay chip is disturbed at that moment. The newer firmware only activates the relay outputs after the chip has confirmed that all relays are off. This has **not been tested on the device yet**.
 - **Pumps, sockets and valves can switch on again after a restart.** The TBox does not save the last command, but the display sends its commands continuously. Through MQTT, this only happens if the command was sent with retain. There is deliberately no lock for the pumps, so after **every** restart a pump can run once more up to its maximum run time.
 - **If the I²C bus stays blocked, no relay can be switched.** A running pump then keeps running, even beyond its maximum run time. Version 2026.12.7 tries to release the bus and otherwise reports alarm [E002](./devices/tbox/alarms.md). The only remedy is to disconnect the TBox from power. A reliable solution needs a change to the hardware.
-- **The last command has no time limit.** If MQTT fails while **External Control (MQTT)** is on, or the display stops sending while it is off, the outputs keep their state. The other side cannot switch them off in this [operating mode](./devices/tbox/overview.md#operating-modes). Only pumps stop after their maximum run time, with the newer firmware.
+- **The last command has no time limit.** This is intended. If MQTT fails while **External Control (MQTT)** is on, or the display stops sending while it is off, the outputs keep their state. The other side cannot switch them off in this [operating mode](./devices/tbox/overview.md#operating-modes). Only pumps stop after their maximum run time, with the newer firmware.
 - **The manual mode of the display switches nothing in the TBox.** Only **External Control (MQTT)** decides whether the display or MQTT switches the outputs.
 
 ## Sensors
@@ -76,5 +78,5 @@ Temperature, humidity and light from I²C sensors are not affected by this.
 ## Home Assistant
 
 - There is no offline message, so old values stay visible.
-- Brightness from Home Assistant has no effect.
-- *Expected:* Capacitive sensors do not appear, and the percentages of dimmers and fan are not correct.
+- Brightness from Home Assistant has no effect with firmware before 2026.12.9.
+- *Expected:* Capacitive sensors do not appear, and the percentages of dimmers and fan are missing or not correct.

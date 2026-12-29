@@ -90,6 +90,13 @@ import Unverified from '@site/docs/tbox/_unverified.mdx';
 | 76-122 | Reserved | - | 76-122 | - | - | - |
 | 123 | Checksum | CRC | 123 | - | - | - |
 
+According to the firmware code (version 2026.12.9, not tested on the device yet):
+
+- **Dimmers:** Each dimmer uses its own on / off (bytes 62–65) and its own value (bytes 72–75). Off sets the output to 0. Older versions only use the value of dimmer 1, without on / off.
+- **Socket 7:** The value in byte 71 is not used. On always means 100 %.
+
+The on / off and value bytes only take effect if [External Control (MQTT)](../../mqtt/configuration.md#external-control) is disabled.
+
 ## Telegram 02
 
 According to the firmware code (version 2026.12.8), bytes 10 (Mode) and 11 (External Control) do not switch anything. Byte 10 is read as information only, byte 11 is not used. Only the setting [External Control (MQTT)](../../mqtt/configuration.md#external-control) on the web page of the TBox decides who switches the outputs.

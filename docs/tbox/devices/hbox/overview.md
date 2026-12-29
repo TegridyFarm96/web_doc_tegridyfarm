@@ -44,9 +44,9 @@ Automatic control, timers and alarms run in the HBox. The TBox firmware itself h
 
 In standard mode, the TBox follows the display. If **External Control (MQTT)** is ticked on the [MQTT page](../tbox/webserver.md#mqtt), you operate the outputs through MQTT instead. According to the TBox firmware, the commands of the HBox, including its automation, then have no effect on them.
 
-Dimmer 1 uses the value from the display. On / off has no effect on the dimmers, and neither has brightness sent through MQTT.
+**Dimmers:** From version 2026.12.9 of the TBox firmware, on / off and brightness of all four dimmers follow the same rule. This has not been tested on the device yet. With older versions, only dimmer 1 is driven, always with the value from the display, and on / off has no effect.
 
-When you switch **socket 7** off on the display, the TBox still sends a setpoint of 10 %. See [Known Limitations](../../known-limitations.md#outputs).
+**Socket 7:** Switched on from the display, it always gets 100 %, whatever value is set. When you switch it off, TBox firmware before 2026.12.9 still sends a setpoint of 10 %. See [Known Limitations](../../known-limitations.md#outputs).
 
 <Status />
 

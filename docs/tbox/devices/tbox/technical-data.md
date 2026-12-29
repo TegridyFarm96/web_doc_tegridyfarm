@@ -14,7 +14,7 @@ import Unverified from '@site/docs/tbox/_unverified.mdx';
 
 :::note
 
-This page describes the planned hardware. Not all of it is supported by the firmware yet: only dimmer 1 of the four 0–10 V outputs is driven, and the dimmable AC output is still in development. See [Known Limitations](../../known-limitations.md).
+This page describes the planned hardware. Not all of it is supported by the firmware yet: before version 2026.12.9, only dimmer 1 of the four 0–10 V outputs is driven, and the dimmable AC output is still in development. See [Known Limitations](../../known-limitations.md).
 
 :::
 

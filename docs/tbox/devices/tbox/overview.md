@@ -34,15 +34,14 @@ Timers, automatic control, recipes and clouds are **not active**. From version 2
 | 6 switched sockets | On / off |
 | 5 pumps (PBox) | On / off, no dosing. Newer firmware: off after the [maximum run time](../pbox/overview.md#maximum-run-time) |
 | 5 valves (VBox) | On / off |
-| Dimmer 1 | Driven with the value from the display. On / off and brightness through MQTT have no effect |
-| Dimmers 2–4 | Planned, not driven yet |
+| 4 dimmers | From version 2026.12.9: on / off and brightness for each dimmer. With older versions, only dimmer 1 is driven, with the value from the display |
 | Socket 7 (adjustable) | In development, with [known faults](../../known-limitations.md#outputs) |
 
 Observe the electrical limits under [Hardware](./hardware.md#power-outputs).
 
 ## Operating Modes
 
-Only the tick at **External Control (MQTT)** on the [MQTT page](./webserver.md#mqtt) decides who switches the sockets, pumps and valves:
+Only the tick at **External Control (MQTT)** on the [MQTT page](./webserver.md#mqtt) decides who switches the outputs:
 
 | External Control (MQTT) | Who switches | Without effect |
 |:---|:---|:---|
@@ -51,7 +50,7 @@ Only the tick at **External Control (MQTT)** on the [MQTT page](./webserver.md#m
 
 - The TBox saves this setting.
 - Commands sent through MQTT without the tick are remembered. They take effect as soon as you set the tick.
-- **Exception:** The brightness of dimmer 1 always comes from the display.
+- From version 2026.12.9, this also applies to on / off and brightness of the dimmers. With older versions, the brightness of dimmer 1 always comes from the display.
 - If the side that switches fails, the outputs **keep their last state**, see [Known Limitations](../../known-limitations.md#outputs).
 
 ## Status LED

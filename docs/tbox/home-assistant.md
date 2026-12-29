@@ -42,11 +42,11 @@ Outputs are updated about every 1.25 seconds, sensors about every 33 seconds.
 | Socket 7 | Fan | In development, with [known faults](./known-limitations.md#outputs) |
 | Pumps 1–5 | Switch | On / off, no dosing. Newer firmware: off after the [maximum run time](./devices/pbox/overview.md#maximum-run-time) |
 | Valves 1–5 | Switch | On / off |
-| Dimmers 1–4 | Light | Only dimmer 1 is driven, with the value from the display. On / off and brightness from Home Assistant have no effect |
+| Dimmers 1–4 | Light | From version 2026.12.9: on / off and brightness. With older versions, only dimmer 1 is driven, with the value from the display, and commands from Home Assistant have no effect |
 
 Sensor values use the units °C, %, hPa, lx, ppm, L, kWh, W, A and V. The fill level in % appears as **battery**.
 
-*Expected:* The capacitive sensors do not appear, and the percentages shown for the dimmers and the fan are not correct.
+*Expected:* The capacitive sensors do not appear, and the percentages for the dimmers and the fan are missing or not correct.
 
 :::warning[Old values stay visible]
 

@@ -6,6 +6,8 @@
 - Write `ON` and `OFF` in capital letters.
 - Send numbers as digits only, without a decimal point, sign, space or percent sign.
 - A number sets the setpoint and always means **on**, even `0`. To switch something off, use `OFF`.
+- **Dimmers, from version 2026.12.9:** `OFF` keeps the brightness for the next `ON`. If no brightness is stored or it is `0`, `ON` means 100 %. With older versions, commands have no effect on the dimmers.
+- **Socket 7:** `OFF` deletes the setpoint. After that, and after a restart, `ON` means 0 % until you send a number.
 - Send commands **without retain**. The broker delivers a retained `ON` again after every reconnection, which can start a pump again. After a restart of the TBox, it is also delivered again. Home Assistant does not use retain by default.
 - Commands sent while **External Control (MQTT)** is off are remembered. They take effect as soon as you switch it on.
 

@@ -100,7 +100,7 @@ Using the MAC address ensures that every TBox has a unique MQTT identifier, even
 
 ## External Control
 
-External control alone determines whether the display or MQTT switches the sockets, pumps and valves. The brightness of the dimmers always comes from the display.
+External control alone determines whether the display or MQTT switches the outputs. From version 2026.12.9, this also applies to the dimmers, both on / off and brightness. With older versions, their brightness always comes from the display.
 
 | Value | Function |
 |-------|----------|

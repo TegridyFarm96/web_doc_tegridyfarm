@@ -34,7 +34,7 @@ homeassistant/<component>/tbox<MAC>/<name>/<set|state|config>
 
 ## Commands
 
-Commands only switch outputs if **External Control (MQTT)** is enabled. On / off and brightness have no effect on the dimmers.
+Commands only switch outputs if **External Control (MQTT)** is enabled. On / off and brightness only have an effect on the dimmers from version 2026.12.9.
 
 <MqttCommands />
 
