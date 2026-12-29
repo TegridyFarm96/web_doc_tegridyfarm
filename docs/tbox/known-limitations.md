@@ -17,7 +17,7 @@ The TBox is still in development. This page lists what does not work yet or beha
 
 ## Not Active Yet
 
-Timers, automatic control, recipes, clouds and alarms are not active.
+Timers, automatic control, recipes, clouds and alarms are not active in the TBox firmware. The [HBox](./devices/hbox/overview.md) has its own automation and alarms.
 
 ## Outputs
 
@@ -38,6 +38,16 @@ Timers, automatic control, recipes, clouds and alarms are not active.
 - **pH and the two analog inputs of the SBox** are not read.
 - **All sensors on the SBox together** may only draw [50 mA](./devices/sbox/overview.md#sensor-ports).
 - Some sensors are [found but deliver no values](./devices/sbox/overview.md#found-but-no-values).
+
+## HBox (Display)
+
+With software 2.21, the HBox reads part of [telegram 2](./development/communication/serial/hmi/esp_senddata.md#telegram-02) differently from how the TBox firmware sends it. This was found by comparing both programs. Only the point about the levels has also been seen in stored readings.
+
+- **1-Wire sensors, pH and the levels of the VBox** do not show reliable values. Do not use them for control, in particular **no heater controlled by a 1-Wire sensor**, no pH dosing and no watering that relies on the empty tank protection.
+- **Level 1 and 2** can show the water amount of the PBox instead.
+- **pH calibration:** *Expected:* the calibration values do not arrive correctly in the TBox.
+
+Temperature, humidity and light from I²C sensors are not affected by this.
 
 ## Energy Values
 
