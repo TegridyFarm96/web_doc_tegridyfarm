@@ -47,14 +47,35 @@ EC and soil moisture sensors are not supported. The water meter is only a placeh
 
 ## Sensor Ports
 
-The I²C ports of the SBox V1.3 are 4-pin M12 connectors. The pinout was taken from the schematic:
+The I²C ports of the SBox V1.3 are 4-pin, A-coded M12 connectors. The pinout was taken from the schematic:
 
-| Pin | Signal |
-|----:|:---|
-| 1 | 3.3 V |
-| 2 | GND |
-| 3 | SCL |
-| 4 | SDA |
+| Pin | Wire color | Signal |
+|----:|:---|:---|
+| 1 | Red | VCC (3.3 V) |
+| 2 | Black | GND |
+| 3 | Yellow | SCL |
+| 4 | Green | SDA |
+
+<div style={{display: 'flex', flexWrap: 'wrap', gap: '1rem', marginBottom: '1rem'}}>
+  <img
+    src="/img/tbox/i2c/m12-sbox-socket.svg"
+    alt="Socket on the SBox, front view, notch at the top: pin 1 VCC red upper left, pin 2 GND black upper right, pin 3 SCL yellow lower right, pin 4 SDA green lower left"
+    style={{flex: '1 1 280px', minWidth: 0, maxWidth: '420px'}}
+  />
+  <img
+    src="/img/tbox/i2c/m12-sbox-plug.svg"
+    alt="Plug on the cable, front view, nose at the top: pin 1 VCC red upper right, pin 2 GND black upper left, pin 3 SCL yellow lower left, pin 4 SDA green lower right"
+    style={{flex: '1 1 280px', minWidth: 0, maxWidth: '420px'}}
+  />
+</div>
+
+Both pictures look at the side that is plugged in. Socket and plug are therefore **mirror images** of each other. Seen from the wiring side, each one is mirrored again.
+
+:::warning[The pin number counts, not the color]
+
+Ready-made M12 cables often have other wire colors. Then connect the wires by **pin number**, see [Cable](../../development/definition/sensor/i2c.md#cable).
+
+:::
 
 :::warning[50 mA for all sensors together]
 

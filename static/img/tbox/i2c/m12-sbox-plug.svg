@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="340" viewBox="0 0 420 340" font-family="Arial, Helvetica, sans-serif" role="img">
+<title>Plug on the cable, front view</title>
+<desc>Key at the top. Upper right pin 1 VCC red, upper left pin 2 GND black, lower left pin 3 SCL yellow, lower right pin 4 SDA green.</desc>
+<rect width="420" height="340" rx="10" fill="#fff"/>
+<text x="210" y="34" font-size="20" text-anchor="middle" font-weight="bold" fill="#222">Plug on the cable, front view</text>
+<text x="210" y="72" font-size="16" text-anchor="middle" fill="#444">key (nose)</text>
+<circle cx="210" cy="205" r="118" fill="#c9ced3" stroke="#555" stroke-width="2"/>
+<circle cx="210" cy="205" r="101" fill="#f4f5f6" stroke="#555" stroke-width="2"/>
+<path d="M198 104 v17 a12 12 0 0 0 24 0 v-17 z" fill="#555"/>
+<circle cx="252" cy="163" r="23" fill="#d62828" stroke="#222" stroke-width="3"/>
+<text x="252" y="171" font-size="23" text-anchor="middle" font-weight="bold" fill="#fff">1</text>
+<text x="336" y="118" font-size="21" text-anchor="start" font-weight="bold" fill="#222">VCC</text>
+<text x="336" y="138" font-size="17" text-anchor="start" fill="#444">red</text>
+<circle cx="168" cy="163" r="23" fill="#1a1a1a" stroke="#222" stroke-width="3"/>
+<text x="168" y="171" font-size="23" text-anchor="middle" font-weight="bold" fill="#fff">2</text>
+<text x="84" y="118" font-size="21" text-anchor="end" font-weight="bold" fill="#222">GND</text>
+<text x="84" y="138" font-size="17" text-anchor="end" fill="#444">black</text>
+<circle cx="168" cy="247" r="23" fill="#f2c500" stroke="#222" stroke-width="3"/>
+<text x="168" y="255" font-size="23" text-anchor="middle" font-weight="bold" fill="#222">3</text>
+<text x="84" y="292" font-size="21" text-anchor="end" font-weight="bold" fill="#222">SCL</text>
+<text x="84" y="312" font-size="17" text-anchor="end" fill="#444">yellow</text>
+<circle cx="252" cy="247" r="23" fill="#1e7d3a" stroke="#222" stroke-width="3"/>
+<text x="252" y="255" font-size="23" text-anchor="middle" font-weight="bold" fill="#fff">4</text>
+<text x="336" y="292" font-size="21" text-anchor="start" font-weight="bold" fill="#222">SDA</text>
+<text x="336" y="312" font-size="17" text-anchor="start" fill="#444">green</text>
+</svg>
