@@ -65,7 +65,7 @@ No function has the status **Works** yet, because no test on the device is docum
 | [Home Assistant](./home-assistant.md) through MQTT | TBox V2.6 | 2026.08.1 | Not yet checked |
 | Empty and invalid MQTT commands are ignored | TBox V2.6 | 2026.12.1 | Not yet checked |
 | Relays are switched off before Wi-Fi starts, with new attempts if the relay chip does not answer | TBox V2.6 | 2026.12.1 | Not yet checked |
-| Timers, automatic control, recipes, clouds and alarms | – | – | Not supported |
+| Timers, automatic control, recipes, clouds and alarms in the TBox firmware | – | – | Not supported. The [HBox](#hbox) has its own automation and alarms |
 
 ### SBox and Sensors
 
@@ -107,6 +107,9 @@ No function has the status **Works** yet, because no test on the device is docum
 | Function | From board | From firmware | Status |
 |:---|:---|:---|:---|
 | Show values and operate outputs on the display | HBox V2.0 | 2026.08.1 | Not yet checked |
+| [Automation and alarms](./devices/hbox/overview.md) of the HBox | HBox V2.0 | HBox software 2.21 | Not yet checked |
+
+The HBox has its own software. **2.21** is the version described in this documentation, earlier versions have not been assessed. It does not show reliable values for 1-Wire sensors, pH and the fill level of the VBox, see [Known Limitations](./known-limitations.md#hbox-display).
 
 ## SCD40
 
