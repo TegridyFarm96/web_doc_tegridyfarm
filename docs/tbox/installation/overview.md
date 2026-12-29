@@ -35,13 +35,25 @@ If the TBox's own network is gone before you are done, restart the TBox.
 
 :::note[Time and country]
 
-The TBox gets the time from the internet. The country you select is **not saved**: after every restart, Germany is used again.
+The TBox gets the time from the internet. The country you select has **no effect**: the time for Germany is always used.
 
 :::
 
 ## 3. Search for Sensors
 
-The TBox has to search for the I²C sensors on the SBox **after every restart**, because it does not store their addresses in a usable way.
+When you need a search depends on the firmware. The **Information** page shows which version is installed.
+
+| Firmware | I²C sensors | 1-Wire sensors |
+|:---|:---|:---|
+| Before 2026.12.1 | Search after every restart | Search after every restart |
+| From 2026.12.1 | Search after every restart | Search once. The first three should be kept after a restart |
+| From 2026.12.7 | Found automatically | Search once. The first three should be kept after a restart |
+
+The newer versions have **not been tested on the device yet**.
+
+**Automatic search (2026.12.7):** It starts 2 seconds after the SBox is detected, for example after a restart or when the SBox is connected again. If you connect another sensor while the SBox is running, start the search yourself.
+
+**Start the search yourself:**
 
 1. Open `http://<address-of-your-TBox>/console`. This page is not in the menu.
 2. Type `scan_bus` and tap **Send**.
@@ -49,8 +61,6 @@ The TBox has to search for the I²C sensors on the SBox **after every restart**,
 4. Type `sensor_value` and tap **Send** to see all values.
 
 No values? Check whether your sensor is [supported](../devices/sbox/overview.md#supported-sensors). Some sensors are found by the search but do not deliver values.
-
-**Newer firmware:** The first three 1-Wire sensors are stored during the search and should still be there after a restart. I²C sensors still need a new search.
 
 ## 4. Check the Settings
 
@@ -69,10 +79,10 @@ You find the tick box on the [MQTT page](../devices/tbox/webserver.md#mqtt). Wit
 
 ## Update the Firmware
 
-1. **Switch off all pumps and valves.** Outputs stay on during the update, and the maximum run time of the pumps is not monitored.
+1. **Switch off all pumps and valves.** With firmware before 2026.12.7, outputs stay on during the update, and the maximum run time of the pumps is not monitored.
 2. Open the **Firmware** page.
 3. Upload the `.bin` file. The TBox then restarts.
-4. [Search for the sensors](#3-search-for-sensors) again.
+4. [Search for the sensors](#3-search-for-sensors) again, if your firmware needs it.
 5. When you change to the newer firmware for the first time, enter the pump flow rates again and check the maximum run times on the [PBox](../devices/tbox/webserver.md#pbox) page. Otherwise 90 ml/min and 60 seconds apply.
 
 The URL field on this page has no function.

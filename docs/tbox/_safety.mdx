@@ -4,6 +4,7 @@ The TBox has **no dry-run protection** and **no overflow protection**. It does n
 
 - **Valves** have no maximum run time. They stay open until they are switched off.
 - **Pumps** have no maximum run time either, except with the newer firmware. It is meant to switch each pump off after a set time (default 60 seconds), but the pump **can run longer**, and a new `ON` starts it again immediately. This has **not been tested on the device yet**, so do not rely on it.
+- **After a restart**, outputs switch on again if the display still commands `ON`. This includes pumps, which can then run once more for their full maximum time.
 
 Use the TBox only in **your own, trusted network** and never make it reachable from the internet.
 

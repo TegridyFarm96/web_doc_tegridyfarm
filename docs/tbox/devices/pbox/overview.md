@@ -29,7 +29,9 @@ The TBox is meant to switch each pump off once it has run for its maximum time w
 
 :::warning[Not an exact or guaranteed switch-off]
 
-- **The pump can run longer than set.** The TBox cannot check the time while its program is held up, for example because the MQTT broker does not answer, while sensors are read or during a Wi-Fi search. In a simulation, a pump set to 60 seconds ran for up to 92 seconds. This has not been measured on a device.
+- **The pump can run longer than set.** The TBox cannot check the time while its program is held up, for example because the MQTT broker does not answer, while sensors are read or during a Wi-Fi search. In a simulation, a pump set to 60 seconds ran for up to 92 seconds. This has not been measured on a device. Version 2026.12.7 is meant to remove most of these causes.
+- **If the I²C bus is blocked, the TBox cannot switch the pump off at all.** It then runs until you disconnect the TBox from power. Version 2026.12.7 reports this as alarm [E002](../tbox/alarms.md).
+- **A restart resets the time.** If the display still commands `ON`, the pump runs once more for the full time after every restart.
 - **There is no pause.** After the stop, a new `ON` starts the pump again immediately, for the full time.
 
 :::
@@ -40,9 +42,9 @@ The TBox is meant to switch each pump off once it has run for its maximum time w
 - **Start again through MQTT:** send a new `ON`.
 - Another `ON` while the pump is running does **not** extend the time.
 
-When a pump is stopped this way, the [console](../tbox/webserver.md#console) shows `Pump 1 stopped, max. runtime reached` with the number of the pump.
+When a pump is stopped this way, the [console](../tbox/webserver.md#console) shows `Pump 1 stopped, max. runtime reached` with the number of the pump. From version 2026.12.7, one of the alarms [E031 to E035](../tbox/alarms.md) is reported as well.
 
-The maximum run time is not monitored during a firmware update. Switch the pumps off first.
+The maximum run time is not monitored during a firmware update. Switch the pumps off first. From version 2026.12.7, the TBox also switches all relays off when the update starts.
 
 ## Fill Level
 

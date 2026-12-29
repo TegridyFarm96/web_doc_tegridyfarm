@@ -9,6 +9,8 @@ import Unverified from '@site/docs/tbox/_unverified.mdx';
 
 Byte 80 of telegram 01 has room for six relay states, but the current boards only have **five valves**.
 
+Byte 39 of telegram 01 is **planned** for the connection status of the boxes. According to the firmware code (version 2026.12.7), it is not used yet and is always `0`. Planned are bits 0, 1 and 2 for SBox, PBox and VBox connected, and bits 4, 5 and 6 for status known. The TBox cannot detect the PBox and VBox yet.
+
 # Send Data
 
 ## Telegram 01
@@ -41,7 +43,7 @@ Byte 80 of telegram 01 has room for six relay states, but the current boards onl
 | 36 | Analog P-Box | Sensor Type Number | 36 | value | available | a_analog_3 |
 | 37 | Analog V-Box | Sensor Type Number | 37 | value | available | a_analog_4 |
 | 38 | pH Sensor | Sensor Type Number | 38 | value | available | a_ph |
-| 39 | Reserved | - | 39 | - | - | - |
+| 39 | Reserved, planned for the connection status | Always `0` | 39 | - | - | - |
 | 40 | Current Recipe | `1...255` | 40 | - | - | - |
 | 41 | Wi-Fi Connection | `0 = Not Connected`, otherwise RSSI (dBm) | 41 | value | network | wifi_connection |
 | 42 | IP Address [0] | `1...255` | 42 | value | network | ip_addr_01 |

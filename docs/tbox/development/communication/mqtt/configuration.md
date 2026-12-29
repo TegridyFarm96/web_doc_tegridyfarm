@@ -185,7 +185,7 @@ Check:
 
 ### TBox is connected but no entities appear
 
-Wait first: outputs appear after about 1 minute, sensors follow at most one per minute. Then check:
+Wait first: outputs appear after about 1 minute at the latest, sensors follow at most one per minute. Then check:
 
 - The Home Assistant MQTT integration is active.
 - MQTT Discovery is enabled in Home Assistant.

@@ -14,7 +14,7 @@ This page shows which board and which firmware a function or sensor needs. It on
   Adding a new version:
   - New board: change the version under "Boards". Under "Functions", change "From board" only for functions that need the new board.
   - New firmware: add new functions with that version under "From firmware". Leave existing rows as they are.
-  - Firmware that is not released yet: describe it under "Working Versions" and mark its number with * in the tables.
+  - Changes of a new firmware: describe them under "Changes in 2026.12.7" or add a section for the new version.
   - Set a status to "Works" only after a test on the device that the developer has confirmed. Code alone means "Not yet checked".
 */}
 
@@ -43,7 +43,7 @@ With the **TBox V2.6**, the developer has tested the **SBox with sensors** (with
 
 - **From board** names the versions this overview is based on.
 - **From firmware** starts with **2026.08.1**, the first firmware that names the TBox V2.6. Some functions already existed before that.
-- Versions marked with **\*** are [working versions](#working-versions) that are not released.
+- What is new in **2026.12.7** is described under [Changes in 2026.12.7](#changes-in-2026127).
 - The **Information** page of the TBox shows which firmware is installed.
 
 ### TBox
@@ -61,9 +61,11 @@ With the **TBox V2.6**, the developer has tested the **SBox with sensors** (with
 | [Home Assistant](./home-assistant.md) through MQTT | TBox V2.6 | 2026.08.1 | Not yet checked |
 | Empty and invalid MQTT commands are ignored | TBox V2.6 | 2026.12.1 | Not yet checked |
 | Relays are switched off before Wi-Fi starts, with new attempts if the relay chip does not answer | TBox V2.6 | 2026.12.1 | Not yet checked |
-| First alarms, as messages only | TBox V2.6 | 2026.12.2\* | Not yet checked |
-| Watchdog for the main program | TBox V2.6 | 2026.12.3\* | Not yet checked |
-| Pumps, sockets and valves resume their last saved command after a restart | TBox V2.6 | 2026.12.6\* | Not yet checked |
+| [Alarms](./devices/tbox/alarms.md), as messages only | TBox V2.6 | 2026.12.7 | Not yet checked |
+| Watchdog: restart if the main program hangs for 15 seconds | TBox V2.6 | 2026.12.7 | Not yet checked |
+| Relays are switched off when a firmware update starts | TBox V2.6 | 2026.12.7 | Not yet checked |
+| A blocked I²C bus is released if possible | TBox V2.6 | 2026.12.7 | Not yet checked |
+| An MQTT broker that cannot be reached no longer holds up the TBox | TBox V2.6 | 2026.12.7 | Not yet checked |
 | Timers, automatic control, recipes and clouds in the TBox firmware | – | – | Not supported. The [HBox](#hbox) has its own automation and alarms |
 
 ### SBox and Sensors
@@ -71,7 +73,8 @@ With the **TBox V2.6**, the developer has tested the **SBox with sensors** (with
 | Function or sensor | From board | From firmware | Status |
 |:---|:---|:---|:---|
 | **SBox with sensors**, in general | SBox V1.3 | Tested version not recorded | **Works** |
-| Automatic search of the I²C channels | SBox V1.3 | 2026.12.2\* | Not yet checked |
+| Automatic search for I²C sensors | SBox V1.3 | 2026.12.7 | Not yet checked |
+| Several BME280 at the same time, each with its own calibration data | SBox V1.3 | 2026.12.7 | Not yet checked |
 | SHT3x (`0x44`) | SBox V1.3 | 2026.08.1 | Not yet checked |
 | BME280 | SBox V1.3 | 2026.08.1 | Not yet checked |
 | BH1750 (`0x23`) | SBox V1.3 | 2026.08.1 | Not yet checked |
@@ -79,7 +82,7 @@ With the **TBox V2.6**, the developer has tested the **SBox with sensors** (with
 | DS18B20, sensors 1–3 | SBox V1.3 | 2026.08.1 | Not yet checked |
 | DS18B20, sensors 1–3 are kept after a restart | SBox V1.3 | 2026.12.1 | Not yet checked |
 | DS18B20, sensors 4 and 5 | – | – | Not supported, they show the value of sensor 3 |
-| BME680 | SBox V1.3 | 2026.08.1 | Not yet checked. *Expected:* no values |
+| BME680 | SBox V1.3 | 2026.12.7 | Not yet checked. The pressure has the [wrong unit](./known-limitations.md#sensors). *Expected:* no values with older firmware |
 | **SCD40, SCD41** | – | – | **Not supported** with the SBox V1.3 and currently not available, see [SCD40 and SCD41](#scd40-and-scd41) |
 | SGP30, SCD30, MLX90614, VEML6075, T6703, HM3301, SEN0322 | – | – | Not supported, [found but no values](./devices/sbox/overview.md#found-but-no-values) |
 | EZO ORP, pH and the 2 analog inputs | – | – | Not supported |
@@ -112,27 +115,25 @@ With the **TBox V2.6**, the developer has tested the **SBox with sensors** (with
 
 The HBox has its own software. **2.21** is the version described in this documentation, earlier versions have not been assessed. It does not show reliable values for 1-Wire sensors, pH and the fill level of the VBox, see [Known Limitations](./known-limitations.md#hbox-display).
 
-## Working Versions
+## Changes in 2026.12.7
 
-:::warning[Not released and not tested on the device]
+:::warning[Not tested on the device]
 
-These firmware versions are **working versions**. They are not part of the main branch of the firmware and have **not been tested on the device**. The descriptions are based on the titles of the changes, the code has not been checked for this page.
+Version 2026.12.7 is on the main branch of the firmware, but it has only been **built**. A few points were also checked with a calculation model. **Nothing has been tested on the device yet.**
 
 :::
 
-| Version | Changes |
+These are the changes since version 2026.12.1. The versions 2026.12.4 and 2026.12.5 are not used.
+
+| Area | Changes |
 |:---|:---|
-| 2026.12.2 | <ul><li>A blocked I²C bus is released at startup and during operation.</li><li>Only one I²C channel is handled per program cycle, without waiting for missing sensors.</li><li>The I²C channels are searched automatically, once each time the SBox is detected.</li><li>Time, MQTT and DS18B20 no longer hold up the main program.</li><li>The HBox is included in the availability status, and its telegram is prepared.</li><li>First alarms from existing states, as messages only.</li></ul> |
-| 2026.12.3 | <ul><li>Watchdog for the main program.</li><li>The relays are switched off first at startup.</li><li>Releasing the I²C bus can no longer switch on relays.</li></ul> |
-| 2026.12.6 | <ul><li>Pumps, sockets and valves resume their last saved command after a restart.</li><li>The check for the SBox at startup no longer sends on a blocked bus.</li></ul> |
+| Alarms | <ul><li>First [alarms](./devices/tbox/alarms.md), as messages in the console. They never switch an output.</li></ul> |
+| Sensors | <ul><li>I²C sensors are [searched automatically](./installation/overview.md#3-search-for-sensors) each time the SBox is detected.</li><li>One I²C sensor and one 1-Wire sensor are read per pass, so a missing sensor no longer slows down the others.</li><li>Each BME280, BME680 and BH1750 is handled separately. Before, several BME280 shared the same calibration data.</li><li>The BME680 is read.</li></ul> |
+| Relays and I²C bus | <ul><li>At startup, switching off the relays is the first step after the serial interface.</li><li>A blocked I²C bus is released if possible, at startup and during operation.</li><li>All relays are switched off when a firmware update starts.</li></ul> |
+| Main program | <ul><li>A watchdog restarts the TBox if the main program hangs for 15 seconds.</li><li>The MQTT connection, a missing internet time and the Wi-Fi search no longer hold up the main program.</li></ul> |
+| Console | <ul><li>New commands `alarm` and `alarm_ack`.</li><li>Messages from the display are no longer shown continuously, only faulty ones.</li></ul> |
 
-:::danger[2026.12.6: pumps and valves can switch on after a restart]
-
-If the last saved command was `ON`, the output switches on again after a restart. This also applies to pumps and valves.
-
-A last command sent through **MQTT is not saved**. These outputs stay off until Home Assistant switches them again.
-
-:::
+After a restart, there is deliberately **no lock** for the pumps, see [Known Limitations](./known-limitations.md#outputs).
 
 ## SCD40 and SCD41
 

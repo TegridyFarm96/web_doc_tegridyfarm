@@ -29,7 +29,7 @@ The **MQTT-Thing** field does not change the MQTT topics.
 
 ## Be Patient the First Time
 
-- The **outputs** appear after about 1 minute.
+- The **outputs** appear after about 1 minute. *Expected:* from version 2026.12.7, they appear within a few seconds after the connection.
 - The **sensors** follow one by one, at most one per minute. *Expected:* it takes more than 20 minutes until all of them are listed.
 
 Outputs are updated about every 1.25 seconds, sensors about every 33 seconds.
@@ -50,7 +50,7 @@ Sensor values use the units °C, %, hPa, lx, ppm, L, kWh, W, A and V. The fill l
 
 :::warning[Old values stay visible]
 
-The TBox does not report when it goes offline. Home Assistant then keeps showing the **last values** as if they were current. Do not rely on them as your only protection against damage.
+The TBox does not report when it goes offline. Home Assistant then keeps showing the **last values** as if they were current. The same applies if a single I²C sensor fails. Do not rely on them as your only protection against damage.
 
 :::
 

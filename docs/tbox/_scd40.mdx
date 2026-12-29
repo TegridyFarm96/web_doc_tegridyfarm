@@ -4,4 +4,6 @@ The CO₂ sensors **SCD40** and **SCD41** are currently **not available** for th
 
 For the SCD40, the reason is the 3.3 V supply of the sensors, which is not designed for its short current peaks. This is based on a calculation, not on a measurement. A separate supply is planned for a future SBox.
 
+If one is connected anyway, the firmware does not start its measurement. With version 2026.12.7, the value **0 ppm** is still sent to Home Assistant.
+
 :::

@@ -53,7 +53,8 @@ The fill level in % appears as `battery`.
 
 - State messages are retained and published about every 33 seconds.
 - At most one sensor per minute is registered through Discovery. *Expected:* it takes more than 20 minutes until all sensors are registered.
-- There is no offline message. The last values stay visible.
+- There is no offline message. The last values stay visible. If an I²C sensor is missing, its last value is still published.
+- The pressure of the BME680 is published in Pa, although the unit is hPa.
 
 *Expected:* Capacitive sensors do not appear in Home Assistant.
 

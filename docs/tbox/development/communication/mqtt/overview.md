@@ -191,6 +191,13 @@ When the MQTT connection is lost, the TBox periodically attempts to reconnect.
 
 After a successful reconnection, the discovery configurations are published again.
 
+**From version 2026.12.7** (taken from the code, not tested on the device yet):
+
+- The connection is set up in its own task, so a broker that cannot be reached no longer holds up the TBox. It tries at most once every 5 seconds and only with Wi-Fi.
+- If the broker accepts no data for 10 seconds, the TBox disconnects and connects again.
+- After each connection, the outputs are registered one after the other instead of all at once.
+- Topics and payloads have not changed.
+
 ## Further Information
 
 - [MQTT Configuration](./configuration)

@@ -30,7 +30,7 @@ homeassistant/<component>/tbox<MAC>/<name>/<set|state|config>
 |------|-----------|---------|
 | `set` | To the TBox | Command |
 | `state` | From the TBox | Current state, retained, about every 1.25 seconds |
-| `config` | From the TBox | Home Assistant Discovery, after about 1 minute |
+| `config` | From the TBox | Home Assistant Discovery, after about 1 minute. *Expected:* from version 2026.12.7, within a few seconds after the connection |
 
 ## Commands
 

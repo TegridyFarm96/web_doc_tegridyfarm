@@ -6,7 +6,7 @@
 - Write `ON` and `OFF` in capital letters.
 - Send numbers as digits only, without a decimal point, sign, space or percent sign.
 - A number sets the setpoint and always means **on**, even `0`. To switch something off, use `OFF`.
-- Send commands **without retain**. The broker delivers a retained `ON` again after every reconnection, which can start a pump again. Home Assistant does not use retain by default.
+- Send commands **without retain**. The broker delivers a retained `ON` again after every reconnection, which can start a pump again. After a restart of the TBox, it is also delivered again. Home Assistant does not use retain by default.
 - Commands sent while **External Control (MQTT)** is off are remembered. They take effect as soon as you switch it on.
 
 :::danger[Older firmware: an empty message switches the output ON]

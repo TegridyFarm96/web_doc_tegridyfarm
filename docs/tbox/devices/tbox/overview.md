@@ -25,7 +25,7 @@ Which board and firmware each function needs is listed under [Versions and Compa
 - Show values and settings in the [browser](./webserver.md)
 - Exchange data with [Home Assistant](../../home-assistant.md)
 
-Timers, automatic control, recipes, clouds and alarms are **not active**.
+Timers, automatic control, recipes and clouds are **not active**. From version 2026.12.7, the TBox reports some faults as [alarms](./alarms.md) in the console.
 
 ## Outputs
 

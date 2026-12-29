@@ -32,7 +32,7 @@ The firmware reads these sensors:
 | Sensor | Intended values | Current state |
 |:---|:---|:---|
 | SCD40, SCD41 (`0x62`) | CO₂, temperature, humidity | **Not supported**, see the note below. The measurement is not started after a normal start. *Expected:* no values |
-| BME680 (`0x76` or `0x77`) | Like BME280, plus gas | The measurement is never triggered. *Expected:* no values |
+| BME680 (`0x76` or `0x77`) | Like BME280, plus gas | Older firmware never triggers the measurement. *Expected:* no values. Version 2026.12.7 reads it, but this has not been tested on the device. The pressure is 100 times too high |
 | pH and 2 analog inputs | – | Not read |
 
 <Scd40 />
@@ -76,12 +76,14 @@ The 1-Wire ports are 3-pin M8 connectors:
 
 1. Disconnect the TBox from the mains supply.
 2. Connect one sensor per channel. Wiring and cable are described under [I²C Sensors](../../development/definition/sensor/i2c.md).
-3. Switch the TBox on and [search for the sensors](../../installation/overview.md#3-search-for-sensors). This is needed after every restart. With the newer firmware, the first three 1-Wire sensors should be kept.
+3. Switch the TBox on and [search for the sensors](../../installation/overview.md#3-search-for-sensors). From version 2026.12.7, I²C sensors are found automatically.
 
 :::warning[Many sensors at once]
 
-According to the developer, the sensor bus can fail when many I²C sensors are connected. It then only works again after the TBox has been disconnected from power. The cause is being investigated.
+According to the developer, the sensor bus can fail when many I²C sensors are connected. It then only works again after the TBox has been disconnected from power. The cause is being investigated. Version 2026.12.7 tries to release the bus, but this does not work in every case.
 
 :::
+
+If an I²C sensor fails, its **last value stays**. From version 2026.12.7, an [alarm](../tbox/alarms.md) is reported as well.
 
 The **Sensor Box** page always shows 1-Wire and analog sensors as offline. Use the command `sensor_value` in the [console](../tbox/webserver.md#console) to see all values.

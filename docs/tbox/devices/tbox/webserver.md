@@ -26,7 +26,7 @@ Use the TBox only in your own, trusted network and never make it reachable from 
 
 Enter the name and password of your home network. Open networks do not work.
 
-The country you select is not saved. After a restart, Germany is used again.
+The country you select has no effect. The time for Germany is always used.
 
 ## MQTT
 
@@ -53,7 +53,7 @@ Shows the state of the outputs and the sensor values.
 
 | Setting | Meaning | Default |
 |:---|:---|:---:|
-| Disable Communication | When ticked, the sensors on the SBox are not read. The **old values stay on display** | Off |
+| Disable Communication | When ticked, the sensors on the SBox are not read. The **old values stay on display**. From version 2026.12.7, removing the tick starts a new search for I²C sensors | Off |
 | pH High / Low / Offset | No effect | 3.0 / 2.5 / 0.2 |
 
 1-Wire and analog sensors are always shown as offline here. This page also reloads every minute, and unsaved entries are lost.
@@ -107,9 +107,13 @@ Upload a `.bin` file here to update the TBox. It then restarts. The URL field ha
 
 :::danger[Switch off pumps and valves first]
 
-Outputs **stay on** during the update, and the maximum run time of the pumps is not monitored. After the restart, all relays are off until they receive a command.
+Outputs **stay on** during the update, and the maximum run time of the pumps is not monitored. After the restart, all relays are off until they receive a command. The display sends its commands continuously, so an output that is still on there switches on again.
+
+**From version 2026.12.7**, all relays are switched off when the update starts. If the update fails, they return to their previous state, so a pump can start again. This has **not been tested on the device yet**.
 
 :::
+
+*Expected:* From version 2026.12.7, the TBox restarts with the old firmware if no data arrives for 15 seconds during the upload.
 
 ![Firmware update](/img/tbox/webserver/Webserver_Firmware.png)
 
@@ -121,10 +125,26 @@ The console is not in the menu. Open it with `http://<address-of-your-TBox>/cons
 |:---|:---|
 | `help` | List of commands |
 | `ping` | Test whether the console responds |
-| `scan_bus` | Search for sensors, takes about 10 seconds. Needed after every restart for I²C sensors, see [Search for Sensors](../../installation/overview.md#3-search-for-sensors) |
-| `sensor_address` | Sensor addresses |
+| `scan_bus` | Search for sensors, takes about 10 seconds. When you need it is described under [Search for Sensors](../../installation/overview.md#3-search-for-sensors) |
+| `sensor_address` | Sensor addresses. From version 2026.12.7, `Alive: 1` means that the I²C sensor answers and is ready. The channels are counted from 0 to 7 |
 | `sensor_value` | All values |
 | `dia_energy` | Error rate of the energy measurement chip |
 | `dia_system` | Memory, up to 1 minute old |
+| `alarm` | From version 2026.12.7: show active [alarms](./alarms.md) |
+| `alarm_ack` | From version 2026.12.7: acknowledge alarms |
+
+### Messages
+
+From version 2026.12.7, the console also shows these messages on its own:
+
+| Message | Meaning |
+|:---|:---|
+| `S-Box detected, scanning I2C sensors` | The automatic search for I²C sensors starts |
+| `Scan of I2C sensors completed` | The search is finished |
+| `H-Box connected` | Valid data is arriving from the display |
+| `H-Box does not send anymore` | No valid data from the display for 10 seconds |
+| `H-Box telegram wrong (checksum or startbyte)` | Faulty data from the display, shown at most once per minute |
+| `I2C bus was blocked, released again` | The I²C bus was blocked for a short time and works again |
+| `I2C bus is blocked, relays can not be switched. Check S-Box / switch power off` | No relay can be switched, see alarm [E002](./alarms.md) |
 
 ![Console](/img/tbox/webserver/Webserver_Console.png)

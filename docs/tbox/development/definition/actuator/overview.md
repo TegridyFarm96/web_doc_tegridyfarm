@@ -46,3 +46,11 @@ The relays of sockets 1–6, the pumps and the valves are switched by an MCP2301
 - again after 250 ms if the MCP23017 reports an error.
 
 If a switching command is lost on the bus, it is therefore repeated after about 1 second. This only works while the main loop is running and the I²C bus is working.
+
+### Blocked I²C Bus
+
+*From version 2026.12.7, not tested on the device yet.*
+
+The firmware checks every 250 ms whether a device is blocking the I²C bus. It then tries to release the bus with clock pulses, but **only if the last message to the MCP23017 was completed**. Otherwise the pulses could switch relays on.
+
+If the bus stays blocked, no relay can be switched, neither on nor off, and alarm [E002](../../../devices/tbox/alarms.md) is reported. The reset pin of the MCP23017 is not connected to the ESP32, so only disconnecting the TBox from power helps.

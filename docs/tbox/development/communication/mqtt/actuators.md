@@ -51,7 +51,7 @@ Commands sent to a dimmer have no effect on its output. Socket 7 has [known faul
 ## State and Discovery
 
 - States are retained and published about every 1.25 seconds.
-- Outputs are registered through Home Assistant Discovery after about 1 minute.
+- Outputs are registered through Home Assistant Discovery after about 1 minute. *Expected:* from version 2026.12.7, within a few seconds after the connection.
 - *Expected:* The percentages shown for the dimmers and the fan are not correct.
 - There is no offline message. The last states stay visible.
 

@@ -101,7 +101,7 @@ The type ID refers to the [Sensor Types](./overview.md#sensor-types) table. Addr
 
 :::warning[Not every listed sensor delivers values]
 
-This table describes the sensors themselves. According to the firmware code (commit `37be213`), only SHT3x at `0x44`, BME280, BH1750 at `0x23` and SGP40 are read at the moment. See [Supported Sensors](../../../devices/sbox/overview.md#supported-sensors).
+This table describes the sensors themselves. According to the firmware code (commit `37be213`), only SHT3x at `0x44`, BME280, BH1750 at `0x23` and SGP40 are read at the moment. Version 2026.12.7 also reads the BME680, not tested on the device yet. See [Supported Sensors](../../../devices/sbox/overview.md#supported-sensors).
 
 The SEN0322 **must be set to `0x70`**, because the firmware only looks for it there. `0x72` is already used by the I²C switch of the SBox. The firmware does not read its values yet.
 
@@ -188,6 +188,6 @@ According to the developer, the SBox with sensors works in general with the TBox
 
 | Problem | Possible Cause |
 |---------|----------------|
-| Sensor not detected | No [sensor search](../../../installation/overview.md#3-search-for-sensors) since the last restart, SDA and SCL swapped, no supply voltage, fuse tripped because the sensors need more than 50 mA, wrong address, or sensor not in I²C mode |
+| Sensor not detected | No [sensor search](../../../installation/overview.md#3-search-for-sensors) since the last restart (firmware before 2026.12.7) or since the sensor was connected, SDA and SCL swapped, no supply voltage, fuse tripped because the sensors need more than 50 mA, wrong address, or sensor not in I²C mode |
 | Sensor gets hot | VCC and GND swapped. Disconnect the sensor immediately |
 | Values drop out | Cable too long, interference, loose contact, or missing pull-ups |
