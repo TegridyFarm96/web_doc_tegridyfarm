@@ -72,8 +72,8 @@ No values? Check whether your sensor is [supported](../devices/sbox/overview.md#
 
 | Mode | External Control (MQTT) | You operate the outputs |
 |:---|:---:|:---|
-| Standard | Not ticked | On the display |
-| External control | Ticked | Through MQTT, for example from Home Assistant |
+| Standard | Not ticked (default) | Only on the display |
+| External control | Ticked | Only through MQTT, for example from Home Assistant |
 
 You find the tick box on the [MQTT page](../devices/tbox/webserver.md#mqtt). Without the tick, commands from Home Assistant switch **nothing**, but they are remembered and take effect as soon as you set the tick. To use external control, continue with [Home Assistant](../home-assistant.md).
 

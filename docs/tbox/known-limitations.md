@@ -24,13 +24,14 @@ Timers, automatic control, recipes and clouds are not active in the TBox firmwar
 - **Valves have no maximum run time.** Pumps only have one with the [newer firmware](./devices/pbox/overview.md#maximum-run-time).
 - **The maximum run time of the pumps is not exact.** A pump can run longer if the program of the TBox is held up, and a new `ON` starts it again immediately.
 - **Socket 7 does not work reliably yet.** When it is switched off on the display, the TBox still sends a setpoint of 10 %. The message to the [phase control](./development/communication/serial/stm32/overview.md) is also incomplete. *Expected:* the socket may not switch off completely or may not react correctly.
-- **Dimmers 1–4 cannot be controlled separately.** Only the output of dimmer 1 is driven, with the value for dimmer 1 from the display. `ON` and `OFF` have no effect.
+- **Dimmers 1–4 cannot be controlled separately.** Only the output of dimmer 1 is driven, with the value for dimmer 1 from the display, even if **External Control (MQTT)** is on. `ON` and `OFF` have no effect.
 - **During a firmware update**, outputs keep their state and the maximum run time of the pumps is not monitored. From version 2026.12.7, all relays are switched off when the update starts. If it fails, they return to their previous state.
 - **Relays can stay off until the next restart** if the relay chip in the TBox does not answer at startup. The newer firmware tries again every 5 seconds. Once the chip answers, the relays switch to their last commanded state, so a pump can start with a delay. If the chip is reset during operation, for example by a voltage drop, the relays stay off until the restart there too.
 - *Expected:* **Relays, including those of the pumps, can switch on by themselves at power-on** if the connection to the relay chip is disturbed at that moment. The newer firmware only activates the relay outputs after the chip has confirmed that all relays are off. This has **not been tested on the device yet**.
 - **Pumps, sockets and valves can switch on again after a restart.** The TBox does not save the last command, but the display sends its commands continuously. Through MQTT, this only happens if the command was sent with retain. There is deliberately no lock for the pumps, so after **every** restart a pump can run once more up to its maximum run time.
 - **If the I²C bus stays blocked, no relay can be switched.** A running pump then keeps running, even beyond its maximum run time. Version 2026.12.7 tries to release the bus and otherwise reports alarm [E002](./devices/tbox/alarms.md). The only remedy is to disconnect the TBox from power. A reliable solution needs a change to the hardware.
-- **The manual mode of the display is ignored.** The TBox always follows the commands of the display, unless **External Control (MQTT)** is on.
+- **The last command has no time limit.** If MQTT fails while **External Control (MQTT)** is on, or the display stops sending while it is off, the outputs keep their state. The other side cannot switch them off in this [operating mode](./devices/tbox/overview.md#operating-modes). Only pumps stop after their maximum run time, with the newer firmware.
+- **The manual mode of the display switches nothing in the TBox.** Only **External Control (MQTT)** decides whether the display or MQTT switches the outputs.
 
 ## Sensors
 

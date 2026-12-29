@@ -14,7 +14,7 @@ This page shows which board and which firmware a function or sensor needs. It on
   Adding a new version:
   - New board: change the version under "Boards". Under "Functions", change "From board" only for functions that need the new board.
   - New firmware: add new functions with that version under "From firmware". Leave existing rows as they are.
-  - Changes of a new firmware: describe them under "Changes in 2026.12.7" or add a section for the new version.
+  - Changes of a new firmware: add a section like "Changes in 2026.12.8" for the new version.
   - Set a status to "Works" only after a test on the device that the developer has confirmed. Code alone means "Not yet checked".
 */}
 
@@ -43,7 +43,7 @@ With the **TBox V2.6**, the developer has tested the **SBox with sensors** (with
 
 - **From board** names the versions this overview is based on.
 - **From firmware** starts with **2026.08.1**, the first firmware that names the TBox V2.6. Some functions already existed before that.
-- What is new in **2026.12.7** is described under [Changes in 2026.12.7](#changes-in-2026127).
+- What is new is described under [Changes in 2026.12.8](#changes-in-2026128) and [Changes in 2026.12.7](#changes-in-2026127).
 - The **Information** page of the TBox shows which firmware is installed.
 
 ### TBox
@@ -114,6 +114,21 @@ With the **TBox V2.6**, the developer has tested the **SBox with sensors** (with
 | [Automation and alarms](./devices/hbox/overview.md) of the HBox | HBox V2.0 | HBox software 2.21 | Not yet checked |
 
 The HBox has its own software. **2.21** is the version described in this documentation, earlier versions have not been assessed. It does not show reliable values for 1-Wire sensors, pH and the fill level of the VBox, see [Known Limitations](./known-limitations.md#hbox-display).
+
+## Changes in 2026.12.8
+
+:::warning[Not tested on the device]
+
+Version 2026.12.8 has only been **built** and checked with a calculation model. It has **not been tested on the device yet**.
+
+:::
+
+This version only changes the program behind the [operating modes](./devices/tbox/overview.md#operating-modes). According to the code, operation stays the same:
+
+- The rule is now fixed: only **External Control (MQTT)** decides whether the display or MQTT switches the outputs. The brightness of the dimmers is an [exception](./known-limitations.md#outputs).
+- The manual mode sent by the display is now read, but it is only information and switches nothing. Before, it was ignored.
+
+MQTT topics, connections and settings have not changed.
 
 ## Changes in 2026.12.7
 

@@ -42,10 +42,17 @@ Observe the electrical limits under [Hardware](./hardware.md#power-outputs).
 
 ## Operating Modes
 
-- **Standard:** You operate the outputs on the display.
-- **External Control (MQTT):** You operate the outputs through MQTT, for example from Home Assistant. Tick **External Control (MQTT)** on the [MQTT page](./webserver.md#mqtt).
+Only the tick at **External Control (MQTT)** on the [MQTT page](./webserver.md#mqtt) decides who switches the sockets, pumps and valves:
 
-Without the tick, commands from Home Assistant switch nothing. They are remembered and take effect as soon as you set the tick.
+| External Control (MQTT) | Who switches | Without effect |
+|:---|:---|:---|
+| Not ticked (default) | The display | Commands through MQTT, for example from Home Assistant |
+| Ticked | MQTT, for example Home Assistant | Commands from the display |
+
+- The TBox saves this setting.
+- Commands sent through MQTT without the tick are remembered. They take effect as soon as you set the tick.
+- **Exception:** The brightness of dimmer 1 always comes from the display.
+- If the side that switches fails, the outputs **keep their last state**, see [Known Limitations](../../known-limitations.md#outputs).
 
 ## Status LED
 

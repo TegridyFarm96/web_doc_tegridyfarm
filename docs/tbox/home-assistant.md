@@ -22,7 +22,7 @@ Which board and firmware each function needs is listed under [Versions and Compa
 
 1. In Home Assistant, set up an MQTT broker, for example the **Mosquitto broker** add-on, and the **MQTT** integration.
 2. Open the **MQTT** page of the TBox. Enter the address of the broker, the port (normally `1883`), the user and the password.
-3. Tick **External Control (MQTT)** if you want to switch outputs from Home Assistant. Without the tick, its commands switch nothing, but the TBox remembers them and carries them out as soon as you set the tick.
+3. Tick **External Control (MQTT)** if you want to switch outputs from Home Assistant. Without the tick, its commands switch nothing, but the TBox remembers them and carries them out as soon as you set the tick. With the tick, commands from the display switch nothing.
 4. Tap **Apply**. Have your details ready: the page reloads every minute and discards unsaved entries.
 
 The **MQTT-Thing** field does not change the MQTT topics.
@@ -51,6 +51,12 @@ Sensor values use the units °C, %, hPa, lx, ppm, L, kWh, W, A and V. The fill l
 :::warning[Old values stay visible]
 
 The TBox does not report when it goes offline. Home Assistant then keeps showing the **last values** as if they were current. The same applies if a single I²C sensor fails. Do not rely on them as your only protection against damage.
+
+:::
+
+:::warning[Outputs stay on if MQTT fails]
+
+If the connection fails while **External Control (MQTT)** is ticked, the outputs keep their last state, and the display cannot switch them off. Only pumps stop after their [maximum run time](./devices/pbox/overview.md#maximum-run-time), with the newer firmware.
 
 :::
 

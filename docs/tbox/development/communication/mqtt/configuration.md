@@ -100,12 +100,14 @@ Using the MAC address ensures that every TBox has a unique MQTT identifier, even
 
 ## External Control
 
-External control determines whether commands received through MQTT may control the physical outputs.
+External control alone determines whether the display or MQTT switches the sockets, pumps and valves. The brightness of the dimmers always comes from the display.
 
 | Value | Function |
 |-------|----------|
 | Disabled | Standard: the outputs are operated on the display. MQTT commands switch nothing, but are remembered and take effect as soon as external control is enabled |
-| Enabled | The outputs are operated through MQTT |
+| Enabled | The outputs are operated through MQTT. Commands from the display switch nothing |
+
+The last command has no time limit: if the MQTT connection fails while external control is enabled, the outputs keep their state, and the display cannot switch them off. See [Known Limitations](../../../known-limitations.md#outputs).
 
 :::warning
 

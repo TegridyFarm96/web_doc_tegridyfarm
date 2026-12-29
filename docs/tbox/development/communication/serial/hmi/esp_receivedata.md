@@ -92,6 +92,8 @@ import Unverified from '@site/docs/tbox/_unverified.mdx';
 
 ## Telegram 02
 
+According to the firmware code (version 2026.12.8), bytes 10 (Mode) and 11 (External Control) do not switch anything. Byte 10 is read as information only, byte 11 is not used. Only the setting [External Control (MQTT)](../../mqtt/configuration.md#external-control) on the web page of the TBox decides who switches the outputs.
+
 | Byte | Description | Value / Range | Array Index | Database | Table | Name |
 |-----:|-------------|---------------|------------:|----------|-------|------|
 | 0 | Start Byte | `0xAA` × 16 | 0 | - | - | - |
