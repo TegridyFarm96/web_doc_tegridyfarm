@@ -79,7 +79,7 @@ You find the tick box on the [MQTT page](../devices/tbox/webserver.md#mqtt). Wit
 
 ## Update the Firmware
 
-1. **Switch off all pumps and valves.** With firmware before 2026.12.7, outputs stay on during the update, and the maximum run time of the pumps is not monitored.
+1. **Switch off all pumps and valves.** With firmware before 2026.12.7, outputs stay on during the update, and the maximum run time of the pumps is not monitored. From version 2026.12.10, relays, dimmers and socket 7 are all switched off during the update, so connected devices such as lamps go off too.
 2. Open the **Firmware** page.
 3. Upload the `.bin` file. The TBox then restarts.
 4. [Search for the sensors](#3-search-for-sensors) again, if your firmware needs it.

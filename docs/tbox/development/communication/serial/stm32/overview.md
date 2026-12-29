@@ -15,11 +15,14 @@ Socket 7 is still in development. Its behavior has not been confirmed on the dev
 
 :::warning[Known faults in the firmware]
 
-This page describes the intended telegram. According to the firmware code (version 2026.12.9), the ESP32 currently behaves differently:
+This page describes the intended telegram. According to the firmware code (version 2026.12.10, not tested on the device yet), these faults are known:
 
-- **Incomplete telegram:** Only the first 4 of the 6 bytes are sent. Byte 4 and the checksum in byte 5 are missing.
+- **Incomplete telegram, before version 2026.12.10:** Only the first 4 of the 6 bytes are sent. Byte 4 and the checksum in byte 5 are missing. In a calculation model, the STM32 rejects almost everything, but accepts single values such as 34 % and then no off anymore. From version 2026.12.10, all 6 bytes are sent.
+- **67 % and 81 % can be rejected:** If the STM32 starts receiving in the middle of a telegram or loses a byte, it does not get back in step. It then rejects these two values and keeps the old one, because the setpoint (67 %) or the checksum (81 %) equals the start byte `0xAA`. All other values and off still arrive. This was only found with the model, not seen on the device.
 - **Value from the display is not used:** On always means 100 % when socket 7 is operated on the display.
 - **Off is not off, before version 2026.12.9:** When socket 7 is switched off on the display, a setpoint of 10 % is still sent. From version 2026.12.9, off sends the setpoint 0. How the STM32 reacts to this has not been tested on the device yet.
+
+The model is based on the STM32 program of 2025-05-30. It is not confirmed that this program is on the device.
 
 :::
 
@@ -45,7 +48,8 @@ The ESP32 firmware performs the following tasks:
 - Adds the configured mains frequency
 - Converts the output setpoint from `0...100 %` to `0...255`
 - Calculates the telegram checksum
-- Periodically transmits the telegram to the STM32
+- Periodically transmits the telegram to the STM32, on every 4th call of the function
+- From version 2026.12.10: sends off three times in a row when a firmware update starts, in case the STM32 misses a telegram
 
 The STM32 uses the received frequency and setpoint to control the phase-angle output.
 
@@ -67,22 +71,22 @@ No acknowledgement or process data is returned by the STM32.
 | Sender | ESP32 |
 | Receiver | STM32 |
 | Telegram Length | 6 bytes |
-| Baud Rate | Defined in the Serial2 configuration |
-| Data Bits | Defined in the Serial2 configuration |
-| Parity | Defined in the Serial2 configuration |
-| Stop Bits | Defined in the Serial2 configuration |
+| Baud Rate | 4800 |
+| Data Bits | 8 |
+| Parity | Even |
+| Stop Bits | 1 |
 
-The baud rate, parity and stop-bit configuration are not defined in the shown phase-control module.
+The ESP32 uses the receive line of the same interface for the energy measurement (HLW8032).
 
 ## Telegram Structure
 
 | Byte | Description | Value / Range |
 |-----:|-------------|---------------|
-| 0 | Start Byte | Defined by `l_bStartByte` |
-| 1 | Mains Frequency | Defined by `POWER_GRID_FREQUENCY` |
+| 0 | Start Byte | `0xAA` |
+| 1 | Mains Frequency | `50` (`POWER_GRID_FREQUENCY`) |
 | 2 | Socket Setpoint | `0...255` |
 | 3 | Reserved | `0` |
-| 4 | Reserved | `0` |
+| 4 | Reserved | `0`, must stay `0`, see [Checksum](#checksum) |
 | 5 | Checksum | Sum of bytes `0...4`, lower 8 bits |
 
 ## Setpoint Conversion
@@ -121,7 +125,7 @@ for (int i = 0; i < telegramSize - 1; i++) {
 checksum = sum & 0xFF;
 ```
 
-The STM32 can validate the telegram by calculating the same sum and comparing it with byte `5`.
+The STM32 compares its own sum with byte `5`. According to the TBox firmware, it only adds bytes `0...3`. Both results are the same only as long as byte `4` is `0`, so byte `4` must not be used.
 
 ## Default Telegram
 
@@ -129,12 +133,12 @@ During initialization, the transmission buffer is prepared with an output setpoi
 
 | Byte | Initial Value |
 |-----:|---------------|
-| 0 | Start byte |
-| 1 | Configured mains frequency |
+| 0 | `0xAA` |
+| 1 | `50` |
 | 2 | `0` |
 | 3 | `0` |
 | 4 | `0` |
-| 5 | Calculated checksum |
+| 5 | `0xDC` (calculated checksum) |
 
 This ensures that the initial command represents an inactive output.
 

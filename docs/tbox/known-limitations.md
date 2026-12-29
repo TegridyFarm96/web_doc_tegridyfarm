@@ -23,11 +23,12 @@ Timers, automatic control, recipes and clouds are not active in the TBox firmwar
 
 - **Valves have no maximum run time.** Pumps only have one with the [newer firmware](./devices/pbox/overview.md#maximum-run-time).
 - **The maximum run time of the pumps is not exact.** A pump can run longer if the program of the TBox is held up, and a new `ON` starts it again immediately.
-- **Socket 7 does not work reliably yet.** The message to the [phase control](./development/communication/serial/stm32/overview.md) is incomplete. Before version 2026.12.9, the TBox also still sends a setpoint of 10 % when the socket is switched off on the display. From version 2026.12.9, it sends 0, but how the phase control reacts to this has not been tested. *Expected:* the socket may not switch off completely or may not react correctly.
+- **Socket 7 does not work reliably yet.** Before version 2026.12.10, the message to the [phase control](./development/communication/serial/stm32/overview.md) is incomplete. *Expected:* almost all values are rejected. Single values such as 34 % are accepted, and after that **the socket can no longer be switched off**. Before version 2026.12.9, the TBox also still sends a setpoint of 10 % when the socket is switched off on the display. Version 2026.12.10 sends the complete message, but this has **not been tested on the device yet**.
+- *Expected:* **Socket 7 can ignore 67 % and 81 %** from version 2026.12.10 and then keeps the previous value. This can happen if the phase control has missed part of a message. All other values and off still arrive. This was only found with a calculation model.
 - **Socket 7 ignores the value from the display.** `ON` on the display always means 100 %. Through MQTT, `ON` after `OFF` or after a restart means 0 % until a new number is sent.
 - **Dimmers 1–4 cannot be controlled separately** with firmware before 2026.12.9. Only the output of dimmer 1 is driven, with the value for dimmer 1 from the display, even if **External Control (MQTT)** is on. `ON` and `OFF` have no effect.
 - **Dimmers from version 2026.12.9 are not tested on the device yet.** Each dimmer has its own on / off and brightness. It is still open whether the display sends both for every dimmer. If not, the dimmers stay at 0 when they are operated on the display.
-- **During a firmware update**, outputs keep their state and the maximum run time of the pumps is not monitored. From version 2026.12.7, all relays are switched off when the update starts. If it fails, they return to their previous state.
+- **During a firmware update**, outputs keep their state and the maximum run time of the pumps is not monitored. From version 2026.12.7, all relays are switched off when the update starts, from version 2026.12.10 also the dimmers and socket 7. If the update fails, these outputs return to their previous state. This has **not been tested on the device yet**.
 - **Relays can stay off until the next restart** if the relay chip in the TBox does not answer at startup. The newer firmware tries again every 5 seconds. Once the chip answers, the relays switch to their last commanded state, so a pump can start with a delay. If the chip is reset during operation, for example by a voltage drop, the relays stay off until the restart there too.
 - *Expected:* **Relays, including those of the pumps, can switch on by themselves at power-on** if the connection to the relay chip is disturbed at that moment. The newer firmware only activates the relay outputs after the chip has confirmed that all relays are off. This has **not been tested on the device yet**.
 - **Pumps, sockets and valves can switch on again after a restart.** The TBox does not save the last command, but the display sends its commands continuously. Through MQTT, this only happens if the command was sent with retain. There is deliberately no lock for the pumps, so after **every** restart a pump can run once more up to its maximum run time.
@@ -67,7 +68,7 @@ Temperature, humidity and light from I²C sensors are not affected by this.
 
 ## Web Pages
 
-- **I/O Status** shows wrong units from the third sensor value on. It also lists a **Valve 06** that does not exist.
+- **I/O Status** shows wrong units from the third sensor value on. It also lists a **Valve 06** that does not exist. Before version 2026.12.10, its state is random, after that it is always off.
 - **Sensor Box** always shows 1-Wire and analog sensors as offline.
 - **MQTT** and **Sensor Box** reload every minute. Unsaved entries are lost.
 - **PBox:** With older firmware, saving sets all pump flow rates to 0. After a restart they are back to 90 ml/min. The newer firmware saves them.

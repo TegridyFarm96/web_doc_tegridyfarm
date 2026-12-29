@@ -43,7 +43,7 @@ With the **TBox V2.6**, the developer has tested the **SBox with sensors** (with
 
 - **From board** names the versions this overview is based on.
 - **From firmware** starts with **2026.08.1**, the first firmware that names the TBox V2.6. Some functions already existed before that.
-- What is new is described under [Changes in 2026.12.9](#changes-in-2026129), [Changes in 2026.12.8](#changes-in-2026128) and [Changes in 2026.12.7](#changes-in-2026127).
+- What is new is described under [Changes in 2026.12.10](#changes-in-20261210), [Changes in 2026.12.9](#changes-in-2026129), [Changes in 2026.12.8](#changes-in-2026128) and [Changes in 2026.12.7](#changes-in-2026127).
 - The **Information** page of the TBox shows which firmware is installed.
 
 ### TBox
@@ -64,6 +64,7 @@ With the **TBox V2.6**, the developer has tested the **SBox with sensors** (with
 | [Alarms](./devices/tbox/alarms.md), as messages only | TBox V2.6 | 2026.12.7 | Not yet checked |
 | Watchdog: restart if the main program hangs for 15 seconds | TBox V2.6 | 2026.12.7 | Not yet checked |
 | Relays are switched off when a firmware update starts | TBox V2.6 | 2026.12.7 | Not yet checked |
+| Dimmers and socket 7 are switched off when a firmware update starts | TBox V2.6 | 2026.12.10 | Not yet checked |
 | A blocked I²C bus is released if possible | TBox V2.6 | 2026.12.7 | Not yet checked |
 | An MQTT broker that cannot be reached no longer holds up the TBox | TBox V2.6 | 2026.12.7 | Not yet checked |
 | Timers, automatic control, recipes and clouds in the TBox firmware | – | – | Not supported. The [HBox](#hbox) has its own automation and alarms |
@@ -114,6 +115,27 @@ With the **TBox V2.6**, the developer has tested the **SBox with sensors** (with
 | [Automation and alarms](./devices/hbox/overview.md) of the HBox | HBox V2.0 | HBox software 2.21 | Not yet checked |
 
 The HBox has its own software. **2.21** is the version described in this documentation, earlier versions have not been assessed. It does not show reliable values for 1-Wire sensors, pH and the fill level of the VBox, see [Known Limitations](./known-limitations.md#hbox-display).
+
+## Changes in 2026.12.10
+
+:::warning[Not tested on the device]
+
+Version 2026.12.10 has only been **built**. The changes to socket 7 and the firmware update were also checked with a calculation model. It has **not been tested on the device yet**.
+
+:::
+
+| Area | Changes |
+|:---|:---|
+| Socket 7 | <ul><li>The message to the [phase control](./development/communication/serial/stm32/overview.md) is now sent completely, with the checksum. In the model, all values from 0 to 100 % and off arrive.</li><li>Other [faults](./known-limitations.md#outputs) remain.</li></ul> |
+| Firmware update | <ul><li>When an update starts, all four dimmers and socket 7 are now switched off too. Before, only the relays were.</li><li>If the update fails, the outputs return to their previous state.</li></ul> |
+| Web pages | <ul><li>**I/O Status** always shows **Valve 06** as off, because this valve does not exist. Before, the display was random.</li></ul> |
+
+Still to be checked on the device:
+
+- Whether socket 7 follows the values and switches off. The model is based on the phase control program of 2025-05-30. It is not confirmed that this program is on the device.
+- Whether all outputs go off when an update starts.
+
+MQTT topics, connections and settings have not changed.
 
 ## Changes in 2026.12.9
 

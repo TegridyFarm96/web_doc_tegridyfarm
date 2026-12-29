@@ -45,7 +45,7 @@ This page reloads every minute. Unsaved entries are lost, so have your details r
 Shows the state of the outputs and the sensor values.
 
 - From the third sensor value on, the **units are wrong**.
-- **Valve 06** does not exist.
+- **Valve 06** does not exist. From version 2026.12.10, it is always shown as off. Before, its state is random.
 
 ![I/O Status](/img/tbox/webserver/Webserver_iostatus.png)
 
@@ -107,9 +107,9 @@ Upload a `.bin` file here to update the TBox. It then restarts. The URL field ha
 
 :::danger[Switch off pumps and valves first]
 
-Outputs **stay on** during the update, and the maximum run time of the pumps is not monitored. After the restart, all relays are off until they receive a command. The display sends its commands continuously, so an output that is still on there switches on again.
+With older firmware, outputs **stay on** during the update, and the maximum run time of the pumps is not monitored. After the restart, all relays are off until they receive a command. The display sends its commands continuously, so an output that is still on there switches on again.
 
-**From version 2026.12.7**, all relays are switched off when the update starts. If the update fails, they return to their previous state, so a pump can start again. This has **not been tested on the device yet**.
+**From version 2026.12.7**, all relays are switched off when the update starts. **From version 2026.12.10**, this also applies to the dimmers and socket 7. If the update fails, these outputs return to their previous state, so a pump can start again. This has **not been tested on the device yet**.
 
 :::
 
