@@ -88,6 +88,21 @@ Connecting inductive or capacitive loads may result in **unpredictable behavior*
 | 7 | OneWire | OneWire Bus |
 | 8 | GND | Ground |
 
+:::danger[Do not use the pH input of the SBox V1.3]
+
+According to a calculation, the SBox V1.3 can put about **4.9 V** on the input of the ESP32 (GPIO11), which only allows about 3.6 V. This can damage the TBox. See [pH Input](../sbox/overview.md#ph-input).
+
+:::
+
+:::note[1-Wire pin of the ESP32]
+
+The 1-Wire bus is connected to **GPIO21** on the TBox V2.5.5 and newer, including V2.6. Up to V2.5.4, it is **GPIO42**.
+
+- Firmware **before 2026.12.12** uses GPIO42, so it finds no 1-Wire sensors on a TBox V2.5.5 or newer.
+- Firmware **from 2026.12.12** uses GPIO21. For a TBox up to V2.5.4, swap the two `ONEWIRE` lines in `src/config.h` and build the firmware again.
+
+:::
+
 :::warning
 
 Only use the **shielded connection cable supplied by TegridyFarm**.

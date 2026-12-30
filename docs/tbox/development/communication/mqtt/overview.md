@@ -96,6 +96,7 @@ homeassistant/<component>/<device>/<identifier>/<type>
 | `fan` | Phase-controlled socket |
 | `light` | 0–10 V dimmers |
 | `sensor` | Measurement and process values |
+| `binary_sensor` | Capacitive sensors, from version 2026.12.12 |
 
 ## Message Types
 
@@ -155,7 +156,7 @@ Example humidity state:
 }
 ```
 
-The topic and JSON property are generated from the configured sensor hardware number and Home Assistant device class.
+The topic and JSON property are generated from the configured sensor hardware number and Home Assistant device class. Values without a device class use their own key, and from version 2026.12.12, values without a valid measurement are sent as `null`, see [Sensors](./sensors.md#payload).
 
 ## Home Assistant Discovery
 

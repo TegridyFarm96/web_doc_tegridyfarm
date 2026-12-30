@@ -29,34 +29,24 @@ The IC continuously transmits measurement telegrams over an asynchronous UART in
 
 ## Telegram Structure
 
-Each telegram consists of **24 bytes**.
+Each telegram consists of **24 bytes**. This table shows how the firmware code (version 2026.12.14) reads them:
 
 | Byte | Description |
 |------:|-------------|
-| 0 | Header |
-| 1 | State Register |
-| 2 | Voltage Register (MSB) |
-| 3 | Voltage Register |
-| 4 | Voltage Register (LSB) |
-| 5 | Current Register (MSB) |
-| 6 | Current Register |
-| 7 | Current Register (LSB) |
-| 8 | Power Register (MSB) |
-| 9 | Power Register |
-| 10 | Power Register (LSB) |
-| 11 | Energy Register (MSB) |
-| 12 | Energy Register |
-| 13 | Energy Register (LSB) |
-| 14 | Data Register |
-| 15 | Data Register |
-| 16 | Data Register |
-| 17 | Data Register |
-| 18 | Data Register |
-| 19 | Data Register |
-| 20 | Data Register |
-| 21 | Data Register |
-| 22 | Checksum |
-| 23 | End Byte |
+| 0 | Start byte: `0x55` = normal, `0xF2` = no load |
+| 1 | Always `0x5A` |
+| 2–4 | Voltage parameter |
+| 5–7 | Voltage register |
+| 8–10 | Current parameter |
+| 11–13 | Current register |
+| 14–16 | Power parameter |
+| 17–19 | Power register |
+| 20–22 | Not evaluated, only part of the checksum |
+| 23 | Checksum: sum of bytes 2–22, lower 8 bits |
+
+Values with 3 bytes start with the highest byte. Each measured value is calculated from the parameter divided by the register.
+
+The meaning of `0xF2` is taken from the Tasmota and ESPHome projects, not from the datasheet. Firmware before 2026.12.14 rejects these telegrams.
 
 ## Measured Values
 
@@ -79,6 +69,18 @@ Before a telegram is processed, the firmware verifies:
 - No UART framing errors
 
 Invalid telegrams are discarded.
+
+## No Load and Missing Telegrams
+
+According to the firmware code, not tested on the device yet:
+
+| Case | Result |
+|------|--------|
+| Start byte `0xF2`, valid checksum and plausible voltage, from version 2026.12.14 | 0 W and 0 A, the voltage is still measured |
+| No valid telegram for 10 seconds, from version 2026.12.12 | Power, current and voltage are invalid. The energy counters stay |
+| Gap of more than 10 seconds between two valid telegrams, from version 2026.12.12 | The gap is not counted as consumption |
+
+**Energy yesterday** is the consumption of the previous day from version 2026.12.14. Before, it is the total up to yesterday. See also [Known Limitations](/docs/tbox/known-limitations#energy-values).
 
 ## Firmware Implementation
 

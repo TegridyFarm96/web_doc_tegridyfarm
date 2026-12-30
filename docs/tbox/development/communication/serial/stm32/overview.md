@@ -15,14 +15,24 @@ Socket 7 is still in development. Its behavior has not been confirmed on the dev
 
 :::warning[Known faults in the firmware]
 
-This page describes the intended telegram. According to the firmware code (version 2026.12.10, not tested on the device yet), these faults are known:
+This page describes the intended telegram. According to the firmware code (version 2026.12.14, not tested on the device yet), these faults are known:
 
 - **Incomplete telegram, before version 2026.12.10:** Only the first 4 of the 6 bytes are sent. Byte 4 and the checksum in byte 5 are missing. In a calculation model, the STM32 rejects almost everything, but accepts single values such as 34 % and then no off anymore. From version 2026.12.10, all 6 bytes are sent.
-- **67 % and 81 % can be rejected:** If the STM32 starts receiving in the middle of a telegram or loses a byte, it does not get back in step. It then rejects these two values and keeps the old one, because the setpoint (67 %) or the checksum (81 %) equals the start byte `0xAA`. All other values and off still arrive. This was only found with the model, not seen on the device.
+- **67 % and 81 % can be rejected, in version 2026.12.10:** If the STM32 starts receiving in the middle of a telegram or loses a byte, it does not get back in step. It then rejects these two values and keeps the old one, because the setpoint (67 %) or the checksum (81 %) equals the start byte `0xAA`. All other values and off still arrive. This was only found with the model, not seen on the device. From version 2026.12.11, the TBox avoids these two values, see [Setpoint Conversion](#setpoint-conversion). The STM32 still does not get back in step.
 - **Value from the display is not used:** On always means 100 % when socket 7 is operated on the display.
 - **Off is not off, before version 2026.12.9:** When socket 7 is switched off on the display, a setpoint of 10 % is still sent. From version 2026.12.9, off sends the setpoint 0. How the STM32 reacts to this has not been tested on the device yet.
 
 The model is based on the STM32 program of 2025-05-30. It is not confirmed that this program is on the device.
+
+:::
+
+:::warning[Possible faults in the STM32 program]
+
+These points were only found by reading the STM32 program. They have not been measured and are still open:
+
+- **Off and up to 10 %:** An ignition pulse is possible.
+- **100 %:** The output is cleared again immediately.
+- **Receive overrun:** After it, the STM32 does not listen anymore and keeps the last value. Off then no longer works either.
 
 :::
 
@@ -108,6 +118,15 @@ telegram[2] = (setpoint * 255) / 100;
 | `100 %` | `255` |
 
 Integer division is used, so intermediate values are rounded down.
+
+From version 2026.12.11, the TBox sends **1 less** (0.4 %) if the setpoint or the checksum would equal the start byte `0xAA`. At 50 Hz, this affects two values:
+
+| Setpoint | Calculated Value | Transmitted Value |
+|---------:|-----------------:|------------------:|
+| `67 %` | `170` | `169` |
+| `81 %` | `206` | `205` |
+
+The setpoint `0` is never changed. The telegram structure is the same as before.
 
 ## Checksum
 

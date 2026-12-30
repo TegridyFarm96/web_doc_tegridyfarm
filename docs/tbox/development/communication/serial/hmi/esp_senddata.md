@@ -11,6 +11,12 @@ Byte 80 of telegram 01 has room for six relay states, but the current boards onl
 
 Byte 39 of telegram 01 is **planned** for the connection status of the boxes. According to the firmware code (version 2026.12.7), it is not used yet and is always `0`. Planned are bits 0, 1 and 2 for SBox, PBox and VBox connected, and bits 4, 5 and 6 for status known. The TBox cannot detect the PBox and VBox yet.
 
+According to the firmware code (version 2026.12.14, not tested on the device yet):
+
+- **Sensor types in telegram 01:** From version 2026.12.12, bytes 36 to 38 contain the types of the fill levels (hardware numbers 15 and 42) and of pH (20). Older versions read them from the wrong place. Bytes 26 to 33 are still wrong: they contain the types of hardware numbers 61 to 68 instead of the first value of each I²C port.
+- **Values in telegrams 02 and 03:** Each value is sent multiplied by 10. From version 2026.12.12, it is limited to `65535` (6553.5). In older versions, higher values start again at 0.
+- **Invalid values** cannot be marked. The last value stays, a failed DS18B20 is sent as `-127`.
+
 # Send Data
 
 ## Telegram 01
@@ -99,13 +105,13 @@ Byte 39 of telegram 01 is **planned** for the connection status of the boxes. Ac
 | 14-15 | Sensor Hardware No. 07 | Voltage (V) | 8 | value | s_values | voltage_tbox |
 | 16-17 | Sensor Hardware No. 08 | Reserved | 9 | - | - | - |
 | 18-19 | Sensor Hardware No. 09 | Reserved | 10 | - | - | - |
-| 20-21 | Sensor Hardware No. 10 | Reserved | 11 | - | - | - |
+| 20-21 | Sensor Hardware No. 10 | NTC Power Supply (°C), from version 2026.12.12 | 11 | - | - | - |
 | 22-23 | Sensor Hardware No. 11 | Reserved | 12 | - | - | - |
 | 24-25 | Sensor Hardware No. 12 | Reserved | 13 | - | - | - |
 | 26-27 | Sensor Hardware No. 13 | Reserved | 14 | - | - | - |
 | 28-29 | Sensor Hardware No. 14 | Reserved | 15 | - | - | - |
-| 30-31 | Sensor Hardware No. 15 | Reserved | 16 | - | - | - |
-| 32-33 | Sensor Hardware No. 16 | Reserved | 17 | - | - | - |
+| 30-31 | Sensor Hardware No. 15 | P-Box Analog Level (L) | 16 | - | - | - |
+| 32-33 | Sensor Hardware No. 16 | P-Box Analog Level (%) | 17 | - | - | - |
 | 34-35 | Sensor Hardware No. 17 | Reserved | 18 | - | - | - |
 | 36-37 | Sensor Hardware No. 18 | Reserved | 19 | - | - | - |
 | 38-39 | Sensor Hardware No. 19 | pH Sensor (mV) | 20 | value | s_values | ph_mv |

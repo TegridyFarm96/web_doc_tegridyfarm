@@ -25,6 +25,16 @@ Valves are only switched **on and off**. The **I/O Status** page also lists a "V
 
 The fill level is shown in **liters and percent**. Enter the data of your sensor and tank on the [VBox page](../tbox/webserver.md#vbox). The fill level does not protect against overflow.
 
+:::warning[An open input looks like an empty tank]
+
+If the sensor is not connected or its cable is broken, the TBox shows **0 L**. It cannot tell this apart from an empty tank.
+
+:::
+
+- Before version 2026.12.12, the level is shown about 5 % too high.
+- The input measures up to about **9.5 V**. A sensor with 0–10 V therefore does not reach its full range.
+- From version 2026.12.12, there is no value if the voltage, range, height or volume is set to 0.
+
 ## Capacitive Sensors
 
 Capacitive sensors report **on or off**. On the [VBox page](../tbox/webserver.md#vbox), select the type that matches your sensor:
@@ -32,7 +42,7 @@ Capacitive sensors report **on or off**. On the [VBox page](../tbox/webserver.md
 - **NC** (normally closed): default for sensor 1
 - **NO** (normally open): default for sensor 2
 
-*Expected:* These sensors do not appear in Home Assistant.
+*Expected:* Before version 2026.12.12, these sensors do not appear in Home Assistant. From that version, they are registered as binary sensors, see [Home Assistant](../../home-assistant.md#after-an-update-to-20261212-or-newer).
 
 ## Connector to the TBox
 

@@ -50,4 +50,10 @@ State payload:
 {"<class>": 23.5}
 ```
 
+From version 2026.12.12, a value without a valid measurement is sent as `null`, and the capacitive sensors use the component `binary_sensor`:
+
+```text
+homeassistant/binary_sensor/tbox<MAC>/sensor_<40|41>_state/<state|config>
+```
+
 State messages are retained and published about every 33 seconds. Units and timing are described under [Sensors](./sensors.md).

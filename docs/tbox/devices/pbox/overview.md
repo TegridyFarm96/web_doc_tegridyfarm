@@ -51,3 +51,13 @@ The maximum run time is not monitored during a firmware update. Switch the pumps
 The fill level is shown in **liters and percent**. For correct values, enter the maximum voltage and measuring range of your sensor and the height and volume of your tank on the [PBox page](../tbox/webserver.md#pbox).
 
 The fill level does not protect against dry running or overflow.
+
+:::warning[An open input looks like an empty tank]
+
+If the sensor is not connected or its cable is broken, the TBox shows **0 L**. It cannot tell this apart from an empty tank.
+
+:::
+
+- Before version 2026.12.12, the level is shown about 5 % too high.
+- The input measures up to about **9.5 V**. A sensor with 0–10 V therefore does not reach its full range.
+- From version 2026.12.12, there is no value if the voltage, range, height or volume is set to 0.

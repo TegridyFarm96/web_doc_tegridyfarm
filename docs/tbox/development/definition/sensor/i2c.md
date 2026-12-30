@@ -105,30 +105,37 @@ This is a general example, not the schematic of a specific TegridyFarm board. Pu
 
 ## Sensor-Specific Information
 
-The type ID refers to the [Sensor Types](./overview.md#sensor-types) table. Addresses are 7-bit factory defaults, except for the SEN0322.
+The type ID refers to the [Sensor Types](./overview.md#sensor-types) table. Addresses are 7-bit.
 
 :::warning[Not every listed sensor delivers values]
 
-This table describes the sensors themselves. According to the firmware code (commit `37be213`), only SHT3x at `0x44`, BME280, BH1750 at `0x23` and SGP40 are read at the moment. Version 2026.12.7 also reads the BME680, not tested on the device yet. See [Supported Sensors](../../../devices/sbox/overview.md#supported-sensors).
+This table describes the sensors themselves. Which firmware version reads which sensor is listed under [Supported Sensors](../../../devices/sbox/overview.md#supported-sensors). Many sensors are only read from version 2026.12.13, which has not been tested on the device yet.
 
-The SEN0322 **must be set to `0x70`**, because the firmware only looks for it there. `0x72` is already used by the I²C switch of the SBox. The firmware does not read its values yet.
+:::
+
+:::danger[Too much current for the SBox V1.3]
+
+Do **not** connect **T6703, T6793, HM3301, SCD30 and SGP30** to the SBox V1.3, see [Supply Current](#supply-current). The **SCD40** and **SCD41** are [not supported](#scd40-and-scd41) either.
 
 :::
 
 | Type ID | Sensor | Measures | I²C Address |
 |--------:|--------|----------|-------------|
-| 20 | SHT3x / SHT4x | Temperature, humidity | `0x44` |
+| 20 | SHT3x / SHT4x | Temperature, humidity | `0x44` or `0x45` |
 | 25 | BME280 | Temperature, humidity, pressure | `0x76` or `0x77` |
-| 30 | BME680 | Temperature, humidity, pressure, air quality | `0x76` or `0x77` |
+| 25 | BMP280 | Temperature, pressure | `0x76` or `0x77` |
+| 30 | BME680 | Temperature, humidity, pressure, gas resistance | `0x76` or `0x77` |
 | 40 | BH1750 | Illuminance | `0x23` or `0x5C` |
 | 45 | MLX90614 | Object and ambient temperature | `0x5A` |
 | 50 | VEML6075 | UVA, UVB, UV index | `0x10` |
-| 55 | SCD40 / SCD41 | CO₂ | `0x62`. [Not supported](#scd40-and-scd41) |
-| 60 | SGP30 / SGP40 | Air quality (VOC) | SGP30: `0x58`, SGP40: `0x59` |
-| 65 | EZO ORP | Redox potential (ORP) | `0x62` |
-| 70 | T6703 / T6713 / T6723 / T6793 | CO₂ | `0x15` |
-| 75 | HM3301 | Particulate matter | `0x40` |
-| 80 | DFRobot SEN0322 | Oxygen | Must be set to `0x70` on the module |
+| 55 | SCD30 | CO₂, temperature, humidity | `0x61` |
+| 60 | SCD40 / SCD41 | CO₂, temperature, humidity | `0x62`. [Not supported](#scd40-and-scd41) |
+| 65 | SGP30 | VOC, CO₂ equivalent | `0x58` |
+| 70 | SGP40 | VOC raw signal | `0x59` |
+| 75 | EZO ORP | Redox potential (ORP) | `0x62` |
+| 80 | T6703 / T6713 / T6723 / T6793 | CO₂ | `0x15` |
+| 90 | HM3301 | Particulate matter | `0x40` |
+| 95 | DFRobot SEN0322 | Oxygen | `0x73`, see [SEN0322](#sen0322) |
 
 :::warning
 
@@ -144,13 +151,37 @@ No manufacturer document with wire colors was found for a BME280 with a cable, s
 
 The EZO circuit is delivered in **UART mode** and must be switched to I²C mode before use.
 
+It has the same address as the SCD40 (`0x62`). From version 2026.12.13, the TBox tells them apart by their answer.
+
+### SEN0322
+
+Leave the module at its factory address **`0x73`**. The firmware looks for it there from version 2026.12.13. Older versions look for it at `0x70`, but do not read its values.
+
+:::warning[Never set the address to 0x72]
+
+`0x72` is already used by the I²C switch of the SBox.
+
+:::
+
+### SGP40
+
+The firmware sends the **VOC raw signal** of the sensor. A higher value means cleaner air. It is not an air quality index.
+
+From version 2026.12.12, the TBox gives the sensor the temperature and humidity of the first I²C sensor that measures both. If there is none, it uses 25 °C and 50 %.
+
+### SCD30
+
+According to the firmware project, the SCD30 needs up to 75 mA. This is more than the [50 mA](#supply-current) of the SBox V1.3, so do not connect it.
+
 ### SCD40 and SCD41
 
 <Scd40 />
 
 ### T67xx
 
-The T67xx supports I²C Standard Mode only (100 kbit/s). The T6703, T6713 and T6793 require a 4.5–5.5 V supply, so they **cannot be powered directly** from the 3.3 V port. Their peak current of up to 200 mA is also far above the [50 mA](#supply-current) of the SBox.
+The T67xx supports I²C Standard Mode only (100 kbit/s). The T6703, T6713 and T6793 require a 4.5–5.5 V supply, so they **cannot be powered directly** from the 3.3 V port. Their peak current of up to 200 mA is also far above the [50 mA](#supply-current) of the SBox. Do not connect them to the SBox V1.3.
+
+From version 2026.12.13, the firmware can read the T6703 and T6793, but it cannot tell them apart. Values follow after a warm-up time of 120 seconds.
 
 For I²C, pin 6 of the module must be connected to GND ([application note](https://www.amphenol-sensors.com/hubfs/Documents/AAS-916-142A-Telaire-T67xx-CO2-Sensor-022719-web.pdf)).
 
@@ -158,7 +189,7 @@ The only datasheet found for the **T6723** describes the alarm module [T6723-8K5
 
 ### HM3301
 
-The bare sensor needs 5 V. The Grove module also accepts 3.3 V. The datasheet of the sensor gives an average current of up to 75 mA and peaks of up to 120 mA (at 5 V). This is more than the [50 mA](#supply-current) of the SBox.
+The bare sensor needs 5 V. The Grove module also accepts 3.3 V. The datasheet of the sensor gives an average current of up to 75 mA and peaks of up to 120 mA (at 5 V). This is more than the [50 mA](#supply-current) of the SBox, so do not connect it to the SBox V1.3. From version 2026.12.13, the firmware can read the sensor. Values follow after 30 seconds.
 
 :::note[For a new PCB version of the SBox]
 
@@ -171,9 +202,11 @@ The supply of the **SBox V1.3** is too weak for the HM3301. A new PCB version ne
 
 ### SGP30
 
-The SGP30 is used on a **development board with its own voltage regulator**. This board can be connected to the **3.3 V** port.
+The SGP30 is used on a **development board with its own voltage regulator**. The **voltage** of the 3.3 V port is suitable for this board. Only the bare chip runs on **1.8 V** and must not be connected to the port directly.
 
-Only the bare chip runs on **1.8 V** and must not be connected to the port directly. During a measurement, the chip draws about 49 mA, almost the full [50 mA](#supply-current) of the SBox.
+**Do not connect it to the SBox V1.3 anyway:** during a measurement, the chip draws about 49 mA, almost the full [50 mA](#supply-current) for all sensors together.
+
+From version 2026.12.13, the firmware can read the sensor. Values follow after 15 seconds.
 
 ### MLX90614
 
@@ -181,7 +214,7 @@ The MLX90614 uses SMBus, which is limited to 100 kbit/s. It is available in 3 V 
 
 ### MH-Z19B
 
-The MH-Z19B (type ID 35) is **not an I²C sensor**. It communicates over UART or PWM, so this pinout does not apply.
+The MH-Z19B is **not an I²C sensor**. It communicates over UART or PWM, so this pinout does not apply. The firmware does not support it.
 
 ---
 
@@ -278,12 +311,14 @@ According to the developer, the SBox with sensors works in general with the TBox
 | 40 | BH1750 | ⬜ Open | – |
 | 45 | MLX90614 | ⬜ Open | – |
 | 50 | VEML6075 | ⬜ Open | – |
-| 55 | SCD40 / SCD41 | ⬜ Open | [Not supported](#scd40-and-scd41) with the SBox V1.3 |
-| 60 | SGP30 / SGP40 | ⬜ Open | – |
-| 65 | EZO ORP | ⬜ Open | – |
-| 70 | T6703 / T6713 / T6723 / T6793 | ⬜ Open | – |
-| 75 | HM3301 | ⬜ Open | Needs more current than the SBox V1.3 supplies, see [HM3301](#hm3301) |
-| 80 | DFRobot SEN0322 | ⬜ Open | – |
+| 55 | SCD30 | ⬜ Open | Needs more current than the SBox V1.3 supplies, see [SCD30](#scd30) |
+| 60 | SCD40 / SCD41 | ⬜ Open | [Not supported](#scd40-and-scd41) with the SBox V1.3 |
+| 65 | SGP30 | ⬜ Open | Needs almost all the current of the SBox V1.3, see [SGP30](#sgp30) |
+| 70 | SGP40 | ⬜ Open | – |
+| 75 | EZO ORP | ⬜ Open | – |
+| 80 | T6703 / T6713 / T6723 / T6793 | ⬜ Open | Needs more current than the SBox V1.3 supplies, see [T67xx](#t67xx) |
+| 90 | HM3301 | ⬜ Open | Needs more current than the SBox V1.3 supplies, see [HM3301](#hm3301) |
+| 95 | DFRobot SEN0322 | ⬜ Open | – |
 
 ---
 

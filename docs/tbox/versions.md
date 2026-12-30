@@ -43,15 +43,17 @@ With the **TBox V2.6**, the developer has tested the **SBox with sensors** (with
 
 - **From board** names the versions this overview is based on.
 - **From firmware** starts with **2026.08.1**, the first firmware that names the TBox V2.6. Some functions already existed before that.
-- What is new is described under [Changes in 2026.12.10](#changes-in-20261210), [Changes in 2026.12.9](#changes-in-2026129), [Changes in 2026.12.8](#changes-in-2026128) and [Changes in 2026.12.7](#changes-in-2026127).
+- What is new is described under [Changes in 2026.12.14](#changes-in-20261214), [Changes in 2026.12.10](#changes-in-20261210), [Changes in 2026.12.9](#changes-in-2026129), [Changes in 2026.12.8](#changes-in-2026128) and [Changes in 2026.12.7](#changes-in-2026127).
 - The **Information** page of the TBox shows which firmware is installed.
 
 ### TBox
 
 | Function | From board | From firmware | Status |
 |:---|:---|:---|:---|
-| Housing temperature | TBox V2.6 | 2026.08.1 | Not yet checked |
+| Housing temperature | TBox V2.6 | 2026.08.1, corrected in 2026.12.12 | Not yet checked |
+| Temperature of the power supply | TBox V2.6 | 2026.12.12 | Not yet checked |
 | Power, energy, current and voltage | TBox V2.6 | 2026.08.1 | Not yet checked |
+| Energy yesterday as the consumption of that day, 0 W and 0 A without a load | TBox V2.6 | 2026.12.14 | Not yet checked |
 | Sockets 1–6, on / off | TBox V2.6 | 2026.08.1 | Not yet checked |
 | Socket 7, adjustable | TBox V2.6 | 2026.08.1 | Not yet checked, [known faults](./known-limitations.md#outputs) |
 | Dimmer 1, value from the display only, without on / off | TBox V2.6 | 2026.08.1 | Not yet checked |
@@ -75,18 +77,19 @@ With the **TBox V2.6**, the developer has tested the **SBox with sensors** (with
 |:---|:---|:---|:---|
 | **SBox with sensors**, in general | SBox V1.3 | Tested version not recorded | **Works** |
 | Automatic search for I²C sensors | SBox V1.3 | 2026.12.7 | Not yet checked |
+| Failed sensors are shown as **unknown** in Home Assistant | SBox V1.3 | 2026.12.12 | Not yet checked |
 | Several BME280 at the same time, each with its own calibration data | SBox V1.3 | 2026.12.7 | Not yet checked |
 | SHT3x (`0x44`) | SBox V1.3 | 2026.08.1 | Not yet checked |
 | BME280 | SBox V1.3 | 2026.08.1 | Not yet checked |
 | BH1750 (`0x23`) | SBox V1.3 | 2026.08.1 | Not yet checked |
-| SGP40, raw gas value | SBox V1.3 | 2026.08.1 | Not yet checked |
-| DS18B20, sensors 1–3 | SBox V1.3 | 2026.08.1 | Not yet checked |
-| DS18B20, sensors 1–3 are kept after a restart | SBox V1.3 | 2026.12.1 | Not yet checked |
-| DS18B20, sensors 4 and 5 | – | – | Not supported, they show the value of sensor 3 |
-| BME680 | SBox V1.3 | 2026.12.7 | Not yet checked. The pressure has the [wrong unit](./known-limitations.md#sensors). *Expected:* no values with older firmware |
+| SGP40, VOC raw signal | SBox V1.3 | 2026.08.1 | Not yet checked |
+| DS18B20, up to 5 sensors, kept after a restart | SBox V1.3 with TBox V2.6 | 2026.12.12 | Not yet checked. Older firmware finds none on the TBox V2.6, see [1-Wire Ports](./devices/sbox/overview.md#1-wire-ports) |
+| BME680 | SBox V1.3 | 2026.12.7 | Not yet checked. The pressure is correct from version 2026.12.12. *Expected:* no values with firmware before 2026.12.7 |
+| SHT3x (`0x45`), SHT4x, BMP280, BH1750 (`0x5C`) | SBox V1.3 | 2026.12.13 | Not yet checked |
+| MLX90614, VEML6075, SEN0322 (`0x73`), EZO ORP | SBox V1.3 | 2026.12.13 | Not yet checked |
 | **SCD40, SCD41** | – | – | **Not supported** with the SBox V1.3 and currently not available, see [SCD40 and SCD41](#scd40-and-scd41) |
-| SGP30, SCD30, MLX90614, VEML6075, T6703, HM3301, SEN0322 | – | – | Not supported, [found but no values](./devices/sbox/overview.md#found-but-no-values) |
-| EZO ORP, pH and the 2 analog inputs | – | – | Not supported |
+| **SGP30, SCD30, T6703, T6793, HM3301** | – | 2026.12.13 | **Not supported** with the SBox V1.3, they need [too much current](./devices/sbox/overview.md#do-not-connect-to-the-sbox-v13). The firmware can read them |
+| pH and the 2 analog inputs | – | – | Not supported. [Do not use the pH input](./devices/sbox/overview.md#ph-input) of the SBox V1.3 |
 | EC, soil moisture and water meter | – | – | Not supported |
 
 ### PBox
@@ -97,15 +100,16 @@ With the **TBox V2.6**, the developer has tested the **SBox with sensors** (with
 | [Maximum run time](./devices/pbox/overview.md#maximum-run-time) of the pumps | PBox V2.1 | 2026.12.1 | Not yet checked |
 | Pump flow rates are saved | PBox V2.1 | 2026.12.1 | Not yet checked |
 | Dosing by amount | – | – | Not supported |
-| Fill level sensor | PBox V2.1 | 2026.08.1 | Not yet checked |
+| Fill level sensor | PBox V2.1 | 2026.08.1, corrected in 2026.12.12 | Not yet checked |
 
 ### VBox
 
 | Function | From board | From firmware | Status |
 |:---|:---|:---|:---|
 | **VBox with valves**, in general | VBox V1.3 | Tested version not recorded | **Works** |
-| Fill level sensor | VBox V1.3 | 2026.08.1 | Not yet checked |
+| Fill level sensor | VBox V1.3 | 2026.08.1, corrected in 2026.12.12 | Not yet checked |
 | Capacitive sensors 1 and 2 | VBox V1.3 | 2026.08.1 | Not yet checked |
+| Capacitive sensors in Home Assistant | VBox V1.3 | 2026.12.12 | Not yet checked |
 
 ### HBox
 
@@ -115,6 +119,37 @@ With the **TBox V2.6**, the developer has tested the **SBox with sensors** (with
 | [Automation and alarms](./devices/hbox/overview.md) of the HBox | HBox V2.0 | HBox software 2.21 | Not yet checked |
 
 The HBox has its own software. **2.21** is the version described in this documentation, earlier versions have not been assessed. It does not show reliable values for 1-Wire sensors, pH and the fill level of the VBox, see [Known Limitations](./known-limitations.md#hbox-display).
+
+## Changes in 2026.12.14
+
+:::warning[Not tested on the device]
+
+The versions 2026.12.11 to 2026.12.14 have only been **built**, and most changes were checked with a calculation model with simulated sensors. **Nothing has been tested on the device yet**, and no real sensor was used.
+
+:::
+
+These are the changes since version 2026.12.10:
+
+| Area | From version | Changes |
+|:---|:---|:---|
+| Socket 7 | 2026.12.11 | <ul><li>At 67 % and 81 %, the TBox sends a value that is 0.4 % lower, so that the [phase control](./development/communication/serial/stm32/overview.md) does not reject it.</li></ul> |
+| Firmware update | 2026.12.11 | <ul><li>A rejected file no longer blocks the next update in the browser.</li></ul> |
+| 1-Wire sensors | 2026.12.12 | <ul><li>The firmware uses the 1-Wire pin of the TBox V2.5.5 and newer. For [older boards](./devices/tbox/hardware.md#sensor-connector), it has to be changed.</li><li>All 5 sensors are saved and have their own value.</li><li>If no sensor is saved yet, the TBox searches by itself. Saved sensors are found again if they are connected later.</li></ul> |
+| Invalid values | 2026.12.12 | <ul><li>[When a sensor fails](./devices/sbox/overview.md#when-a-sensor-fails), Home Assistant should show **unknown** instead of 0 or an old value.</li></ul> |
+| Corrected values | 2026.12.12 | <ul><li>Housing temperature and fill levels were too high.</li><li>BME680: pressure in hPa, gas resistance in kOhm instead of an air quality index.</li><li>SGP40: named **VOC raw signal**. It uses the temperature and humidity of another sensor, otherwise 25 °C and 50 %.</li></ul> |
+| Home Assistant | 2026.12.12 | <ul><li>The capacitive sensors are registered as binary sensors.</li><li>Some [old entries](./home-assistant.md#after-an-update-to-20261212-or-newer) have to be deleted once.</li></ul> |
+| Display | 2026.12.12 | <ul><li>The sensor types for the fill levels and pH are correct. Values above 6553.5 are limited.</li></ul> |
+| I²C sensors | 2026.12.13 | <ul><li>[More sensors](./devices/sbox/overview.md#supported-sensors) are read. Some of them must [not be connected](./devices/sbox/overview.md#do-not-connect-to-the-sbox-v13) to the SBox V1.3.</li><li>The SEN0322 is now expected at `0x73`, its factory address, instead of `0x70`.</li><li>The address `0x33` (MLX90640) is no longer searched.</li></ul> |
+| Alarms | 2026.12.12, 2026.12.13 | <ul><li>Alarms E011–E018 also report [sensors without values](./devices/tbox/alarms.md#sensors-without-values).</li></ul> |
+| Web pages | 2026.12.12, 2026.12.13 | <ul><li>**I/O Status** shows the correct units.</li><li>**Sensor Box** shows the real state of the 1-Wire sensors, and the type and values of the I²C sensors.</li></ul> |
+| Energy | 2026.12.12, 2026.12.14 | <ul><li>**Energy yesterday** is the consumption of that day and is kept after a restart.</li><li>Without a load, power and current are 0.</li><li>Gaps of more than 10 seconds in the measurement are not counted as consumption.</li></ul> |
+| Startup | 2026.12.14 | <ul><li>Pins of the ESP32 that do not belong to an output are no longer switched as outputs for a short time at startup. Before, this also affected the pH input.</li></ul> |
+
+Still open:
+
+- The type of the temperature sensors in the TBox is assumed (10 kΩ, beta 3434).
+- That the energy chip reports a missing load with the start byte `0xF2` is taken from the Tasmota and ESPHome projects, not from the datasheet.
+- The SCD40 and SCD41 still deliver no values.
 
 ## Changes in 2026.12.10
 

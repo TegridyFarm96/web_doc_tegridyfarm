@@ -48,10 +48,13 @@ When you need a search depends on the firmware. The **Information** page shows w
 | Before 2026.12.1 | Search after every restart | Search after every restart |
 | From 2026.12.1 | Search after every restart | Search once. The first three should be kept after a restart |
 | From 2026.12.7 | Found automatically | Search once. The first three should be kept after a restart |
+| From 2026.12.12 | Found automatically | Found automatically if none is saved yet. All five should be kept after a restart |
 
 The newer versions have **not been tested on the device yet**.
 
 **Automatic search (2026.12.7):** It starts 2 seconds after the SBox is detected, for example after a restart or when the SBox is connected again. If you connect another sensor while the SBox is running, start the search yourself.
+
+**1-Wire sensors:** Before version 2026.12.12, none are found on the TBox V2.5.5 and newer, including V2.6, see [1-Wire Ports](../devices/sbox/overview.md#1-wire-ports). From version 2026.12.12, a saved sensor that is connected again later is found by itself. For an additional or a replaced sensor, start the search yourself.
 
 **Start the search yourself:**
 
@@ -60,7 +63,7 @@ The newer versions have **not been tested on the device yet**.
 3. Wait about 10 seconds.
 4. Type `sensor_value` and tap **Send** to see all values.
 
-No values? Check whether your sensor is [supported](../devices/sbox/overview.md#supported-sensors). Some sensors are found by the search but do not deliver values.
+No values? Check whether your sensor is [supported](../devices/sbox/overview.md#supported-sensors). With older firmware, some sensors are found by the search but do not deliver values.
 
 ## 4. Check the Settings
 
@@ -84,6 +87,7 @@ You find the tick box on the [MQTT page](../devices/tbox/webserver.md#mqtt). Wit
 3. Upload the `.bin` file. The TBox then restarts.
 4. [Search for the sensors](#3-search-for-sensors) again, if your firmware needs it.
 5. When you change to the newer firmware for the first time, enter the pump flow rates again and check the maximum run times on the [PBox](../devices/tbox/webserver.md#pbox) page. Otherwise 90 ml/min and 60 seconds apply.
+6. If you use Home Assistant and update to version 2026.12.12 or newer, [delete the old entries](../home-assistant.md#after-an-update-to-20261212-or-newer) once.
 
 The URL field on this page has no function.
 

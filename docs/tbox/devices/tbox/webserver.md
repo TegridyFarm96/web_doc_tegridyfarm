@@ -44,7 +44,8 @@ This page reloads every minute. Unsaved entries are lost, so have your details r
 
 Shows the state of the outputs and the sensor values.
 
-- From the third sensor value on, the **units are wrong**.
+- Before version 2026.12.12, the **units are wrong** from the third sensor value on. From that version, sensors 03 to 05 show kWh and sensor 06 shows A.
+- From version 2026.12.12, a value without a valid measurement is shown as `n/a`.
 - **Valve 06** does not exist. From version 2026.12.10, it is always shown as off. Before, its state is random.
 
 ![I/O Status](/img/tbox/webserver/Webserver_iostatus.png)
@@ -53,10 +54,18 @@ Shows the state of the outputs and the sensor values.
 
 | Setting | Meaning | Default |
 |:---|:---|:---:|
-| Disable Communication | When ticked, the sensors on the SBox are not read. The **old values stay on display**. From version 2026.12.7, removing the tick starts a new search for I²C sensors | Off |
+| Disable Communication | When ticked, the sensors on the SBox are not read. Before version 2026.12.12, the **old values stay on display**. From version 2026.12.7, removing the tick starts a new search for I²C sensors | Off |
 | pH High / Low / Offset | No effect | 3.0 / 2.5 / 0.2 |
 
-1-Wire and analog sensors are always shown as offline here. This page also reloads every minute, and unsaved entries are lost.
+This page also reloads every minute, and unsaved entries are lost.
+
+What the page shows depends on the firmware. The newer versions have **not been tested on the device yet**:
+
+| Firmware | 1-Wire | I²C | Analog and pH |
+|:---|:---|:---|:---|
+| Before 2026.12.12 | Sensors 1–3, always offline | Address | Always offline |
+| 2026.12.12 | Sensors 1–5 with their real state | Address | `not used` |
+| From 2026.12.13 | Sensors 1–5 with their real state | Address, sensor type and values | `not used` |
 
 ![Sensor Box](/img/tbox/webserver/Webserver_Sbox1.png)
 
@@ -115,6 +124,8 @@ With older firmware, outputs **stay on** during the update, and the maximum run 
 
 *Expected:* From version 2026.12.7, the TBox restarts with the old firmware if no data arrives for 15 seconds during the upload.
 
+*Expected:* Before version 2026.12.11, a rejected file can block the next update. Restart the TBox in this case. From version 2026.12.11, you can upload the correct file right away.
+
 ![Firmware update](/img/tbox/webserver/Webserver_Firmware.png)
 
 ## Console
@@ -127,8 +138,8 @@ The console is not in the menu. Open it with `http://<address-of-your-TBox>/cons
 | `ping` | Test whether the console responds |
 | `scan_bus` | Search for sensors, takes about 10 seconds. When you need it is described under [Search for Sensors](../../installation/overview.md#3-search-for-sensors) |
 | `sensor_address` | Sensor addresses. From version 2026.12.7, `Alive: 1` means that the I²C sensor answers and is ready. The channels are counted from 0 to 7 |
-| `sensor_value` | All values |
-| `dia_energy` | Error rate of the energy measurement chip |
+| `sensor_value` | All values. From version 2026.12.12, values without a valid measurement are marked with `no valid measurement` |
+| `dia_energy` | Number of messages from the energy measurement chip. The error rate shown is not correct |
 | `dia_system` | Memory, up to 1 minute old |
 | `alarm` | From version 2026.12.7: show active [alarms](./alarms.md) |
 | `alarm_ack` | From version 2026.12.7: acknowledge alarms |
